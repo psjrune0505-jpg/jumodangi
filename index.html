@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A100F'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23E7B75F' stroke-width='1.6'/%3E%3Cpath d='M11 10.5h10l-4.2 7v5.6h2.6' fill='none' stroke='%233FC79C' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   주모댕이 v3 — 몰입형 심야 한옥 바 스토리텔링
+   주모댕이 v3.1 — 몰입형 한옥 바 스토리텔링 (광놈이 대사·제휴 카피 반영)
    Scene 1 입장 · Scene 2 사주와 기분 · Scene 3 조주 인터랙션 · Scene 4 시그니처 처방
    ============================================================ */
 :root{
@@ -401,6 +401,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 .mix-title h2 em{font-style:normal;background:linear-gradient(180deg,#FFE9B8,#F0BA60 60%,#D39B41);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .mix-sub{margin-top:7px;font-size:11.5px;color:var(--txt2);letter-spacing:.01em}
+.mix-mood{margin-top:4px;font-size:10.5px;color:rgba(242,196,109,.72);letter-spacing:.02em}
 .mix-visual{position:relative;width:min(248px,65vw);aspect-ratio:2/3;margin:10px auto 0;border-radius:22px;overflow:hidden;
   border:1px solid rgba(242,196,109,.34);
   box-shadow:0 30px 60px -30px #000, 0 0 60px -24px rgba(255,170,80,.5);background:#0a1412;will-change:transform}
@@ -495,6 +496,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 .story-lead{margin:12px 0 0;font-family:var(--serif);font-size:13.5px;line-height:1.82;color:#3E3226;word-break:keep-all}
 .story-lead b{color:#241F18}
 .story-lead em{font-style:normal;font-weight:700;color:#A0512E;background:rgba(190,58,43,.08);padding:0 3px;border-radius:2px}
+.rx-verdict{margin:12px 0 0;padding-left:10px;border-left:3px solid #B23A2B;font-family:var(--serif);font-size:13.5px;line-height:1.8;color:#2B2318;font-weight:700;word-break:keep-all}
 .guest-line{font-size:11.5px;color:#6B5A44;line-height:1.6;margin-top:12px}
 .guest-line b{color:#3A2C1E}
 
@@ -582,6 +584,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 .steps-list li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;
   border:1px solid rgba(242,196,109,.48);color:var(--gold);font-family:var(--num);font-size:9.5px;display:grid;place-items:center}
 .rx-sip{margin-top:14px;font-size:12px;line-height:1.68;color:#BFCAC2;word-break:keep-all}
+.rx-line{margin-top:12px;display:flex;align-items:baseline;gap:8px;font-family:var(--hand);font-size:17px;color:#F4D79C;line-height:1.4;word-break:keep-all}
+.rx-line .k{font-family:var(--cond);font-size:9px;letter-spacing:.24em;color:rgba(242,196,109,.7);flex:0 0 auto}
 .rx-quote{margin:16px 0 0;padding:13px 14px;border-radius:10px;background:rgba(242,196,109,.08);
   border-left:2px solid rgba(242,196,109,.6);font-family:var(--hand);font-size:16.5px;line-height:1.5;color:#F7E2B6}
 
@@ -615,6 +619,10 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   border:1px solid rgba(242,196,109,.2);box-shadow:0 30px 54px -34px #000;backdrop-filter:blur(10px)}
 .shop-title{font-family:var(--disp);font-size:14.5px;color:#F5E4C4;letter-spacing:-.01em}
 .shop-sub{font-size:11.5px;color:var(--txt2);margin-top:5px;line-height:1.55}
+.shop-cat{margin-top:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.shop-cat .cat-k{font-family:var(--cond);font-size:8.5px;letter-spacing:.2em;color:rgba(242,196,109,.6)}
+.shop-cat b{font-size:12px;color:#F5E4C4;font-weight:700}
+.shop-copy{margin-top:5px;font-size:11.5px;color:#C9D3CB;line-height:1.55;word-break:keep-all}
 .disclosure{margin-top:12px;padding:12px;border-radius:8px;border:1px dashed rgba(242,196,109,.34);
   background:rgba(242,196,109,.06);font-size:10.5px;line-height:1.66;color:#D3C09D;word-break:keep-all}
 .disclosure .must{display:block;margin-top:7px;padding-top:7px;border-top:1px solid rgba(242,196,109,.22);color:var(--gold);font-weight:700;letter-spacing:.01em}
@@ -666,7 +674,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 }
 </style>
 </head>
-<body data-scene="1">
+<body data-scene="1" data-v="3.1">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -795,7 +803,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
     <div class="chat-row">
       <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
-      <div class="bubble">어서 오세요, 손님. 먼저 <b>태어난 날</b>을 알려주실래요? 만세력으로 여섯 글자를 펼쳐드릴게요.</div>
+      <div class="bubble">태어난 날만 살짝 알려주세요. <b>기운부터 짚어볼게요.</b></div>
     </div>
 
     <div class="glass-card" id="birth-card">
@@ -827,7 +835,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <option value="10">술시 · 19:00–21:00</option>
         <option value="11">해시 · 21:00–23:00</option>
       </select>
-      <p class="hint2">시간을 넣으면 시주(時柱)가 더해져 여덟 글자가 됩니다. 정확도는 오르지만 꼭 필요한 건 아닙니다.</p>
+      <p class="hint2">태어난 시간은 모르셔도 괜찮습니다. 모르면 비워두세요. 넣으면 시주(時柱)가 더해져 여덟 글자가 됩니다.</p>
 
       <button class="btn-go" id="btn-birth" type="button">사주 펼치기 →</button>
       <div class="slip-foot" id="slip-foot">만세력 기준으로 오늘의 오행을 세우고, 그에 맞는 한 잔을 짓습니다.</div>
@@ -852,7 +860,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
       <div class="chat-row">
         <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
-        <div class="bubble" id="s2-bubble2">여섯 글자를 다 읽었어요. 오늘 기분은 어때요? 하나만 골라주세요.</div>
+        <div class="bubble" id="s2-bubble2">좋아요. 이제 오늘 손님 마음을 한 단어만 골라주세요.</div>
       </div>
 
       <div class="flabel2"><span class="dot"></span>오늘의 기분 <span class="opt">하나만 골라주세요</span></div>
@@ -882,6 +890,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <div class="kicker">NOW MIXING · 조주</div>
         <h2>오늘 밤 당신을 위한<br><em>한 잔을 제조합니다</em></h2>
         <div class="mix-sub" id="mix-sub">주모댕이가 셰이커를 들었습니다</div>
+        <div class="mix-mood" id="mix-mood"></div>
       </div>
 
       <div class="mix-visual" id="mix-visual">
@@ -961,7 +970,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
 <script>
 /* ============================================================
-   주모댕이 v3 · 오늘의 사주 × 칵테일 — 스토리텔링 인터랙티브
+   주모댕이 v3.1 · 오늘의 사주 × 칵테일 — 스토리텔링 인터랙티브
+   v3.1: 광놈이 대사·카피 전량 투입 · 주간/심야 웰컴 분기 · 셰이킹 진동+찰랑 피크
    ============================================================ */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -1045,18 +1055,114 @@ const ILJU={
 /* ---------- 기분 (v2 그대로) ---------- */
 const MOODS=[
   {id:'angry',em:'😤',label:'들이받을 뻔',el:'火 +',full:'팀장님한테 들이받을 뻔',dt:{hwa:2.2},
+   react:'열기가 여기까지 느껴지네요. 얼음부터 넉넉히 깨죠.',
    line:'오늘 화는 사주에서 온 게 아니라 팀장님한테서 왔습니다. 그건 사주가 아니라 <span class="em">사람 문제</span>예요.'},
   {id:'tired',em:'🌙',label:'야근에 찌들림',el:'土·水 +',full:'야근 지옥, 몸이 무거움',dt:{to:1.2,su:1.0},
+   react:'오늘도 버티셨군요. 어깨 힘 빼는 잔으로 드릴게요.',
    line:'몸이 무거운 건 의지가 약해서가 아니라, 기운이 아래로 가라앉아서입니다.'},
   {id:'burn',em:'🫠',label:'아무것도 하기 싫음',el:'土 +',full:'아무것도 하기 싫음',dt:{mok:-1.0,to:2.2},
+   react:'아무것도 안 해도 됩니다. 잔은 제가 다 흔들게요.',
    line:'의욕이 안 올라오는 날은 계획을 세우는 날이 아니라 <span class="em">아껴두는 날</span>입니다.'},
   {id:'think',em:'🌊',label:'생각 많고 잠 안 옴',el:'水 +',full:'생각이 많고 잠이 안 옴',dt:{su:2.2},
+   react:'머릿속 탭이 너무 많네요. 향으로 하나씩 닫아드리죠.',
    line:'밤에 생각이 꼬리를 무는 건 물(水)이 넘쳐서입니다. 의지 문제가 아니에요.'},
   {id:'flutter',em:'💗',label:'설레고 들떠 있음',el:'火·木 +',full:'설레고 들떠 있음',dt:{hwa:1.2,mok:1.0},
+   react:'좋은 기운이 반짝이네요! 이 밤을 더 선명하게 띄워볼까요.',
    line:'들뜬 날은 판단이 제일 흐려집니다. 기운은 좋으니 <span class="em">결정만 미루세요</span>.'},
   {id:'blank',em:'🧊',label:'무덤덤, 감정 없음',el:'金 +',full:'무덤덤, 아무 감정 없음',dt:{geum:2.2},
+   react:'무채색인 날도 있는 법이죠. 혀끝부터 천천히 깨워드릴게요.',
    line:'무덤덤한 건 괜찮은 겁니다. 다만 오늘은 칼을 세워두지 마세요.'}
 ];
+
+/* ---------- v3.1 스토리텔링 대사·제휴 카피 ----------
+   출처: 광놈이 v3 대사·카피 완성본 (2026-12-17 01:15 KST)
+   기분 키는 라이브 ID 기준으로 매핑: overwork→tired, lazy→burn,
+   overthink→think, excited→flutter, numb→blank ---------------------------- */
+const SCRIPT={
+  scene1:{
+    night:[
+      '밤이 깊었네요. 문 닫기 전 잘 오셨습니다.',
+      '사주는 여섯 글자로 반올림해 드립니다.',
+      '오늘 하루가 버거웠다면, 잔은 제가 고르죠.',
+      '자, 편한 자리에 앉으시죠. 첫 잔 지어드릴게요.'
+    ],
+    day:[
+      '잠깐 숨 고르고 가실래요? 오늘 기운에 딱 맞는 한 잔을 내려드릴게요.',
+      '한옥 바 주모댕이입니다. 오늘 하루는 어떠셨어요?',
+      '사주는 여섯 글자로 반올림해 드립니다.',
+      '자, 편한 자리에 앉으시죠. 첫 잔 지어드릴게요.'
+    ]
+  },
+  scene2:{
+    prompt1:'태어난 날만 살짝 알려주세요. 기운부터 짚어볼게요.',
+    prompt2:'태어난 시간은 모르셔도 괜찮습니다. 모르면 비워두세요.',
+    prompt3:'좋아요. 이제 오늘 손님 마음을 한 단어만 골라주세요.',
+    loading:[
+      '목·화·토·금·수… 오늘 기운이 잔 위로 모이고 있어요.',
+      '음, 이쪽 기운이 제법 쏠려 있네요. 딱 맞는 잔이 보입니다.'
+    ],
+    loadingDone:'여섯 글자의 기운을 모두 모았습니다.',
+    noMood:'오늘 기분을 하나만 골라주세요. 그 기운으로 한 잔을 지어드릴게요.',
+    again:'다른 기분으로 한 잔 더 지어드릴까요? 하나만 골라주세요.'
+  },
+  scene3:{
+    before:'얼음 넣고 닫았습니다. 자, 꾹 눌러서 기운을 섞어주세요.',
+    during:'좋아요, 그 리듬입니다. 오늘 묵은 기운이 풀리고 있어요.',
+    after:'찰랑— 향이 딱 열렸습니다. 오늘 밤 손님의 한 잔입니다.',
+    auto:'손가락 하나 까딱하기 싫은 날이죠. 제가 정성껏 흔들어 올릴게요.',
+    hint:'버튼을 꾹 누르거나 빠르게 탭해서<br>셰이커를 흔들어 주세요 · 소리는 위 🔊 버튼'
+  },
+  rx:{
+    hwa:{
+      verdict:'오늘 손님 사주에 화(火) 기운이 잔뜩 달아올라 있습니다. 억지로 참기보다 서늘하게 식혀내는 밤이 필요합니다.',
+      why:'톡 쏘는 탄산과 라임의 산미가 과열된 화기를 단숨에 가라앉혀 줍니다. 솔향 머금은 진의 깔끔한 끝맛이 머릿속 소음까지 말끔히 비워내죠.',
+      recipeLine:'얼음은 아끼지 마세요.',
+      card:'과열된 하루, 쿨링 한 잔',
+      cat:'라임주스 · 토닉워터 / 하이볼 글라스',
+      copy:'화기를 식히는 핵심은 탄산과 산미, 집에서도 바처럼.'
+    },
+    su:{
+      verdict:'수(水) 기운이 깊게 고여 마음까지 살짝 서늘해진 날입니다. 지금은 채찍질보다 따뜻한 온기가 먼저입니다.',
+      why:'묵직한 버번에 꿀과 시나몬을 더한 따뜻한 한 잔이 차가워진 수기를 부드럽게 데워줍니다. 첫 모금의 스파이시한 향이 뭉친 긴장을 천천히 풀어줄 거예요.',
+      recipeLine:'김이 오를 때 천천히.',
+      card:'식은 기운을 데우는 밤',
+      cat:'시나몬 스틱 · 내열 글라스',
+      copy:'따뜻한 향이 퍼질 때 수기가 풀립니다. 겨울밤 필수템.'
+    },
+    mok:{
+      verdict:'목(木) 기운이 사방으로 뻗어 생각과 할 일이 너무 많아진 상태입니다. 가지치기처럼 선명한 정리가 필요한 밤이네요.',
+      why:'군더더기 없는 진과 드라이 베르무트의 직선적인 풍미가 흩어진 집중력을 한 점으로 모아줍니다. 차가운 올리브 한 알이 복잡한 하루에 깔끔한 마침표를 찍어주죠.',
+      recipeLine:'단정하게, 딱 한 모금.',
+      card:'복잡한 생각, 선명한 정리',
+      cat:'칵테일 스트레이너 · 마티니 잔',
+      copy:'얼음 조각 하나 없이 맑게 걸러내야 생각이 정돈됩니다.'
+    },
+    geum:{
+      verdict:'금(金) 기운이 날카롭게 서서 스스로에게 너무 엄격했던 하루입니다. 이제는 각진 마음을 둥글게 녹여줄 차례입니다.',
+      why:'큼직한 얼음 위에서 천천히 풀리는 버번의 바닐라·오크 향이 팽팽한 긴장을 누그러뜨립니다. 급하게 마시지 않아도 괜찮아요, 얼음이 녹듯 마음도 느슨해질 테니까요.',
+      recipeLine:'서두르지 말고 천천히.',
+      card:'날 선 하루를 둥글게',
+      cat:'위스키 스톤 · 온더락 글라스',
+      copy:'천천히 녹는 온도가 생명, 묵직한 여운을 지키는 도구.'
+    },
+    to:{
+      verdict:'토(土) 기운이 무겁게 가라앉아 몸도 마음도 정체된 느낌입니다. 고인 공기를 단번에 바꿔줄 상쾌한 바람이 필요합니다.',
+      why:'짓이긴 민트 잎과 라임의 청량함이 답답하게 눌려 있던 토기를 가볍게 흔들어 깨웁니다. 한 모금 넘길 때마다 멈춰 있던 리듬이 다시 산뜻하게 돌기 시작할 거예요.',
+      recipeLine:'민트는 향만 살살 깨워요.',
+      card:'무거운 기운, 상쾌한 환기',
+      cat:'바 스푼 · 머들러 · 지거 세트',
+      copy:'민트 향을 부드럽게 깨워주는 홈바 입문 필수 3종.'
+    },
+    balance:{
+      verdict:'오늘 오행의 균형이 꽤 단단하게 잡혀 있습니다. 무리하게 흔들기보다 지금의 중심을 우아하게 지켜낼 밤입니다.',
+      why:'위스키 본연의 깊은 맛에 비터스와 오렌지 필을 얹은 클래식한 한 잔이 오늘의 안정감을 더 단단히 받쳐줍니다. 요란하지 않지만 오래 남는 여운이 손님의 하루를 품격 있게 닫아줍니다.',
+      recipeLine:'오렌지 향부터 맛보세요.',
+      card:'흔들리지 않는 밤의 균형',
+      cat:'칵테일 비터스 · 오렌지 필 / 글라스',
+      copy:'마지막 한 방울과 향이 클래식한 균형을 완성합니다.'
+    }
+  }
+};
 
 /* ---------- 처방 (v2 그대로 · 제휴 딥링크 36개 포함) ---------- */
 const RX={
@@ -1309,6 +1415,34 @@ function stopShakeSfx(){
   }
   AUD.src=null; AUD.gain=null;
 }
+/* v3.1 — 「찰랑—」 완성 피크: 유리질 배음 + 짧은 노이즈 스파이크 */
+function clinkPeak(){
+  const ctx=getAudio(); if(!ctx) return;
+  try{
+    const t=ctx.currentTime;
+    [2093,2637,3136].forEach((f,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type=i===0?'triangle':'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+i*0.008);
+      g.gain.exponentialRampToValueAtTime(0.05/(i+1),t+i*0.008+0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.34+i*0.05);
+      o.connect(g).connect(ctx.destination); o.start(t+i*0.008); o.stop(t+0.45+i*0.05);
+    });
+    const src=ctx.createBufferSource?ctx.createBufferSource():null;
+    if(src){
+      src.buffer=noiseBuffer(ctx);
+      const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=3200;
+      const ng=ctx.createGain();
+      ng.gain.setValueAtTime(0.0001,t); ng.gain.exponentialRampToValueAtTime(0.05,t+0.012);
+      ng.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
+      src.connect(hp).connect(ng).connect(ctx.destination); src.start(t); src.stop(t+0.2);
+    }
+  }catch(e){}
+}
+/* 지원 기기에서만 — 진동은 실패해도 조용히 무시 */
+function safeVibrate(pat){
+  try{ if(navigator&&typeof navigator.vibrate==='function') navigator.vibrate(pat); }catch(e){}
+}
 function chimeComplete(){
   const ctx=getAudio(); if(!ctx) return;
   [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
@@ -1354,11 +1488,23 @@ function buildEmbers(){
     box.appendChild(s);
   }
 }
-const S1_LINES=[
-  '어서 오세요, 손님. 밤이 깊었네요.',
-  '한옥 바 주모댕이입니다. 오늘 하루는 어떠셨어요?',
-  '생년월일과 오늘 기분만 알려주시면, 이 밤에 꼭 맞는 한 잔을 지어드릴게요.'
-];
+/* v3.1 — Scene 1 주간·심야 웰컴 분기
+   낮·저녁(06:00–20:59)은 낮 대사, 심야(21:00–05:59)는 심야 대사.
+   확인용: 주소에 ?t=day / ?t=night 를 붙이면 시간대를 고정합니다. */
+function isNightNow(){
+  let q=null;
+  try{ q=new URLSearchParams(location.search).get('t'); }catch(e){}
+  if(q==='day') return false;
+  if(q==='night') return true;
+  const h=new Date().getHours();
+  return (h>=21||h<6);
+}
+let S1_LINES=SCRIPT.scene1.night;
+function prepareS1(){
+  const night=isNightNow();
+  S1_LINES=night?SCRIPT.scene1.night:SCRIPT.scene1.day;
+  document.body.dataset.timeofday=night?'night':'day';
+}
 const s1={idx:0,typing:false,timer:null,next:null,full:''};
 function s1PlayLine(i){
   clearInterval(s1.timer); clearTimeout(s1.next);
@@ -1448,7 +1594,7 @@ function paintReaction(){
   if(!state.mood){ rb.hidden=true; $('#btn-go').disabled=true; return; }
   const m=MOODS.find(x=>x.id===state.mood)||MOODS[0];
   rb.hidden=false;
-  $('#s2-reaction').innerHTML=`${m.line}<div class="delta-row">${Object.entries(m.dt).map(([k,v])=>`<span class="dchip" style="--dc:${ELEM[k].hex}">${ELEM[k].han} ${v>0?'+':''}${v}</span>`).join('')}</div>`;
+  $('#s2-reaction').innerHTML=`${m.react||m.line}<div class="delta-row">${Object.entries(m.dt).map(([k,v])=>`<span class="dchip" style="--dc:${ELEM[k].hex}">${ELEM[k].han} ${v>0?'+':''}${v}</span>`).join('')}</div>`;
   $('#btn-go').disabled=false;
 }
 function selectMood(id){
@@ -1502,7 +1648,7 @@ function playSummon(p,base){
     const k=o.dataset.el;
     $('i',o).textContent='×'+(base[k]||0);
   });
-  $('#summon-line').textContent='타고난 여섯 글자에서 다섯 기운을 모으는 중…';
+  $('#summon-line').textContent=SCRIPT.scene2.loading[0];
   $('#summon-pills').innerHTML=EK.map(k=>`<span class="sp" style="--c:${ELEM[k].hex}">${ELEM[k].han} <b>${base[k]||0}</b></span>`).join('');
   orbs.forEach((o,i)=>{
     summonTimers.push(setTimeout(()=>{
@@ -1510,8 +1656,11 @@ function playSummon(p,base){
     }, 140+i*190));
   });
   summonTimers.push(setTimeout(()=>{
-    $('#summon-line').textContent='여섯 글자의 기운을 모두 모았습니다.';
-  }, 1150));
+    $('#summon-line').textContent=SCRIPT.scene2.loading[1];
+  }, 760));
+  summonTimers.push(setTimeout(()=>{
+    $('#summon-line').textContent=SCRIPT.scene2.loadingDone;
+  }, 1320));
   summonTimers.push(setTimeout(()=>{
     sum.hidden=true;
     revealMoodStep(p);
@@ -1566,7 +1715,7 @@ function submitBirth(){
 }
 function revealMoodStep(p){
   setupBirthUI(p,{
-    bubbleText:'여섯 글자를 다 읽었어요. 오늘 기분은 어때요? 하나만 골라주세요.',
+    bubbleText:SCRIPT.scene2.prompt3,
     scroll:true
   });
 }
@@ -1590,7 +1739,9 @@ function startMixing(){
   $('#shake-btn').classList.remove('pressing');
   $('#shake-label').innerHTML='길게 눌러<br>흔들기';
   $('#btn-auto').disabled=false;
-  $('#mix-sub').textContent=`오늘의 기분 · ${r.mood.full}`;
+  $('#mix-sub').textContent=SCRIPT.scene3.before;
+  $('#mix-mood').textContent=`오늘의 기분 · ${r.mood.full}`;
+  $('#shake-hint').innerHTML=SCRIPT.scene3.hint;
   $('#mix-particles').innerHTML='';
   setRing(0);
   // 미리 결과 이미지 로드
@@ -1656,6 +1807,7 @@ function shakeDown(e){
   if(mix.done) return;
   $('#shake-btn').classList.add('pressing');
   $('#mix-visual').classList.add('shaking');
+  $('#shake-hint').innerHTML=SCRIPT.scene3.during;
   startShakeSfx(); startParticles();
   if(!mix.raf) mix.raf=requestAnimationFrame(mixLoop);
 }
@@ -1663,7 +1815,7 @@ function shakeUp(){
   if(!mix.holding||mix.auto) return;
   mix.holding=false;
   $('#shake-btn').classList.remove('pressing');
-  if(!mix.done) $('#mix-visual').classList.remove('shaking');
+  if(!mix.done){ $('#mix-visual').classList.remove('shaking'); $('#shake-hint').innerHTML=SCRIPT.scene3.hint; }
   stopParticles(); stopShakeSfx();
 }
 function abortMixing(){
@@ -1685,8 +1837,9 @@ function finishMixing(){
   $('#mix-visual').classList.add('done');
   $('#btn-auto').disabled=true;
   $('#shake-label').innerHTML='완성!';
-  $('#mix-sub').textContent='한 잔 완성 — 잔에 따르는 중…';
-  burstParticles(); chimeComplete();
+  $('#mix-sub').textContent=SCRIPT.scene3.after;
+  $('#shake-hint').innerHTML=SCRIPT.scene3.hint;
+  burstParticles(); chimeComplete(); clinkPeak(); safeVibrate([30,40,60]);
   const tok=++mix.token;
   setTimeout(()=>{
     if(tok!==mix.token) return;
@@ -1738,6 +1891,7 @@ function radarSVG(r){
 function renderResult(r){
   const {p,bp,tp,rx,dom,lack,mood}=r;
   const inp=r.inp;
+  const cp=SCRIPT.rx[r.rxKey]||SCRIPT.rx.balance;
   const dateStr=`${inp.y}. ${pad(+inp.m)}. ${pad(+inp.d)}`;
   const pillarsData=[{k:'년주',g:p.yg,j:p.yj},{k:'월주',g:p.mg,j:p.mj},{k:'일주',g:p.dg,j:p.dj},{k:'시주',g:p.hg,j:p.hj}];
   const pillHTML=pillarsData.map(x=>{
@@ -1783,7 +1937,7 @@ function renderResult(r){
     isBal
       ? `사주 여섯 글자를 세어보면 오행이 거의 고르게 돌아갑니다. 흔한 날이 아니라, <span class="em">균형이 잡힌 날</span>입니다.`
       : `사주 여섯 글자를 세어보면 <b>${domE.name}(${domE.han}) ${tp[dom]}%</b> — ${domE.tone} 기운이 가장 셉니다. 가장 얇은 건 ${lackE.name}(${lackE.han}) ${tp[lack]}%.`,
-    rx.why
+    cp.why
   ].map((t,i)=>`<p class="${i===0?'hand':''}">${t}</p>`).join('');
 
   const baseMax=EK.reduce((a,k)=>bp[k]>bp[a]?k:a,EK[0]);
@@ -1825,6 +1979,7 @@ function renderResult(r){
         <h3>${headTitle}</h3>
       </div>
     </div>
+    <p class="rx-verdict">${cp.verdict}</p>
     <p class="story-lead">${leadText}</p>
     <div class="guest-line"><b>${dateStr}생</b> · ${hourLabel(inp.h)} · 오늘 기분 <b>${mood.full}</b><br><span style="color:#8A7357">${subLine}</span></div>
     <div class="pillars">${pillHTML}</div>
@@ -1858,6 +2013,7 @@ function renderResult(r){
       <div class="ing">${rx.ing.map(([n,q])=>`<div class="ing-row"><span>${n}</span><span>${q}</span></div>`).join('')}</div>
       <p class="rx-h" style="margin-top:16px">HOW TO BUILD</p>
       <ol class="steps-list">${rx.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <div class="rx-line"><span class="k">한마디</span>${cp.recipeLine}</div>
       <div class="rx-sip">${rx.sip}</div>
       <blockquote class="rx-quote">${rx.quote}</blockquote>
     </div>
@@ -1890,6 +2046,8 @@ function renderResult(r){
       이 영역은 제휴 활동의 일환으로, 링크를 통해 구매하실 경우 주모댕이가 일정액의 수수료를 받을 수 있습니다. 구매 가격은 동일합니다.
       <span class="must">오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다</span>
     </div>
+    <div class="shop-cat"><span class="cat-k">HOME BAR</span><b>${cp.cat}</b></div>
+    <div class="shop-copy">${cp.copy}</div>
     ${rx.items.map(it=>`
       <div class="shop-item">
         <div class="nm">${it.nm}</div>
@@ -2061,17 +2219,20 @@ async function makeShareImage(){
   c.fillStyle='rgba(218,225,217,.88)'; c.font=F(400,20,'Pretendard'); c.fillText(todayStr(),W/2,220);
   c.strokeStyle='rgba(242,196,109,.22)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(150,242); c.lineTo(W-150,242); c.stroke();
 
-  /* 결론 */
-  c.fillStyle='rgba(175,186,178,.92)'; c.font=F(400,23,'Pretendard');
-  c.fillText(isBal?'다섯 기운이 고르게 돈 날':'오늘 가장 센 기운',W/2,286);
-  const vtxt=isBal?'오늘은 오행이 고릅니다':`오늘은 ${dom.kr}(${dom.han})${josa(dom.kr,'이/가')} ${r.tp[r.dom]-(Math.max(...EK.filter(k=>k!==r.dom).map(k=>r.tp[k])))>=8?'넘칩니다':'가장 셉니다'}`;
+  /* 결론 — v3.1: 처방 6종 12자 헤드라인을 메인 크기로, 계산 판정은 보조 줄로 */
+  const cp2=SCRIPT.rx[r.rxKey]||SCRIPT.rx.balance;
+  c.fillStyle='rgba(175,186,178,.92)'; c.font=F(400,22,'Pretendard');
+  c.fillText(isBal?'다섯 기운이 고르게 돈 날':'오늘 가장 센 기운',W/2,278);
   c.fillStyle='#FBF1DD';
-  c.font=F(400,fitFont(c,vtxt,900,66,'"Black Han Sans"'),'"Black Han Sans"');
-  c.fillText(vtxt,W/2,358);
-  c.fillStyle='rgba(242,196,109,.94)'; c.font=F(400,23,'Pretendard');
-  c.fillText(isBal?`가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`:`${dom.han}(${dom.kr}) ${r.tp[r.dom]}%  ·  가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`,W/2,398);
-  c.fillStyle='rgba(162,174,166,.84)'; c.font=F(400,19,'Pretendard');
-  c.fillText('오늘의 기분 · '+r.mood.full,W/2,430);
+  c.font=F(400,fitFont(c,cp2.card,960,74,'"Black Han Sans"'),'"Black Han Sans"');
+  c.fillText(cp2.card,W/2,352);
+  const vtxt=isBal?'오늘은 오행이 고릅니다':`오늘은 ${dom.kr}(${dom.han})${josa(dom.kr,'이/가')} ${r.tp[r.dom]-(Math.max(...EK.filter(k=>k!==r.dom).map(k=>r.tp[k])))>=8?'넘칩니다':'가장 셉니다'}`;
+  c.fillStyle='rgba(242,196,109,.94)'; c.font=F(400,fitFont(c,vtxt,900,30,'Pretendard'),'Pretendard');
+  c.fillText(vtxt,W/2,392);
+  c.fillStyle='rgba(242,196,109,.78)'; c.font=F(400,21,'Pretendard');
+  c.fillText(isBal?`가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`:`${dom.han}(${dom.kr}) ${r.tp[r.dom]}%  ·  가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`,W/2,420);
+  c.fillStyle='rgba(162,174,166,.84)'; c.font=F(400,18,'Pretendard');
+  c.fillText('오늘의 기분 · '+r.mood.full,W/2,446);
 
   /* 칵테일 아치 */
   const dcx=540, dcy=688, dr=214;
@@ -2158,7 +2319,7 @@ function goReMood(){
   abortMixing();
   if($('#step-mood').hidden===false){
     const b=$('#s2-bubble2');
-    if(b) b.textContent='다른 기분으로 한 잔 더 지어드릴까요? 하나만 골라주세요.';
+    if(b) b.textContent=SCRIPT.scene2.again;
   }
   show('v-input');
 }
@@ -2205,7 +2366,7 @@ $('#btn-to-intro').addEventListener('click',()=>show('v-intro'));
 $('#btn-birth').addEventListener('click',submitBirth);
 $('#btn-go').addEventListener('click',()=>{
   if(!state.birthDone) return;
-  if(!state.mood){ $('#s2-bubble2').textContent='오늘 기분을 하나만 골라주세요. 그 기운으로 한 잔을 지어드릴게요.'; return; }
+  if(!state.mood){ $('#s2-bubble2').textContent=SCRIPT.scene2.noMood; return; }
   store.set('guest.mood',state.mood);
   pending=analyze({y:state.y,m:state.m,d:state.d,h:state.h,mood:state.mood});
   startMixing();
@@ -2231,6 +2392,8 @@ window.addEventListener('blur',()=>{ if(mix.holding&&!mix.auto) shakeUp(); });
 $('#btn-auto').addEventListener('click',()=>{
   if(mix.done||mix.holding) return;
   mix.holding=true; mix.auto=true; mix.last=0;
+  $('#mix-sub').textContent=SCRIPT.scene3.auto;
+  $('#shake-hint').innerHTML=SCRIPT.scene3.during;
   $('#shake-btn').classList.add('pressing');
   $('#mix-visual').classList.add('shaking');
   startShakeSfx(); startParticles();
@@ -2291,6 +2454,7 @@ $('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal')
   if(b){ $('#again').classList.add('on'); $('#btn-resume').style.display='block'; }
   buildEmbers();
   openDoor();
+  prepareS1();
   s1PlayLine(0);
 })();
 </script>
