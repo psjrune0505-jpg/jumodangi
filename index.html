@@ -1019,6 +1019,14 @@ function glassMarkup(kind,uid){
 }
 
 /* ---------- 주모댕이 ---------- */
+/* 같은 페이지에 두 번 그릴 때 SVG defs id가 겹치면 뒤 인스턴스의 그라디언트가
+   숨겨진 뷰포트의 defs를 가리켜 검게 나온다 → 인스턴스별로 id를 분리한다 */
+function mountDog(el,sfx){
+  if(!el) return;
+  el.innerHTML=dogSVG()
+    .replace(/id="([A-Za-z0-9_-]+)"/g, 'id="$1_'+sfx+'"')
+    .replace(/url\(#([A-Za-z0-9_-]+)\)/g, 'url(#$1_'+sfx+')');
+}
 function dogSVG(){
   return `
 <defs>
@@ -1605,9 +1613,8 @@ $('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal')
 
 /* ---------- 초기화 ---------- */
 (function init(){
-  $('#dog').innerHTML=dogSVG();
-  const tailDog=document.getElementById('dog-tail');
-  if(tailDog) tailDog.innerHTML=dogSVG();
+  mountDog(document.getElementById('dog'),'in');
+  mountDog(document.getElementById('dog-tail'),'tail');
   renderMoods();
   renderSample();
   const d=new Date();
