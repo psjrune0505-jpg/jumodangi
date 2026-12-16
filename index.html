@@ -801,7 +801,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <div class="scene-dots"><i class="on"></i><i class="on"></i><i></i><i></i><span>02 / 04</span></div>
     </div>
 
-    <div class="chat-row">
+    <div class="chat-row" id="s2-hello">
       <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
       <div class="bubble">태어난 날만 살짝 알려주세요. <b>기운부터 짚어볼게요.</b></div>
     </div>
@@ -1675,11 +1675,13 @@ function setupBirthUI(p,opts){
   opts=opts||{};
   $('#birth-card').style.display='none';
   $('#summon').hidden=true;
+  const hello=$('#s2-hello'); if(hello) hello.style.display='none';
   $('#step-mood').hidden=false;
   $('#birth-summary').innerHTML=`<span class="bs-when"><b>${state.y}.${pad(state.m)}.${pad(state.d)}</b> · ${hourLabel(state.h)}</span><span class="bs-pillar">${pillarText(p)}</span><button type="button" class="edit" id="btn-edit-birth">수정</button>`;
   $('#btn-edit-birth').addEventListener('click',()=>{
     $('#step-mood').hidden=true;
     $('#summon').hidden=true;
+    const hello=$('#s2-hello'); if(hello) hello.style.display='';
     $('#birth-card').style.display='block';
     window.scrollTo({top:0,behavior:'smooth'});
   });
