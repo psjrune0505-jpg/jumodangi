@@ -284,6 +284,11 @@ function renderResult(r){
   }));
 
   requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-body')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
+
+  /* 공유 카드용 이미지 미리 로드 — 저장 버튼이 늦게 뜨지 않게 */
+  ['assets/bg-hanok-bar.webp','assets/'+drink.img,'assets/jumodangi-welcome.webp'].forEach(src=>{
+    try{ const im=new Image(); im.src=src; }catch(e){}
+  });
 }
 
 function selectTab(i){
