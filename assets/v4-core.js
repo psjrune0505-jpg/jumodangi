@@ -166,11 +166,13 @@ function matchLex(text){
     if(best){ used.add(e.w); hits.push({...e, token:best, how:'word'}); }
   });
   if(!hits.length){
-    // 초성 fallback — 입력이 초성 위주일 때만 (예: ㅈㅈ → 짜증)
-    const inCho=chosungOf(input);
-    if(inCho.length>=2){
+    // 초성 fallback — 입력이 '초성만'일 때만 (예: ㅈㅈ → 짜증). 한글 문장에는 쓰지 않는다.
+    const compact=onlyHangul(String(text||''));
+    const jamoOnly=compact.length>0&&/^[\u3131-\u318E]+$/.test(compact);
+    if(jamoOnly){
+      const inCho=chosungOf(compact);
       Object.keys(CHO_MAP).forEach(k=>{
-        if(inCho===k||(k.length>=2&&inCho.includes(k))){
+        if(inCho===k||(k.length>=2&&inCho.indexOf(k)===0)){
           const e=CHO_MAP[k];
           if(!hits.find(h=>h.w===e.w)) hits.push({...e, token:k, how:'cho'});
         }
@@ -338,8 +340,11 @@ function buildNarrative(r){
   /* 왜 오늘 이랬나 — 4문단 */
   const p1=crossT||`타고난 ${ELEM[ilEl].han} 위에 오늘 ${ELEM[dom].han}가 얹혔습니다.`;
   const p2=`오늘 고른 기분은 ‘${chip.label}’(${intenWord?intenWord.adv:''})입니다. ${chip.dt&&Object.keys(chip.dt).length?`이 선택이 ${deltaTxt}를 더했습니다. `:''}${detail.tale}`;
+  const deltaSum=Object.keys(lex.delta).reduce((a,k)=>a+Math.abs(lex.delta[k]),0);
   const p3=lex.matched
-    ?`‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 근거를 하나 더했습니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'보정은 총 ±1.5를 넘지 않게 잘라 두었습니다.':''}`
+    ? (deltaSum>0
+      ? `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 근거를 하나 더했습니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'보정은 총 ±1.5를 넘지 않게 잘라 두었습니다.':''}`
+      : `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어는 오행을 흔들지 않았습니다. 균형 쪽으로 읽었고, 사주 원값을 그대로 둡니다.`)
     :`단어를 비워두셨으니 오늘의 판정은 사주와 기분 두 층으로만 섭니다. 이것만으로도 충분합니다.`;
   const p4=`그래서 오늘 필요한 건 ${domN.help} 처방은 <span class="em">${esc(drink.name)}</span>입니다. ${esc(drink.rel[0])}.`;
   const suppress = (chip.ax!=='balance' && r.axis!==chip.ax)

@@ -317,10 +317,11 @@ function updateLex(){
     return;
   }
   miss.classList.remove('on');
+  const applied=Object.entries(m.delta).filter(([,v])=>v!==0)
+    .map(([k,v])=>`<span class="lex-hit${k==='geum'||k==='su'?' taste':''}">적용 ${ELEM[k].han} <i>${v>0?'+':''}${v}</i></span>`).join('');
   box.innerHTML=m.hits.map(h=>{
-    const d=Object.entries(h.dt).map(([k,val])=>`${ELEM[k].han}${val>0?'+':''}${val}`).join(' ');
-    return `<span class="lex-hit${h.fam==='취'?' taste':''}">${esc(h.w)} <i>${d}</i></span>`;
-  }).join('')+(m.capped?`<span class="lex-hit">상한 적용 <i>±1.5</i></span>`:'');
+    return `<span class="lex-hit">${esc(h.w)} <i>${LEX_FAM_LABEL[h.fam]||''}</i></span>`;
+  }).join('')+(applied||`<span class="lex-hit">보정 없음 <i>균형 유지</i></span>`)+(m.capped?`<span class="lex-hit taste">상한 <i>±1.5</i></span>`:'');
   paintReaction();
 }
 let noteTimer=null;
@@ -640,6 +641,7 @@ function finishMixing(){
 }
 function goReMood(){
   abortMixing();
+  renderLastMoodShortcut();
   if(state.chip){
     const b=$('#s2-bubble2');
     if(b) b.textContent='다른 기분으로 한 잔 더 지어드릴까요? 하나만 골라주세요.';
