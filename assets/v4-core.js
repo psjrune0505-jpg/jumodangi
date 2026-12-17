@@ -308,11 +308,16 @@ function buildNarrative(r){
     p:[
       isBal?domN.lines[0]:domN.lines[0],
       isBal?domN.lines[1]:`${lackN.k} — ${lackN.line}`,
-      isBal?'':`타고난 사주에서는 ${ELEM[dom].han} ${bp[dom]}%였는데, 오늘 ${tp[dom]}%가 됐습니다. 넘치는 쪽이 오늘 하루의 성질을 정합니다.`
+      isBal?'':(tp[dom]>bp[dom]
+        ? `타고난 사주에서는 ${ELEM[dom].han} ${bp[dom]}%였는데, 오늘 ${tp[dom]}%로 더 두꺼워졌습니다. 넘치는 쪽이 오늘 하루의 성질을 정합니다.`
+        : tp[dom]<bp[dom]
+          ? `타고난 사주에서는 ${ELEM[dom].han} ${bp[dom]}%였고 오늘은 ${tp[dom]}%로 조금 옅어졌습니다. 그래도 가장 두꺼운 쪽은 그대로입니다.`
+          : `타고난 사주에서도 ${ELEM[dom].han} ${bp[dom]}%, 오늘도 ${tp[dom]}%로 같습니다.`)
     ].filter(Boolean),
     ev: EK.map(k=>`${ELEM[k].han} ${tp[k]}%`)
   };
   /* 3층 */
+  const lastHitW=lex.hits.length?lex.hits[lex.hits.length-1].w:'';
   const lexLine=lex.matched
     ? `‘${lex.hits.map(h=>h.w).join('·')}’ — ${lex.hits.map(h=>h.note).filter(Boolean).slice(0,2).join(', ')}${lex.capped?' (상한 적용)':''}`
     : '주관식 없음 — 사주와 기분만으로 판정';
@@ -323,7 +328,7 @@ function buildNarrative(r){
       chip.hint+'.',
       detail.tale,
       lex.matched
-        ? `여기에 ‘${lex.hits.map(h=>h.w).join('·')}’${josa(lex.hits[0].w,'이라는/라는')} 단어가 ${Object.entries(lex.delta).filter(([,v])=>v!==0).map(([k,v])=>`${ELEM[k].han} ${v>0?'+':''}${v}`).join(', ')}를 더했습니다. 사주를 바꾸지 않고, 오늘의 무게만 조금 옮긴 값입니다.`
+        ? `여기에 ‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 ${Object.entries(lex.delta).filter(([,v])=>v!==0).map(([k,v])=>`${ELEM[k].han} ${v>0?'+':''}${v}`).join(', ')}를 더했습니다. 사주를 바꾸지 않고, 오늘의 무게만 조금 옮긴 값입니다.`
         : '주관식은 비워두셨습니다. 억지로 읽지 않고, 사주와 기분 두 층만으로 판정했습니다.'
     ],
     ev:[chip.label, lexLine]
@@ -334,7 +339,7 @@ function buildNarrative(r){
   const p1=crossT||`타고난 ${ELEM[ilEl].han} 위에 오늘 ${ELEM[dom].han}가 얹혔습니다.`;
   const p2=`오늘 고른 기분은 ‘${chip.label}’(${intenWord?intenWord.adv:''})입니다. ${chip.dt&&Object.keys(chip.dt).length?`이 선택이 ${deltaTxt}를 더했습니다. `:''}${detail.tale}`;
   const p3=lex.matched
-    ?`‘${lex.hits.map(h=>h.w).join('·')}’${josa(lex.hits[0].w,'이라는/라는')} 단어가 근거를 하나 더했습니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'보정은 총 ±1.5를 넘지 않게 잘라 두었습니다.':''}`
+    ?`‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 근거를 하나 더했습니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'보정은 총 ±1.5를 넘지 않게 잘라 두었습니다.':''}`
     :`단어를 비워두셨으니 오늘의 판정은 사주와 기분 두 층으로만 섭니다. 이것만으로도 충분합니다.`;
   const p4=`그래서 오늘 필요한 건 ${domN.help} 처방은 <span class="em">${esc(drink.name)}</span>입니다. ${esc(drink.rel[0])}.`;
   const suppress = (chip.ax!=='balance' && r.axis!==chip.ax)

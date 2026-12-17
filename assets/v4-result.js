@@ -45,7 +45,7 @@ function renderResult(r){
   const {p,bp,tp,drink,chip,detail,inp}=r;
   last=r;
   MET.inc('result_view');
-  try{ store.set('guest.lastResult',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,h:inp.h,chip:r.chip.id,inten:r.coef,text:inp.text||''})); }catch(e){}
+  try{ store.set('guest.lastResult',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,h:inp.h,chip:r.chip.id,inten:r.coef,text:inp.text||'',drink:drink.id})); }catch(e){}
   try{ store.set('guest.lastMood',JSON.stringify({chip:r.chip.id,inten:r.coef,date:new Date().toISOString().slice(0,10)})); }catch(e){}
 
   const domE=ELEM[r.dom], lackE=ELEM[r.lack];
@@ -241,7 +241,7 @@ function renderResult(r){
         <div class="elem-legend"><i style="background:rgba(36,31,24,.22)"></i>타고난<i style="background:${domE.hex}"></i>오늘</div>
       </div>
       <div class="ebars">${bars}</div>
-      <div class="elem-note">${r.isBal?'다섯 기운이 14%p 안에서 고르게 놓였습니다. 이런 날은 새것보다 오래된 것이 맞습니다.':'가장 얇은 기운은 '+lackE.name+'('+lackE.han+') '+tp[r.lack]+'%입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — '+esc(drink.rel[0])+'.'}</div>
+      <div class="elem-note">${r.isBal?'다섯 기운이 14%p 안에서 고르게 놓였습니다. 이런 날은 새것보다 오래된 것이 맞습니다.':'가장 얇은 기운은 '+EK.filter(k=>tp[k]===tp[r.lack]).map(k=>ELEM[k].name+'('+ELEM[k].han+') '+tp[k]+'%').join(' · ')+'입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — '+esc(drink.rel[0])+'.'}</div>
       <div class="v4-chips" style="justify-content:flex-start;margin-top:10px">${lexLine}</div>
     </div>
 
@@ -460,7 +460,7 @@ async function makeShareImage(){
   c.fillStyle='rgba(232,222,204,.95)'; c.font=F(400,23,'Pretendard');
   wrapLines(c,drink.tag,860).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,984+i*31));
 
-  drawRadarCanvas(c,r,540,1204,84);
+  drawRadarCanvas(c,r,540,1188,78);
 
   /* 왜 이 잔 — 한 줄 */
   const one=r.isBal
@@ -468,7 +468,7 @@ async function makeShareImage(){
     : `${dom.name}(${dom.han}) ${r.tp[r.dom]}%가 가장 두껍고 ${lackE.name}(${lackE.han})${josa(lackE.kr,'은/는')} ${r.tp[r.lack]}%. ${drink.rel[0]}.`;
   const sumLines=wrapLines(c,one,860).slice(0,2);
   c.fillStyle='rgba(240,233,219,.95)'; c.font=F(400,23,'Pretendard');
-  sumLines.forEach((l,i)=>c.fillText(l,W/2,1352+i*31));
+  sumLines.forEach((l,i)=>c.fillText(l,W/2,1356+i*31));
 
   const qTop=1420, qH=118;
   c.fillStyle='rgba(242,196,109,.08)'; c.fillRect(62,qTop,W-124,qH);
@@ -519,6 +519,7 @@ function resumeFlow(){
   const p=pillars(y,m,d,h===''?null:+h);
   setupBirthUI(p,{});
   const r=analyze({y,m,d,h,chip:data.chip,inten:state.inten,text:state.text});
+  if(data.drink&&DRINKS.find(d=>d.id===data.drink&&d.axis===r.axis)) r.drink=DRINKS.find(d=>d.id===data.drink);
   pending=r; renderResult(r); show('v-card');
   blip(660,.04,.25);
 }
