@@ -186,8 +186,10 @@ function matchLex(text){
     if(!prev||(h.w===key&&prev.w!==key)) byToken[key]=h;
   });
   const uniq=Object.keys(byToken).map(k=>byToken[k]);
-  uniq.sort((a,b)=>(b.token||'').length-(a.token||'').length);
-  const top=uniq.slice(0,3);
+  // 한 단어 안에 들어 있는 짧은 동의어(연말 ⊂ 연말정산)는 버린다
+  const distinct=uniq.filter(h=>!uniq.some(o=>o!==h&&(o.token||'').length>(h.token||'').length&&(o.token||'').indexOf(h.token||'')>=0));
+  distinct.sort((a,b)=>(b.token||'').length-(a.token||'').length);
+  const top=distinct.slice(0,3);
   const raw={};
   top.forEach(h=>Object.entries(h.dt).forEach(([k,v])=>{ raw[k]=(raw[k]||0)+v; }));
   const delta={};
