@@ -121,9 +121,9 @@ function renderResult(r){
             <span class="th"><img src="assets/${a.img}" alt="" loading="lazy"></span>
             <span class="bx">
               <span class="nm">${esc(a.name)}</span>
-              <span class="mt">${esc(a.cat)} · ${esc(a.abv)}</span>
-              <span class="go">이 잔으로 보기 →</span>
+              <span class="mt">${esc(a.cat)} · ${esc(a.abv)} · ${esc(a.temp)}</span>
             </span>
+            <span class="go">이 잔으로 →</span>
           </button>`).join('')}
       </div>
       <div class="pair-card">
@@ -145,8 +145,6 @@ function renderResult(r){
               data-partner="AF4622493" data-subid="${subid}">구매</a>
            <a class="buy nv" href="${item.nv}" target="_blank" rel="noopener noreferrer sponsored"
               data-space="1028269244543648" data-subid="${subid}">네이버</a>`;
-    }else{
-      buy='<span class="buy-none">마트</span>';
     }
     return `<div class="ing-row">
       <div class="nm">${esc(it.n)}${item?`<em>구매: ${esc(item.nm)}</em>`:''}</div>
@@ -197,12 +195,9 @@ function renderResult(r){
       <div class="shop-cat"><span class="cat-k">PAIRING</span><b>${esc(drink.pair.nm)}</b></div>
       <div class="shop-copy">${esc(drink.pair.why)}</div>
       <div class="v4-chips" style="justify-content:flex-start;margin-top:8px">${foodList.slice(0,3).map(f=>`<span class="v4-chip">${esc(f)}</span>`).join('')}</div>
-      <div class="disclosure">
-        이 화면의 구매 링크는 제휴 활동의 일환으로, 링크를 통해 구매하실 경우 주모댕이가 일정액의 수수료를 받을 수 있습니다. 구매 가격은 동일합니다.
-        <span class="must">오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다</span>
-        <span class="must" style="color:#8FA096;font-weight:500">와인·위스키의 브랜드명은 표기하지 않습니다(품종·스타일만 안내). 가격 정보는 제공하지 않습니다.</span>
-      </div>
-      <div class="partner-id">제휴 링크 · 쿠팡 파트너스 / 네이버 쇼핑 커넥트</div>
+      <div class="partner-id" style="margin-top:10px">제휴 링크 · 쿠팡 파트너스 / 네이버 쇼핑 커넥트<br>
+        오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다<br>
+        와인·위스키의 브랜드명은 표기하지 않습니다(품종·스타일만 안내). 가격 정보는 제공하지 않습니다.</div>
     </div>`;
 
   const todoHTML=`
