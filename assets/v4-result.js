@@ -1,0 +1,662 @@
+/* ============================================================
+   주모댕이 v4.0 — 결과 렌더 · 3층 레시피 탭 · 대안 교체 · 9:16 공유 카드 · 초기화
+   ============================================================ */
+
+/* ---------- 오행 레이더 (SVG · 종이 카드용) ---------- */
+function radarSVG(r){
+  const keys=EK, cx=160, cy=150, R=88;
+  const maxV=Math.max(20,Math.ceil(Math.max(...keys.map(k=>Math.max(r.tp[k],r.bp[k])))/10)*10);
+  const ang=i=>-Math.PI/2+i*Math.PI*2/5;
+  const pt=(i,v)=>{ const rr=R*Math.min(1,Math.max(0,v)/maxV); return [cx+Math.cos(ang(i))*rr, cy+Math.sin(ang(i))*rr]; };
+  const grid=[0.25,0.5,0.75,1].map(f=>{
+    const pts=keys.map((k,i)=>{ const rr=R*f; return `${(cx+Math.cos(ang(i))*rr).toFixed(1)},${(cy+Math.sin(ang(i))*rr).toFixed(1)}`; }).join(' ');
+    return `<polygon points="${pts}" fill="${f===1?'rgba(255,255,255,.36)':'none'}" stroke="rgba(36,31,24,${f===1?'.26':'.12'})" stroke-width="${f===1?1.3:1}"/>`;
+  }).join('');
+  const axes=keys.map((k,i)=>{
+    const x=cx+Math.cos(ang(i))*R, y=cy+Math.sin(ang(i))*R;
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(36,31,24,.14)" stroke-width="1"/>`;
+  }).join('');
+  const basePts=keys.map((k,i)=>pt(i,r.bp[k]).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const todayPts=keys.map((k,i)=>pt(i,r.tp[k]).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const dots=keys.map((k,i)=>{
+    const [x,y]=pt(i,r.tp[k]); const e=ELEM[k];
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${e.hex}" stroke="#FBF3E2" stroke-width="1.6"/>`;
+  }).join('');
+  const labels=keys.map((k,i)=>{
+    const e=ELEM[k]; const lr=R+30;
+    const lx=cx+Math.cos(ang(i))*lr, ly=cy+Math.sin(ang(i))*lr;
+    const c=Math.cos(ang(i));
+    const anchor=Math.abs(c)<0.25?'middle':(c>0?'start':'end');
+    const dy=anchor==='middle'?(Math.sin(ang(i))<0?0:12):4;
+    return `<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anchor}" style="font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;fill:${e.ink}">${e.han} ${r.tp[k]}%</text>`;
+  }).join('');
+  return `<svg class="radar-svg" viewBox="0 0 320 272" role="img" aria-label="오행 균형 레이더 — 목 ${r.tp.mok}%, 화 ${r.tp.hwa}%, 토 ${r.tp.to}%, 금 ${r.tp.geum}%, 수 ${r.tp.su}%">
+    ${grid}${axes}
+    <polygon points="${basePts}" fill="rgba(36,31,24,.06)" stroke="rgba(36,31,24,.4)" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <polygon class="radar-today" points="${todayPts}" fill="rgba(231,166,70,.3)" stroke="#B8812C" stroke-width="2.4" stroke-linejoin="round"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+const GLASS_KR={highball:'하이볼',martini:'마티니 글래스',rocks:'록스 글래스',mug:'머그',coupe:'쿠페 글래스',wine:'와인 글래스',flute:'플루트',shot:'샷 글래스'};
+
+/* ---------- 결과 렌더 ---------- */
+function renderResult(r){
+  const {p,bp,tp,drink,chip,detail,inp}=r;
+  last=r;
+  MET.inc('result_view');
+  try{ store.set('guest.lastResult',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,h:inp.h,chip:r.chip.id,inten:r.coef,text:inp.text||''})); }catch(e){}
+  try{ store.set('guest.lastMood',JSON.stringify({chip:r.chip.id,inten:r.coef,date:new Date().toISOString().slice(0,10)})); }catch(e){}
+
+  const domE=ELEM[r.dom], lackE=ELEM[r.lack];
+  const dateStr=`${inp.y}. ${pad(+inp.m)}. ${pad(+inp.d)}`;
+  const pillarsData=[{k:'년주',g:p.yg,j:p.yj},{k:'월주',g:p.mg,j:p.mj},{k:'일주',g:p.dg,j:p.dj},{k:'시주',g:p.hg,j:p.hj}];
+  const pillHTML=pillarsData.map(x=>{
+    if(x.g===null||x.g===undefined) return `<div class="pill"><div class="pill-k">${x.k}</div><div class="pill-c" style="opacity:.26">—</div><div class="pill-r">모름</div></div>`;
+    const e1=ELEM[GAN_EL[x.g]], e2=ELEM[JI_EL[x.j]];
+    return `<div class="pill">
+      <div class="pill-k">${x.k}</div>
+      <div class="pill-c"><span style="color:${e1.ink}">${GAN[x.g]}</span><span style="color:${e2.ink}">${JI[x.j]}</span></div>
+      <div class="pill-r">${GAN_KR[x.g]}${JI_KR[x.j]}</div>
+    </div>`;
+  }).join('');
+
+  const denom=Math.max(10,...EK.map(k=>Math.max(tp[k],bp[k])));
+  const wOf=v=>Math.round(v/denom*92);
+  const bars=EK.map(k=>{
+    const e=ELEM[k];
+    return `<div class="ebar">
+      <div class="han" style="color:${e.ink}">${e.han}</div>
+      <div class="track"><div class="ghost" style="width:${wOf(bp[k])}%"></div><div class="fill" data-w="${wOf(tp[k])}" style="background:linear-gradient(90deg,${e.hex}cc,${e.hex})"></div></div>
+      <div class="pct">${tp[k]}<em>%</em></div>
+    </div>`;
+  }).join('');
+
+  const intenLabel=(MOOD_INTENSITY.find(x=>Math.abs(x.v-r.coef)<0.01)||MOOD_INTENSITY[1]).label;
+  const lexLine=r.lex.matched
+    ? r.lex.hits.map(h=>`<span class="v4-chip g">‘${esc(h.w)}’ ${h.note?`· ${esc(h.note)}`:''}</span>`).join('')
+    : `<span class="v4-chip">주관식 없음</span>`;
+
+  /* --- 히어로 --- */
+  $('#c-date').textContent=`${todayStr()} · ${dateStr}생 · ${chip.label} ${intenLabel}`;
+  const dimg=$('#c-drink-img');
+  dimg.src='assets/'+drink.img; dimg.alt=`${drink.name} 일러스트`;
+  dimg.onerror=()=>{ dimg.src='assets/cocktail-gin-tonic.webp'; };
+  $('#c-name').textContent=drink.name;
+  $('#c-en').textContent=drink.en;
+  $('#c-tag').textContent=drink.tag;
+  $('#c-rel').innerHTML=drink.rel.map(x=>`<span class="rel-chip">${esc(x)}</span>`).join('')
+    +`<span class="rel-chip">${esc(drink.cat)} · ${esc(drink.abv)}</span>`;
+  $('#c-meta').innerHTML=`
+    <div><dt>GLASS</dt><dd>${GLASS_KR[drink.glass]||drink.glass}</dd></div>
+    <div><dt>ABV</dt><dd>${esc(drink.abv)}</dd></div>
+    <div><dt>SERVE</dt><dd>${esc(drink.temp)}</dd></div>`;
+
+  /* --- 진단 3층 --- */
+  const layerHTML=r.layers.map(L=>`
+    <div class="layer">
+      <span class="no">${L.no}</span>
+      <div class="k">${esc(L.k)}</div>
+      <h4>${L.h}</h4>
+      ${L.p.map(t=>`<p>${t}</p>`).join('')}
+      <div class="ev">${L.ev.map(e=>`<span>${esc(e)}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const narr=r.narrative;
+  const narrHTML=`
+    <div class="v4-narr">
+      <div class="q">${esc(narr.q)}</div>
+      ${narr.ps.map(t=>`<p>${t}</p>`).join('')}
+      <div class="src">3층 판정 · 일간 ${GAN[p.dg]}${ELEM[GAN_EL[p.dg]].han} / ${r.isBal?'五行 균형':ELEM[r.dom].han+' 과다'} / ${esc(chip.label)}${r.lex.matched?' + 주관식':''}</div>
+    </div>
+    ${narr.tail?`<p class="rx-verdict" style="margin-top:10px">${esc(narr.tail)}</p>`:''}`;
+
+  /* --- 대안 + 페어링 --- */
+  const altHTML=r.alts.length?`
+    <div class="alt-sec">
+      <div class="alt-head"><span class="t">오늘의 대안 두 잔</span><span class="s">SAME AXIS · DIFFERENT WEIGHT</span></div>
+      <div class="alt-row">
+        ${r.alts.map(a=>`
+          <button class="alt-card" type="button" data-alt="${a.id}">
+            <span class="th"><img src="assets/${a.img}" alt="" loading="lazy"></span>
+            <span class="bx">
+              <span class="nm">${esc(a.name)}</span>
+              <span class="mt">${esc(a.cat)} · ${esc(a.abv)}</span>
+              <span class="go">이 잔으로 보기 →</span>
+            </span>
+          </button>`).join('')}
+      </div>
+      <div class="pair-card">
+        <span class="ic">🍽️</span>
+        <div>
+          <div class="nm">페어링 · ${esc(drink.pair.nm)}</div>
+          <div class="wh">${esc(drink.pair.why)}</div>
+        </div>
+      </div>
+    </div>`:'';
+
+  /* --- 재료표 (제휴 자리 · 고지 먼저) --- */
+  const ingRows=drink.ing.map((it,i)=>{
+    const item=it.item?ITEMS[it.item]:null;
+    let buy='';
+    if(item){
+      const subid=`jumodangi_${drink.id}_${it.item}`;
+      buy=`<a class="buy" href="${item.cp}" target="_blank" rel="noopener noreferrer sponsored"
+              data-partner="AF4622493" data-subid="${subid}">구매</a>
+           <a class="buy nv" href="${item.nv}" target="_blank" rel="noopener noreferrer sponsored"
+              data-space="1028269244543648" data-subid="${subid}">네이버</a>`;
+    }else{
+      buy='<span class="buy-none">마트</span>';
+    }
+    return `<div class="ing-row">
+      <div class="nm">${esc(it.n)}${item?`<em>구매: ${esc(item.nm)}</em>`:''}</div>
+      <span class="q">${esc(it.q)}</span>
+      ${buy}
+    </div>`;
+  }).join('');
+
+  const ingHTML=`
+    <div class="partner-note">
+      <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
+      오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다.
+    </div>
+    <div class="ing-table">${ingRows}</div>
+    <div class="shop-tools">
+      ${drink.ing.filter(x=>x.item).slice(0,3).map(x=>{
+        const item=ITEMS[x.item];
+        return `<div class="tool-row">
+          <div class="tx"><div class="nm">${esc(item.nm)}</div><div class="wh">${esc(item.why)}</div></div>
+          <a class="buy" href="${item.cp}" target="_blank" rel="noopener noreferrer sponsored" data-partner="AF4622493" data-subid="jumodangi_${drink.id}_${x.item}_tool">구매</a>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  /* --- 3층 레시피 --- */
+  const stepList=(arr)=>arr.map((s,i)=>`<div class="stepx"><span class="n">${i+1}</span><div class="tx">${esc(s.s)}<span class="w">${esc(s.w||'')}</span></div></div>`).join('');
+  const buildHTML=`
+    <div class="build-card">
+      <div class="build-head"><span class="l">HOW TO BUILD · 3 WAYS</span><span class="r">${esc(drink.en)}</span></div>
+      <div class="tabs" role="tablist">
+        <span class="tab-ink" data-i="0" aria-hidden="true"></span>
+        <button class="tab sel" data-tab="0" role="tab" aria-selected="true">바 버전<small>BAR</small></button>
+        <button class="tab" data-tab="1" role="tab" aria-selected="false">집에서<small>HOME</small></button>
+        <button class="tab" data-tab="2" role="tab" aria-selected="false">1분<small>NO TOOL</small></button>
+      </div>
+      <div class="tabp on" data-panel="0">${stepList(drink.bar)}</div>
+      <div class="tabp" data-panel="1">${stepList(drink.home)}</div>
+      <div class="tabp" data-panel="2">${stepList(drink.quick)}</div>
+      <div class="build-foot"><b>한마디</b> ${esc(drink.sip)}</div>
+    </div>`;
+
+  /* --- 안주·홈바 + 고지 --- */
+  const foodList=drink.pair.food.split(',').map(s=>s.trim()).filter(Boolean);
+  const extraHTML=`
+    <div class="shop" style="margin-top:14px">
+      <div class="shop-title">오늘 이 잔과 어울리는 안주 · 홈바</div>
+      <div class="shop-sub">없는 건 사지 않아도 됩니다. 있는 것부터 쓰세요.</div>
+      <div class="shop-cat"><span class="cat-k">PAIRING</span><b>${esc(drink.pair.nm)}</b></div>
+      <div class="shop-copy">${esc(drink.pair.why)}</div>
+      <div class="v4-chips" style="justify-content:flex-start;margin-top:8px">${foodList.slice(0,3).map(f=>`<span class="v4-chip">${esc(f)}</span>`).join('')}</div>
+      <div class="disclosure">
+        이 화면의 구매 링크는 제휴 활동의 일환으로, 링크를 통해 구매하실 경우 주모댕이가 일정액의 수수료를 받을 수 있습니다. 구매 가격은 동일합니다.
+        <span class="must">오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다</span>
+        <span class="must" style="color:#8FA096;font-weight:500">와인·위스키의 브랜드명은 표기하지 않습니다(품종·스타일만 안내). 가격 정보는 제공하지 않습니다.</span>
+      </div>
+      <div class="partner-id">제휴 링크 · 쿠팡 파트너스 / 네이버 쇼핑 커넥트</div>
+    </div>`;
+
+  const todoHTML=`
+    <div class="todo-card">
+      <div class="sec-title"><span class="n">4</span><span class="t">오늘의 숙제</span><span class="en">TODAY'S TASK</span></div>
+      <div class="todo-list" id="todos">${drink.todo.map((t,i)=>`<div class="todo" data-i="${i}"><span class="box"></span><span class="tx">${esc(t)}</span></div>`).join('')}</div>
+      <div class="forbid"><b>한 잔 전에</b>${esc(drink.forbid)}</div>
+      <div class="rx-sip" style="margin-top:10px;color:#C9BFAE">${drink.day}</div>
+    </div>`;
+
+  /* --- 조립 --- */
+  $('#c-body').innerHTML=`
+  <div class="paper">
+    <div class="k2">사주 명식 · 四柱命式</div>
+    <div class="verdict">
+      <div class="em-ico" style="color:${domE.ink}">${r.isBal?'中':domE.han}</div>
+      <div>
+        <div class="verdict-k">TODAY'S READING</div>
+        <h3>${r.isBal?'오늘은 오행이 고릅니다':`오늘은 ${domE.kr}(${domE.han})${josa(domE.kr,'이/가')} ${r.gap>=8?'넘칩니다':'가장 셉니다'}`}</h3>
+      </div>
+    </div>
+    <p class="rx-verdict">${r.isBal?'넘치는 기운 없이 고르게 놓인 날입니다. 오늘의 판정은 사주·기분·한 단어 세 층으로 섭니다.':drink.why}</p>
+    <div class="guest-line"><b>${dateStr}생</b> · ${hourLabel(inp.h)} · 오늘 기분 <b>${esc(chip.label)} · ${intenLabel}</b><br>
+      <span style="color:#8A7357">${r.isBal?`가장 두꺼운 ${domE.han} ${tp[r.dom]}% · 가장 얇은 ${lackE.han} ${tp[r.lack]}%`:`${domE.han} ${tp[r.dom]}% · 2위 ${ELEM[EK.filter(k=>k!==r.dom).reduce((a,k)=>tp[k]>tp[a]?k:a,EK[0])].han} ${Math.max(...EK.filter(k=>k!==r.dom).map(k=>tp[k]))}% · 가장 얇은 ${lackE.han} ${tp[r.lack]}%`}</span>
+    </div>
+    <div class="pillars">${pillHTML}</div>
+
+    <div class="story-sec">
+      <div class="sec-title"><span class="n">1</span><span class="t">3층 판정 — 왜 이 잔인가</span><span class="en">THREE LAYERS</span></div>
+      <div class="diag-top" style="display:none"></div>
+      <div class="diag-wrap">${layerHTML}</div>
+      ${narrHTML}
+    </div>
+
+    <div class="story-sec">
+      <div class="sec-title"><span class="n">2</span><span class="t">오늘의 오행 지도</span><span class="en">FIVE ELEMENTS</span></div>
+      <div class="radar-wrap">${radarSVG(r)}</div>
+      <div class="radar-legend"><i style="background:rgba(36,31,24,.45)"></i>점선 = 타고난 사주<i style="background:#B8812C"></i>면 = 기분·한 단어까지 더한 오늘</div>
+      <div class="elem-head">
+        <div class="elem-title">오행의 그릇</div>
+        <div class="elem-legend"><i style="background:rgba(36,31,24,.22)"></i>타고난<i style="background:${domE.hex}"></i>오늘</div>
+      </div>
+      <div class="ebars">${bars}</div>
+      <div class="elem-note">${r.isBal?'다섯 기운이 14%p 안에서 고르게 놓였습니다. 이런 날은 새것보다 오래된 것이 맞습니다.':'가장 얇은 기운은 '+lackE.name+'('+lackE.han+') '+tp[r.lack]+'%입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — '+esc(drink.rel[0])+'.'}</div>
+      <div class="v4-chips" style="justify-content:flex-start;margin-top:10px">${lexLine}</div>
+    </div>
+
+    <div class="sign-row"><span class="sign-cap">위와 같이 처방합니다</span><div class="seal">주모<br>댕이</div></div>
+  </div>
+
+  ${altHTML}
+
+  <div class="partner-note" style="margin-top:16px">
+    <b>재료 ${drink.ing.length}가지 · 구매 동선</b> — 아래 표에서 필요한 것만 사세요. 없는 재료는 집 간이 버전으로 대체할 수 있습니다.
+  </div>
+  ${ingHTML}
+
+  ${buildHTML}
+
+  ${extraHTML}
+
+  ${todoHTML}
+  `;
+
+  /* 숙제 체크 */
+  const todayKey=new Date().toISOString().slice(0,10);
+  $$('.todo',$('#c-body')).forEach(el=>{
+    const key=`todo.${todayKey}.${drink.id}.${el.dataset.i}`;
+    if(store.get(key)==='1') el.classList.add('done');
+    el.addEventListener('click',()=>{
+      el.classList.toggle('done');
+      store.set(key,el.classList.contains('done')?'1':'0');
+      blip(el.classList.contains('done')?880:520,.03,.14);
+    });
+  });
+
+  /* 대안 카드 · 탭 · 구매 클릭 */
+  $$('.alt-card',$('#c-body')).forEach(b=>b.addEventListener('click',()=>switchDrink(b.dataset.alt)));
+  $$('.tab',$('#c-body')).forEach(t=>t.addEventListener('click',()=>selectTab(parseInt(t.dataset.tab,10))));
+  $$('.buy',$('#c-body')).forEach(a=>a.addEventListener('click',()=>{
+    const sub=a.dataset.subid||'unknown';
+    MET.inc('ingredient_click',sub);
+    blip(660,.025,.12);
+  }));
+
+  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-body')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
+}
+
+function selectTab(i){
+  const card=$('.build-card'); if(!card) return;
+  $$('.tab',card).forEach((t,k)=>{ t.classList.toggle('sel',k===i); t.setAttribute('aria-selected',k===i?'true':'false'); });
+  $$('.tabp',card).forEach((p,k)=>p.classList.toggle('on',k===i));
+  const ink=$('.tab-ink',card); if(ink) ink.dataset.i=String(i);
+  blip(520+i*70,.03,.14);
+}
+
+function switchDrink(id){
+  const r=last; if(!r) return;
+  const target=DRINKS.find(d=>d.id===id); if(!target||target.id===r.drink.id) return;
+  const pool=DRINKS.filter(d=>d.axis===r.axis&&d.id!==id);
+  const targetTier=target.tier;
+  const alts=pool.slice().sort((a,b)=>Math.abs(a.tier-targetTier)-Math.abs(b.tier-targetTier)).slice(0,2);
+  r.drink=target;
+  r.alts=alts;
+  buildNarrative(r);
+  renderResult(r);
+  MET.inc('alt_switch');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============================================================
+   9:16 공유 카드 (1080×1920)
+   ============================================================ */
+function letterSpaced(ctx,text,cx,y,sp){
+  const chars=[...text];
+  let total=0;
+  const widths=chars.map(ch=>{const w=ctx.measureText(ch).width;total+=w;return w;});
+  total+=sp*Math.max(0,chars.length-1);
+  let x=cx-total/2;
+  ctx.textAlign='left';
+  chars.forEach((ch,i)=>{ctx.fillText(ch,x,y);x+=widths[i]+sp;});
+  ctx.textAlign='center';
+}
+function wrapLines(c,text,maxW){
+  const words=String(text).split(' ');
+  const lines=[]; let line='';
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(c.measureText(t).width>maxW && line){ lines.push(line); line=w; }
+    else line=t;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function fitFont(c,text,maxW,size,fam,step){
+  let s=size;
+  do{ c.font=`400 ${s}px ${fam}`; if(c.measureText(text).width<=maxW) break; s-=(step||2); }while(s>26);
+  return s;
+}
+function loadImg(src){
+  return new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>res(im);
+    im.onerror=()=>res(null);
+    im.src=src;
+  });
+}
+function drawCover(c,img,x,y,w,h){
+  if(!img||!img.width) return;
+  const ir=img.width/img.height, br=w/h;
+  let sw,sh,sx,sy;
+  if(ir>br){ sh=img.height; sw=sh*br; sx=(img.width-sw)/2; sy=0; }
+  else{ sw=img.width; sh=sw/br; sx=0; sy=(img.height-sh)/2; }
+  c.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+}
+function drawRadarCanvas(c,r,cx,cy,R){
+  const keys=EK;
+  const F=(w,s,fam)=>`${w} ${s}px ${fam}`;
+  const maxV=Math.max(20,Math.ceil(Math.max(...keys.map(k=>Math.max(r.tp[k],r.bp[k])))/10)*10);
+  const ang=i=>-Math.PI/2+i*Math.PI*2/5;
+  const pt=(i,v)=>{ const rr=R*Math.min(1,Math.max(0,v)/maxV); return [cx+Math.cos(ang(i))*rr, cy+Math.sin(ang(i))*rr]; };
+  const poly=(vals)=>{ c.beginPath(); keys.forEach((k,i)=>{ const [x,y]=pt(i,vals[i]); if(i===0) c.moveTo(x,y); else c.lineTo(x,y); }); c.closePath(); };
+  [.25,.5,.75,1].forEach(f=>{
+    c.beginPath();
+    keys.forEach((k,i)=>{ const rr=R*f; const x=cx+Math.cos(ang(i))*rr, y=cy+Math.sin(ang(i))*rr; if(i===0) c.moveTo(x,y); else c.lineTo(x,y); });
+    c.closePath();
+    c.fillStyle=f===1?'rgba(255,255,255,.04)':'transparent'; c.fill();
+    c.strokeStyle=f===1?'rgba(242,196,109,.28)':'rgba(242,196,109,.12)';
+    c.lineWidth=f===1?1.6:1; c.stroke();
+  });
+  keys.forEach((k,i)=>{
+    c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(ang(i))*R, cy+Math.sin(ang(i))*R);
+    c.strokeStyle='rgba(242,196,109,.14)'; c.lineWidth=1; c.stroke();
+  });
+  poly(keys.map(k=>r.bp[k]));
+  c.setLineDash([6,5]); c.strokeStyle='rgba(242,196,109,.45)'; c.lineWidth=2; c.stroke(); c.setLineDash([]);
+  poly(keys.map(k=>r.tp[k]));
+  c.fillStyle='rgba(242,196,109,.2)'; c.fill();
+  c.strokeStyle='#F2C46D'; c.lineWidth=3.2; c.lineJoin='round'; c.stroke();
+  keys.forEach((k,i)=>{
+    const e=ELEM[k]; const [x,y]=pt(i,r.tp[k]);
+    c.beginPath(); c.arc(x,y,6,0,Math.PI*2); c.fillStyle=e.hex; c.fill();
+    c.strokeStyle='#FBF3E2'; c.lineWidth=2.2; c.stroke();
+    const lr=R+34; const lx=cx+Math.cos(ang(i))*lr, ly=cy+Math.sin(ang(i))*lr;
+    const co=Math.cos(ang(i));
+    c.textAlign=Math.abs(co)<.25?'center':(co>0?'left':'right');
+    c.fillStyle=e.hex; c.font=F(700,21,'Pretendard,sans-serif');
+    c.fillText(`${e.han} ${r.tp[k]}%`,lx,ly+7);
+  });
+  c.textAlign='center';
+}
+async function makeShareImage(){
+  const r=last; if(!r) return null;
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const W=1080,H=1920;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d');
+  const F=(w,s,fam)=>`${w} ${s}px ${fam}`;
+  const dom=ELEM[r.dom], lackE=ELEM[r.lack], drink=r.drink;
+  const chip=r.chip;
+  const [bg,drinkImg,dogImg]=await Promise.all([
+    loadImg('assets/bg-hanok-bar.webp'),
+    loadImg('assets/'+drink.img),
+    loadImg('assets/jumodangi-welcome.webp')
+  ]);
+  if(bg) drawCover(c,bg,0,0,W,H); else { c.fillStyle='#081210'; c.fillRect(0,0,W,H); }
+  let g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'rgba(4,9,8,.72)'); g.addColorStop(.35,'rgba(4,9,8,.82)');
+  g.addColorStop(.7,'rgba(4,9,8,.9)'); g.addColorStop(1,'rgba(3,7,6,.96)');
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  let rg=c.createRadialGradient(W/2,690,60,W/2,690,640);
+  rg.addColorStop(0,'rgba(255,170,80,.24)'); rg.addColorStop(.6,'rgba(255,150,60,.05)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=rg; c.fillRect(0,0,W,H);
+
+  c.strokeStyle='rgba(242,196,109,.5)'; c.lineWidth=2.6; c.strokeRect(38,38,W-76,H-76);
+  c.strokeStyle='rgba(242,196,109,.16)'; c.lineWidth=1.4; c.strokeRect(56,56,W-112,H-112);
+  c.strokeStyle='rgba(242,196,109,.8)'; c.lineWidth=4;
+  [[38,38,1,1],[W-38,38,-1,1],[38,H-38,1,-1],[W-38,H-38,-1,-1]].forEach(([x,y,sx,sy])=>{
+    c.beginPath(); c.moveTo(x,y+sy*44); c.lineTo(x,y); c.lineTo(x+sx*44,y); c.stroke();
+  });
+
+  c.textAlign='center';
+  c.fillStyle='rgba(242,196,109,.8)'; c.font=F(400,22,'"Barlow Condensed"');
+  letterSpaced(c,'SIMYA HANOK BAR',W/2,102,8);
+  c.fillStyle='#FBEACB'; c.font=F(400,44,'Hanna, "Do Hyeon"');
+  c.fillText('주모댕이',W/2,158);
+  c.fillStyle='rgba(160,172,164,.82)'; c.font=F(400,19,'"Barlow Condensed"');
+  letterSpaced(c,'TODAY’S PRESCRIPTION',W/2,190,4);
+  c.fillStyle='rgba(218,225,217,.88)'; c.font=F(400,20,'Pretendard'); c.fillText(todayStr(),W/2,220);
+  c.strokeStyle='rgba(242,196,109,.22)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(150,242); c.lineTo(W-150,242); c.stroke();
+
+  const vtxt=r.isBal?'오늘은 오행이 고릅니다':`오늘은 ${dom.kr}(${dom.han})${josa(dom.kr,'이/가')} ${r.gap>=8?'넘칩니다':'가장 셉니다'}`;
+  c.fillStyle='rgba(175,186,178,.92)'; c.font=F(400,22,'Pretendard');
+  c.fillText(`${chip.label} · ${(MOOD_INTENSITY.find(x=>Math.abs(x.v-r.coef)<0.01)||MOOD_INTENSITY[1]).label}`,W/2,278);
+  c.fillStyle='#FBF1DD'; c.font=F(400,fitFont(c,vtxt,940,62,'"Black Han Sans"'),'"Black Han Sans"');
+  c.fillText(vtxt,W/2,348);
+  c.fillStyle='rgba(242,196,109,.78)'; c.font=F(400,21,'Pretendard');
+  c.fillText(`가장 얇은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%  ·  ${dom.han} ${r.tp[r.dom]}%`,W/2,384);
+
+  const dcx=540, dcy=660, dr=196;
+  c.save();
+  rg=c.createRadialGradient(dcx,dcy,dr*.4,dcx,dcy,dr+80);
+  rg.addColorStop(0,'rgba(255,180,90,.28)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=rg; c.beginPath(); c.arc(dcx,dcy,dr+80,0,Math.PI*2); c.fill(); c.restore();
+  c.save();
+  c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.clip();
+  if(drinkImg) drawCover(c,drinkImg,dcx-dr,dcy-dr,dr*2,dr*2);
+  else { c.fillStyle='#0b1512'; c.fillRect(dcx-dr,dcy-dr,dr*2,dr*2); }
+  c.restore();
+  rg=c.createRadialGradient(dcx,dcy,dr*.74,dcx,dcy,dr);
+  rg.addColorStop(0,'rgba(4,9,8,0)'); rg.addColorStop(1,'rgba(4,9,8,.55)');
+  c.fillStyle=rg; c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.fill();
+  c.strokeStyle='rgba(242,196,109,.9)'; c.lineWidth=4; c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.stroke();
+  c.strokeStyle='rgba(242,196,109,.28)'; c.lineWidth=1.6; c.beginPath(); c.arc(dcx,dcy,dr+13,0,Math.PI*2); c.stroke();
+
+  c.fillStyle='#FCEECF'; c.font=F(400,fitFont(c,drink.name,820,66,'Jua, "Do Hyeon"'),'Jua, "Do Hyeon"');
+  c.fillText(drink.name,W/2,918);
+  c.fillStyle='rgba(242,196,109,.84)'; c.font=F(400,20,'"Bodoni Moda"');
+  letterSpaced(c,drink.en,W/2,948,4);
+  c.fillStyle='rgba(232,222,204,.95)'; c.font=F(400,23,'Pretendard');
+  wrapLines(c,drink.tag,860).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,984+i*31));
+
+  drawRadarCanvas(c,r,540,1204,84);
+
+  /* 왜 이 잔 — 한 줄 */
+  const one=r.isBal
+    ? '다섯 기운이 고르게 돕니다. 이런 날은 새것보다 오래된 것이 맞습니다.'
+    : `${dom.name}(${dom.han}) ${r.tp[r.dom]}%가 가장 두껍고 ${lackE.name}(${lackE.han})${josa(lackE.kr,'은/는')} ${r.tp[r.lack]}%. ${drink.rel[0]}.`;
+  const sumLines=wrapLines(c,one,860).slice(0,2);
+  c.fillStyle='rgba(240,233,219,.95)'; c.font=F(400,23,'Pretendard');
+  sumLines.forEach((l,i)=>c.fillText(l,W/2,1352+i*31));
+
+  const qTop=1420, qH=118;
+  c.fillStyle='rgba(242,196,109,.08)'; c.fillRect(62,qTop,W-124,qH);
+  c.strokeStyle='rgba(242,196,109,.5)'; c.lineWidth=2; c.strokeRect(62,qTop,W-124,qH);
+  if(dogImg){
+    c.save(); c.beginPath(); c.arc(126,qTop+qH/2,42,0,Math.PI*2); c.clip();
+    drawCover(c,dogImg,126-42,qTop+qH/2-42,84,84); c.restore();
+    c.strokeStyle='rgba(242,196,109,.85)'; c.lineWidth=2.6; c.beginPath(); c.arc(126,qTop+qH/2,42,0,Math.PI*2); c.stroke();
+  }
+  c.fillStyle='rgba(242,196,109,.86)'; c.font=F(400,17,'"Barlow Condensed"');
+  letterSpaced(c,'JUMO DAENGI SAYS',566,qTop+27,5);
+  c.fillStyle='#FDEDCE'; c.font=F(400,32,'"Nanum Pen Script", "Nanum Pen"');
+  const qt=drink.quote.replace(/[“”]/g,'');
+  wrapLines(c,qt,690).slice(0,2).forEach((l,i)=>c.fillText(l,566,qTop+66+i*36));
+
+  c.fillStyle='rgba(242,196,109,.8)'; c.font=F(400,17,'"Barlow Condensed"');
+  letterSpaced(c,'RECIPE',W/2,1582,6);
+  c.fillStyle='rgba(244,239,229,.98)'; c.font=F(400,22,'Pretendard');
+  wrapLines(c,drink.ing.map(it=>`${it.n} ${it.q}`).join('  ·  '),860).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,1612+i*29));
+
+  c.strokeStyle='rgba(242,196,109,.24)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(150,1688); c.lineTo(W-150,1688); c.stroke();
+  c.fillStyle='rgba(242,196,109,.82)'; c.font=F(400,20,'Pretendard');
+  c.fillText('오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다',W/2,1718);
+  c.fillStyle='rgba(160,172,164,.74)'; c.font=F(400,18,'Pretendard');
+  c.fillText('만 19세 미만 구매·음주 금지 · 사주는 만세력 기준',W/2,1744);
+  c.fillStyle='rgba(242,196,109,.78)'; c.font=F(400,26,'Hanna, "Do Hyeon"');
+  c.fillText('주모댕이  ·  @issue_puppy',W/2,1790);
+  c.fillStyle='rgba(160,172,164,.58)'; c.font=F(400,15,'"Barlow Condensed"');
+  letterSpaced(c,'YOUR TODAY’S GLASS',W/2,1820,4);
+  return cv;
+}
+
+/* ============================================================
+   이벤트 & 초기화
+   ============================================================ */
+function resumeFlow(){
+  let data=null;
+  try{ data=JSON.parse(store.get('guest.lastResult')||'null'); }catch(e){}
+  if(!data) return;
+  const y=data.y,m=data.m,d=data.d,h=data.h;
+  state.y=y; state.m=m; state.d=d; state.h=h;
+  state.chip=data.chip; state.inten=data.inten||2.2; state.text=data.text||''; state.birthDone=true;
+  $('#in-y').value=y; $('#in-m').value=pad(m); $('#in-d').value=pad(d); $('#in-h').value=h;
+  $$('.axis-chip').forEach(x=>x.classList.toggle('sel',x.dataset.chip===data.chip));
+  $$('.inten-btn').forEach(x=>x.classList.toggle('sel',parseFloat(x.dataset.v)===state.inten));
+  const ni=$('#in-note'); if(ni) ni.value=state.text;
+  updateNoteCount(); updateLex();
+  const p=pillars(y,m,d,h===''?null:+h);
+  setupBirthUI(p,{});
+  const r=analyze({y,m,d,h,chip:data.chip,inten:state.inten,text:state.text});
+  pending=r; renderResult(r); show('v-card');
+  blip(660,.04,.25);
+}
+
+/* SCENE 1 */
+$('#s1-dialogue').addEventListener('click',e=>{ if(e.target.closest('#s1-skip')) return; s1Advance(); });
+$('#s1-dialogue').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); s1Advance(); } });
+$('#s1-skip').addEventListener('click',e=>{ e.stopPropagation(); s1SkipAll(); });
+$('#btn-start').addEventListener('click',()=>{ MET.inc('enter'); show('v-input'); });
+$('#btn-resume').addEventListener('click',resumeFlow);
+$('#btn-sound').addEventListener('click',()=>{ const on=!soundOn; setSound(on,true); if(on) blip(880,.04,.2); });
+
+$('#acc-h').addEventListener('click',()=>{
+  const a=$('#acc'); a.classList.toggle('open');
+  $('#acc-h').setAttribute('aria-expanded',a.classList.contains('open')?'true':'false');
+});
+$('#btn-sample').addEventListener('click',()=>{
+  const s=$('#sample'), b=$('#btn-sample');
+  const open=s.classList.toggle('open');
+  b.classList.toggle('open',open);
+  b.firstChild.textContent=open?'예시 처방 접기 ':'예시 처방 미리 보기 ';
+  if(open) setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'center'}),60);
+});
+
+/* SCENE 2 */
+$('#btn-to-intro').addEventListener('click',()=>show('v-intro'));
+$('#btn-birth').addEventListener('click',submitBirth);
+$('#btn-go').addEventListener('click',()=>{
+  if(!state.birthDone) return;
+  if(!state.chip){ $('#s2-bubble2').textContent='오늘 기분을 하나만 골라주세요. 그 기운으로 한 잔을 지어드릴게요.'; return; }
+  store.set('guest.lastMood',JSON.stringify({chip:state.chip,inten:state.inten,date:new Date().toISOString().slice(0,10)}));
+  MET.inc('input_done');
+  pending=analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip,inten:state.inten,text:state.text});
+  startMixing();
+});
+$('#btn-again').addEventListener('click',resumeFlow);
+['in-y','in-m','in-d'].forEach(id=>{
+  const el=$('#'+id);
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
+});
+$('#in-h').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
+
+/* SCENE 3 */
+const shakeBtn=$('#shake-btn');
+shakeBtn.addEventListener('pointerdown',shakeDown);
+shakeBtn.addEventListener('pointerup',shakeUp);
+shakeBtn.addEventListener('pointercancel',shakeUp);
+shakeBtn.addEventListener('pointerleave',shakeUp);
+shakeBtn.addEventListener('lostpointercapture',shakeUp);
+shakeBtn.addEventListener('contextmenu',e=>e.preventDefault());
+shakeBtn.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); shakeDown(); } });
+shakeBtn.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); shakeUp(); } });
+window.addEventListener('blur',()=>{ if(mix.holding&&!mix.auto) shakeUp(); });
+$('#btn-auto').addEventListener('click',()=>{
+  if(mix.done||mix.holding) return;
+  mix.holding=true; mix.auto=true; mix.last=0;
+  $('#mix-sub').textContent='손가락 하나 까딱하기 싫은 날이죠. 제가 정성껏 흔들어 올릴게요.';
+  $('#shake-hint').innerHTML='좋아요, 그 리듬입니다. 오늘 묵은 기운이 풀리고 있어요.';
+  $('#shake-btn').classList.add('pressing');
+  $('#mix-visual').classList.add('shaking');
+  startShakeSfx(); startParticles();
+  if(!mix.raf) mix.raf=requestAnimationFrame(mixLoop);
+});
+$('#btn-mix-back').addEventListener('click',goReMood);
+
+/* SCENE 4 */
+$('#btn-back').addEventListener('click',goReMood);
+$('#btn-redo').addEventListener('click',goReMood);
+let shareFile=null;
+$('#btn-share').addEventListener('click',async()=>{
+  const btn=$('#btn-share'); const old=btn.innerHTML;
+  btn.innerHTML='카드를 그리는 중…'; btn.disabled=true;
+  try{
+    const cv=await makeShareImage();
+    if(!cv) throw new Error('no canvas');
+    let url=null, blob=null;
+    try{ blob=await new Promise(res=>cv.toBlob(res,'image/png')); if(blob) url=URL.createObjectURL(blob); }catch(e){}
+    if(!url) url=cv.toDataURL('image/png');
+    $('#share-img').src=url; $('#dl').href=url;
+    shareFile=null;
+    if(blob){ try{ shareFile=new File([blob],'jumodaengi-prescription.png',{type:'image/png'}); }catch(e){ shareFile=null; } }
+    const nb=$('#sh-native');
+    if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})) nb.style.display='block';
+    else nb.style.display='none';
+    $('#modal').classList.add('on');
+    MET.inc('share_open');
+  }catch(e){
+    $('#share-img').src=''; $('#modal').classList.add('on');
+  }
+  btn.innerHTML=old; btn.disabled=false;
+});
+$('#sh-native').addEventListener('click',async()=>{
+  if(!shareFile) return;
+  try{ await navigator.share({files:[shareFile],title:'주모댕이 오늘의 처방전',text:'오늘의 사주 칵테일 한 잔'}); }catch(e){}
+  MET.inc('share_native');
+});
+$('#modal-close').addEventListener('click',()=>$('#modal').classList.remove('on'));
+$('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal').classList.remove('on'); });
+
+/* 초기화 */
+(function init(){
+  const d=new Date();
+  $('#i-today').textContent=`${pad(d.getMonth()+1)}.${pad(d.getDate())} ${['일','월','화','수','목','금','토'][d.getDay()]}`;
+  setSound(soundOn,false);
+  renderChips();
+  renderIntensity();
+  renderSugs();
+  bindNoteInput();
+  renderSample();
+  ['#in-y','#in-m','#in-d'].forEach(s=>{ $(s).value=''; });
+  $('#in-h').value='';
+  updateNoteCount();
+  try{
+    const draft=JSON.parse(store.get('guest.draft')||'null');
+    if(draft&&draft.chip&&CHIPS.find(c=>c.id===draft.chip)){
+      state.chip=draft.chip; state.inten=draft.inten||2.2; state.text=draft.text||'';
+      $$('.axis-chip').forEach(x=>x.classList.toggle('sel',x.dataset.chip===draft.chip));
+      $$('.inten-btn').forEach(x=>x.classList.toggle('sel',parseFloat(x.dataset.v)===state.inten));
+      const ni=$('#in-note'); if(ni) ni.value=state.text;
+      updateNoteCount(); updateLex();
+    }
+  }catch(e){}
+  const b=store.get('guest.birth');
+  const lr=store.get('guest.lastResult');
+  if(b||lr){ $('#again').classList.add('on'); $('#btn-resume').style.display='block'; }
+  buildEmbers();
+  openDoor();
+  prepareS1();
+  s1PlayLine(0);
+  MET.inc('visit');
+  try{
+    if(new URLSearchParams(location.search).get('m')==='1'){
+      console.log('[주모댕이 v4 metrics]',MET.read());
+    }
+  }catch(e){}
+})();

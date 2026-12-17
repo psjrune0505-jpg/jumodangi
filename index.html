@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050B09">
 <meta name="color-scheme" content="dark">
-<title>주모댕이 · 오늘의 사주 칵테일</title>
-<meta name="description" content="생년월일과 오늘의 기분으로 오행을 세우고, 그날의 사주에 맞는 칵테일 한 잔을 처방하는 심야 한옥 라운지 주모댕이.">
+<title>주모댕이 · 오늘의 사주 칵테일 — 8가지 기분 · 24잔</title>
+<meta name="description" content="생년월일과 오늘 기분, 한 단어로 오행을 세우고 3층으로 판정해 24잔 중 한 잔을 처방하는 심야 한옥 바 주모댕이.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="주모댕이">
 <meta property="og:title" content="주모댕이 · 오늘의 사주 칵테일">
-<meta property="og:description" content="오늘의 기분과 생년월일로, 오늘 마실 한 잔을 처방받으세요.">
+<meta property="og:description" content="오늘 기분과 한 단어로, 3층 사주 판정과 24잔 중 한 잔을 처방받으세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://psjrune0505-jpg.github.io/jumodangi/og.png">
 <meta property="og:image:width" content="1200">
@@ -673,8 +673,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-</head>
-<body data-scene="1" data-v="3.1">
+<link rel="stylesheet" href="assets/v4.css">
+<body data-scene="1" data-v="4.0">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -707,12 +707,13 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
 <main class="wrap">
 
-  <!-- ================= SCENE 1 : 입장 & 인트로 ================= -->
+  <!-- ================= SCENE 1 : 입장 ================= -->
   <section class="scene-view on" id="v-intro">
     <div class="s1-hero">
       <div class="s1-title">
         <p class="kicker">SAJU × MOOD × COCKTAIL</p>
         <h1 class="h1">생년월일 <em>여섯 글자</em>에<br>오늘 기분 <em>한 글자</em>를 더해<span class="h1-tail">당신의 한 잔을 짓습니다</span></h1>
+        <div class="v4-mark"><b>8 MOODS</b> · <b>24 GLASSES</b> · <b>3 LAYERS</b></div>
       </div>
       <div class="hero-char">
         <span class="char-halo" aria-hidden="true"></span>
@@ -738,9 +739,11 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <div class="formula">
       <div class="fcell"><div class="fh">生</div><div class="ft">타고난 사주</div><div class="fs">6 LETTERS</div></div>
       <div class="fop">+</div>
-      <div class="fcell"><div class="fh">氣</div><div class="ft">오늘의 기분</div><div class="fs">6 MOODS</div></div>
+      <div class="fcell"><div class="fh">氣</div><div class="ft">오늘의 기분</div><div class="fs">8 MOODS</div></div>
+      <div class="fop">+</div>
+      <div class="fcell"><div class="fh">言</div><div class="ft">한 단어</div><div class="fs">30 LETTERS</div></div>
       <div class="fop">=</div>
-      <div class="fcell"><div class="fh">酒</div><div class="ft">한 잔 처방</div><div class="fs">1 GLASS</div></div>
+      <div class="fcell"><div class="fh">酒</div><div class="ft">한 잔 처방</div><div class="fs">24 GLASSES</div></div>
     </div>
 
     <div class="steps">
@@ -755,15 +758,15 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <div class="step">
         <span class="no">2</span>
         <div>
-          <h3>오늘 기분을 고릅니다 <span>MOOD</span></h3>
-          <p>여섯 가지 중 하나. 같은 생일이라도 오늘 기분에 따라 넘치는 기운이 달라집니다.</p>
+          <h3>오늘 기분에 한 단어를 얹습니다 <span>MOOD</span></h3>
+          <p>여덟 가지 중 하나. 거기에 ‘야근’처럼 한 단어를 더하면, 사전 135개가 그 단어를 읽어 보정합니다. 사주는 그대로 두고 무게만 옮깁니다.</p>
         </div>
       </div>
       <div class="step">
         <span class="no">3</span>
         <div>
-          <h3>주모댕이와 한 잔을 흔듭니다 <span>SHAKE</span></h3>
-          <p>셰이커를 직접 흔들어 완성하면, 오행 지도와 스토리텔링 처방전이 한 장으로 나옵니다.</p>
+          <h3>3층 판정과 한 잔을 받습니다 <span>SHAKE</span></h3>
+          <p>일간 → 오늘의 억부 → 기분·한 단어. 왜 오늘 그랬는지까지 풀어 쓰고, 24잔 중 한 잔과 3층 레시피를 드립니다.</p>
         </div>
       </div>
     </div>
@@ -772,19 +775,20 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <span class="pulse"></span>
       <span>
         <span class="lbl">단골들이 가장 많이 받은 처방</span>
-        <span class="val">火 폭발 진 토닉 🔥</span>
+        <span class="val">水 넘친 밤 · 시나몬 핫토디 🥃</span>
       </span>
     </div>
 
     <div class="acc" id="acc">
       <button class="acc-h" id="acc-h" aria-expanded="false" type="button">
-        <span>오행이 뭐예요? 사주는 왜 여섯 글자인가요?</span>
+        <span>3층 판정은 뭐고, 왜 24잔인가요?</span>
         <span class="sign">+</span>
       </button>
       <div class="acc-b" id="acc-b">
-        <p>사주는 태어난 연·월·일·시를 각각 두 글자(천간·지지)로 적은 것입니다. 시간을 모르면 여섯 글자, 알면 여덟 글자가 됩니다. 여섯 글자에는 나무(木)·불(火)·흙(土)·쇠(金)·물(水) 다섯 기운이 나뉘어 담기고, 그 배분이 사람마다 다릅니다.</p>
-        <p>주모댕이는 여기에 <b>오늘 고른 기분</b>을 한 기운 더합니다. 불이 넘치는 날엔 물(水)로 식히고, 물이 넘치는 밤엔 불(火)로 데웁니다. 그래서 같은 사람도 어제와 오늘의 처방이 다릅니다.</p>
-        <p class="tiny">사주는 만세력(절기 기준)으로 계산합니다. 결과는 오락용 콘텐츠이며 의학적 조언이 아닙니다.</p>
+        <p>사주는 태어난 연·월·일·시를 각각 두 글자(천간·지지)로 적은 것입니다. 시간을 모르면 여섯 글자, 알면 여덟 글자. 여기에 나무(木)·불(火)·흙(土)·쇠(金)·물(水) 다섯 기운이 나뉘어 담깁니다.</p>
+        <p>주모댕이는 세 층으로 봅니다. <b>① 일간</b> — 타고난 결, <b>② 억부</b> — 오늘 어느 기운이 넘치고 어느 쪽이 얇은지, <b>③ 기분과 한 단어</b> — 오늘의 무게. 기분과 단어는 사주를 바꾸지 않고 조정만 합니다(총 ±1.5).</p>
+        <p>그래서 처방이 24잔입니다. 같은 ‘화(火) 과다’라도 강도에 따라 진토닉·팔로마·버번하이볼·스파클링이 나뉘고, 각 잔마다 바 버전·집 버전·도구 없이 1분 버전이 따로 있습니다.</p>
+        <p class="tiny">사주는 만세력(절기 기준)으로 계산합니다. 결과는 오락용 콘텐츠이며 의학적 조언이 아닙니다. 주관식으로 입력한 문장은 서버로 보내지 않고 기기에서만 처리합니다.</p>
       </div>
     </div>
 
@@ -794,7 +798,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <p class="legal-top">오락용 콘텐츠입니다 · 만 19세 이상 · 지나친 음주는 건강에 해롭습니다</p>
   </section>
 
-  <!-- ================= SCENE 2 : 사주 & 기분 대화 ================= -->
+  <!-- ================= SCENE 2 : 사주 & 기분 ================= -->
   <section class="scene-view" id="v-input">
     <div class="scene-head">
       <button class="nav-back" id="btn-to-intro" type="button">← 입구로</button>
@@ -835,7 +839,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <option value="10">술시 · 19:00–21:00</option>
         <option value="11">해시 · 21:00–23:00</option>
       </select>
-      <p class="hint2">태어난 시간은 모르셔도 괜찮습니다. 모르면 비워두세요. 넣으면 시주(時柱)가 더해져 여덟 글자가 됩니다.</p>
+      <p class="hint2">태어난 시간은 모르셔도 괜찮습니다. 넣으면 시주(時柱)가 더해져 여덟 글자가 됩니다.</p>
 
       <button class="btn-go" id="btn-birth" type="button">사주 펼치기 →</button>
       <div class="slip-foot" id="slip-foot">만세력 기준으로 오늘의 오행을 세우고, 그에 맞는 한 잔을 짓습니다.</div>
@@ -860,12 +864,32 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
       <div class="chat-row">
         <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
-        <div class="bubble" id="s2-bubble2">좋아요. 이제 오늘 손님 마음을 한 단어만 골라주세요.</div>
+        <div class="bubble" id="s2-bubble2">좋아요. 이제 오늘 손님 기분을 하나만 골라주세요.</div>
       </div>
 
-      <div class="flabel2"><span class="dot"></span>오늘의 기분 <span class="opt">하나만 골라주세요</span></div>
-      <div class="moods" id="moods"></div>
-      <p class="hint2">고른 기분이 오행 한 칸을 더합니다. 같은 생일도 오늘 따라 잔이 달라집니다.</p>
+      <div class="mood-wrap">
+        <div class="flabel2"><span class="dot"></span>오늘의 기분 <span class="opt">여덟 중 하나</span></div>
+        <div class="axis-grid" id="axis-grid" role="group" aria-label="오늘의 기분 선택"></div>
+
+        <div class="flabel2" style="margin-top:12px"><span class="dot"></span>얼마나 <span class="opt">강도</span></div>
+        <div class="inten-row" id="inten-row" role="group" aria-label="기분 강도"></div>
+
+        <div class="free-box">
+          <div class="free-label"><span class="t">한 단어만 더 얹어주세요</span><span class="opt">선택 · 30자</span></div>
+          <div class="free-field">
+            <input id="in-note" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"
+                   placeholder="예: 야근, 상사, 불면, 연말정산" aria-label="오늘의 상황 한 단어 (선택, 30자)">
+            <span class="free-count" id="note-count">0/30</span>
+          </div>
+          <p class="free-hint"><b>사주는 그대로</b> 둡니다. 이 단어로만 미세 조정합니다 — 총 ±1.5, 오행별 ±1.0.</p>
+          <div class="sug-row" id="sug-row"></div>
+          <div class="lex-hits" id="lex-hits" aria-live="polite"></div>
+          <p class="lex-miss" id="lex-miss"></p>
+          <div class="lex-note">🔒 입력한 문장은 서버로 보내지 않고, 이 기기에서만 처리합니다.</div>
+        </div>
+
+        <div id="last-mood" style="margin-top:9px"></div>
+      </div>
 
       <div class="chat-row reaction" id="mood-reaction" hidden>
         <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
@@ -879,7 +903,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <p class="legal-top">오락용 콘텐츠입니다 · 만 19세 이상 · 지나친 음주는 건강에 해롭습니다</p>
   </section>
 
-  <!-- ================= SCENE 3 : 조주 인터랙션 ================= -->
+  <!-- ================= SCENE 3 : 조주 ================= -->
   <section class="scene-view" id="v-mix">
     <div class="scene-head">
       <button class="nav-back" id="btn-mix-back" type="button">← 기분 다시 고르기</button>
@@ -911,7 +935,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     </div>
   </section>
 
-  <!-- ================= SCENE 4 : 시그니처 처방 카드 ================= -->
+  <!-- ================= SCENE 4 : 처방 ================= -->
   <section class="scene-view" id="v-card">
     <div class="scene-head">
       <button class="nav-back" id="btn-back" type="button">← 기분 다시 고르기</button>
@@ -933,9 +957,6 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     </div>
 
     <div id="c-body"></div>
-
-    <div class="divider"><span>여기까지가 처방입니다</span></div>
-    <div id="c-shop"></div>
 
     <div class="actions">
       <button class="btn-share" id="btn-share" type="button">
@@ -968,1497 +989,12 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script>
-/* ============================================================
-   주모댕이 v3.1 · 오늘의 사주 × 칵테일 — 스토리텔링 인터랙티브
-   v3.1: 광놈이 대사·카피 전량 투입 · 주간/심야 웰컴 분기 · 셰이킹 진동+찰랑 피크
-   ============================================================ */
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-
-/* ---------- 사주 (v2 로직 그대로 계승) ---------- */
-const GAN=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-const GAN_KR=['갑','을','병','정','무','기','경','신','임','계'];
-const JI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-const JI_KR=['자','축','인','묘','진','사','오','미','신','유','술','해'];
-const GAN_EL=['mok','mok','hwa','hwa','to','to','geum','geum','su','su'];
-const JI_EL=['su','to','mok','mok','to','hwa','hwa','to','geum','geum','to','su'];
-const JEOL={1:6,2:4,3:6,4:5,5:6,6:6,7:7,8:8,9:8,10:8,11:7,12:7};
-const EK=['mok','hwa','to','geum','su'];
-
-function jdn(y,m,d){
-  const a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;
-  return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;
-}
-function pillars(y,m,d,h){
-  let yy=y; if(m<2||(m===2&&d<4)) yy=y-1;
-  const yg=((yy-4)%10+10)%10, yj=((yy-4)%12+12)%12;
-  let mm=m; if(d<JEOL[m]){ mm=m-1; if(mm===0) mm=12; }
-  const mj=mm%12;
-  const order=(((mm+10)%12)+1);
-  const mg=((yg*2+2+(order-1))%10+10)%10;
-  const n=(jdn(y,m,d)+49)%60;
-  const dg=n%10, dj=n%12;
-  let hg=null,hj=null;
-  if(h!==null&&h!==undefined&&h!==''){
-    hj=(+h)%12;
-    hg=(dg*2+hj)%10;
-  }
-  return {yg,yj,mg,mj,dg,dj,hg,hj};
-}
-function elCount(p){
-  const c={mok:0,hwa:0,to:0,geum:0,su:0};
-  c[GAN_EL[p.yg]]++; c[JI_EL[p.yj]]++;
-  c[GAN_EL[p.mg]]++; c[JI_EL[p.mj]]++;
-  c[GAN_EL[p.dg]]++; c[JI_EL[p.dj]]++;
-  if(p.hg!==null&&p.hg!==undefined){ c[GAN_EL[p.hg]]++; c[JI_EL[p.hj]]++; }
-  return c;
-}
-function josa(word,pair){
-  const [withB,withoutB]=pair.split('/');
-  const last=word.trim().slice(-1);
-  const code=last.charCodeAt(0);
-  if(code<0xAC00||code>0xD7A3) return withoutB;
-  return ((code-0xAC00)%28===0)?withoutB:withB;
-}
-function pct(obj){
-  const total=EK.reduce((s,k)=>s+(obj[k]||0),0)||1;
-  const raw=EK.map(k=>(obj[k]||0)/total*100);
-  const out=raw.map(v=>Math.floor(v));
-  let rest=100-out.reduce((a,b)=>a+b,0);
-  const order=raw.map((v,i)=>({i,f:v-Math.floor(v)})).sort((a,b)=>b.f-a.f);
-  for(let i=0;i<rest;i++) out[order[i%5].i]++;
-  const o={}; EK.forEach((k,i)=>o[k]=out[i]); return o;
-}
-
-/* ---------- 오행 / 일주 (v2 그대로) ---------- */
-const ELEM={
-  mok:{han:'木',kr:'목',name:'나무',hex:'#6FAF86',ink:'#4E8A66',tone:'뻗어 나가는',line:'계획이 많아지는 쪽'},
-  hwa:{han:'火',kr:'화',name:'불',hex:'#E4694A',ink:'#C0502F',tone:'타오르는',line:'말과 감정이 먼저 나가는 쪽'},
-  to: {han:'土',kr:'토',name:'흙',hex:'#C89A5B',ink:'#9C7334',tone:'머무는',line:'몸이 무거워지는 쪽'},
-  geum:{han:'金',kr:'금',name:'쇠',hex:'#9AA3AF',ink:'#6F7883',tone:'벼리는',line:'잣대가 서는 쪽'},
-  su: {han:'水',kr:'수',name:'물',hex:'#5E9BC0',ink:'#3F7396',tone:'흐르는',line:'생각이 깊어지는 쪽'}
-};
-const ILJU={
-  0:'곧게 뻗는 소나무. 원칙과 방향이 또렷한 사람',
-  1:'휘어서 결국 올라가는 덩굴. 어디에 놓여도 자리를 찾는 사람',
-  2:'한낮의 태양. 숨기지 못하고 다 비추는 사람',
-  3:'가까운 하나를 오래 밝히는 촛불',
-  4:'말없이 자리를 지키는 큰 산',
-  5:'남의 것을 키워주는 기름진 밭',
-  6:'한 번 정하면 베는 벼린 칼',
-  7:'까다롭지만 한번 마음 준 건 아끼는 보석',
-  8:'다 받아내고도 깊이가 남는 큰 바다',
-  9:'조용히 스며드는 이슬과 시냇물'
-};
-
-/* ---------- 기분 (v2 그대로) ---------- */
-const MOODS=[
-  {id:'angry',em:'😤',label:'들이받을 뻔',el:'火 +',full:'팀장님한테 들이받을 뻔',dt:{hwa:2.2},
-   react:'열기가 여기까지 느껴지네요. 얼음부터 넉넉히 깨죠.',
-   line:'오늘 화는 사주에서 온 게 아니라 팀장님한테서 왔습니다. 그건 사주가 아니라 <span class="em">사람 문제</span>예요.'},
-  {id:'tired',em:'🌙',label:'야근에 찌들림',el:'土·水 +',full:'야근 지옥, 몸이 무거움',dt:{to:1.2,su:1.0},
-   react:'오늘도 버티셨군요. 어깨 힘 빼는 잔으로 드릴게요.',
-   line:'몸이 무거운 건 의지가 약해서가 아니라, 기운이 아래로 가라앉아서입니다.'},
-  {id:'burn',em:'🫠',label:'아무것도 하기 싫음',el:'土 +',full:'아무것도 하기 싫음',dt:{mok:-1.0,to:2.2},
-   react:'아무것도 안 해도 됩니다. 잔은 제가 다 흔들게요.',
-   line:'의욕이 안 올라오는 날은 계획을 세우는 날이 아니라 <span class="em">아껴두는 날</span>입니다.'},
-  {id:'think',em:'🌊',label:'생각 많고 잠 안 옴',el:'水 +',full:'생각이 많고 잠이 안 옴',dt:{su:2.2},
-   react:'머릿속 탭이 너무 많네요. 향으로 하나씩 닫아드리죠.',
-   line:'생각이 꼬리를 무는 건 물(水)이 넘쳐서입니다. 의지 문제가 아니에요.'},
-  {id:'flutter',em:'💗',label:'설레고 들떠 있음',el:'火·木 +',full:'설레고 들떠 있음',dt:{hwa:1.2,mok:1.0},
-   react:'좋은 기운이 반짝이네요! 오늘을 더 선명하게 띄워볼까요.',
-   line:'들뜬 날은 판단이 제일 흐려집니다. 기운은 좋으니 <span class="em">결정만 미루세요</span>.'},
-  {id:'blank',em:'🧊',label:'무덤덤, 감정 없음',el:'金 +',full:'무덤덤, 아무 감정 없음',dt:{geum:2.2},
-   react:'무채색인 날도 있는 법이죠. 혀끝부터 천천히 깨워드릴게요.',
-   line:'무덤덤한 건 괜찮은 겁니다. 다만 오늘은 칼을 세워두지 마세요.'}
-];
-
-/* ---------- v3.1 스토리텔링 대사·제휴 카피 ----------
-   출처: 광놈이 v3 대사·카피 완성본 (2026-12-17 01:15 KST)
-   기분 키는 라이브 ID 기준으로 매핑: overwork→tired, lazy→burn,
-   overthink→think, excited→flutter, numb→blank ---------------------------- */
-const SCRIPT={
-  scene1:{
-    night:[
-      '밤이 깊었네요. 문 닫기 전 잘 오셨습니다.',
-      '사주는 여섯 글자로 반올림해 드립니다.',
-      '오늘 하루가 버거웠다면, 잔은 제가 고르죠.',
-      '자, 편한 자리에 앉으시죠. 첫 잔 지어드릴게요.'
-    ],
-    day:[
-      '해가 아직 높아도 괜찮습니다. 오늘 기운, 미리 짚어드릴게요.',
-      '한옥 바 주모댕이입니다. 오늘 하루는 어떠셨어요?',
-      '사주는 여섯 글자로 반올림해 드립니다.',
-      '자, 편한 자리에 앉으시죠. 첫 잔 지어드릴게요.'
-    ]
-  },
-  scene2:{
-    prompt1:'태어난 날만 살짝 알려주세요. 기운부터 짚어볼게요.',
-    prompt2:'태어난 시간은 모르셔도 괜찮습니다. 모르면 비워두세요.',
-    prompt3:'좋아요. 이제 오늘 손님 마음을 한 단어만 골라주세요.',
-    loading:[
-      '목·화·토·금·수… 오늘 기운이 잔 위로 모이고 있어요.',
-      '음, 이쪽 기운이 제법 쏠려 있네요. 딱 맞는 잔이 보입니다.'
-    ],
-    loadingDone:'여섯 글자의 기운을 모두 모았습니다.',
-    noMood:'오늘 기분을 하나만 골라주세요. 그 기운으로 한 잔을 지어드릴게요.',
-    again:'다른 기분으로 한 잔 더 지어드릴까요? 하나만 골라주세요.'
-  },
-  scene3:{
-    before:'얼음 넣고 닫았습니다. 자, 꾹 눌러서 기운을 섞어주세요.',
-    during:'좋아요, 그 리듬입니다. 오늘 묵은 기운이 풀리고 있어요.',
-    after:'찰랑— 향이 딱 열렸습니다. 오늘 손님의 한 잔입니다.',
-    auto:'손가락 하나 까딱하기 싫은 날이죠. 제가 정성껏 흔들어 올릴게요.',
-    hint:'버튼을 꾹 누르거나 빠르게 탭해서<br>셰이커를 흔들어 주세요 · 소리는 위 🔊 버튼'
-  },
-  rx:{
-    hwa:{
-      verdict:'오늘 손님 사주에 화(火) 기운이 잔뜩 달아올라 있습니다. 억지로 참기보다 서늘하게 식혀낼 한 잔이 필요합니다.',
-      why:'톡 쏘는 탄산과 라임의 산미가 과열된 화기를 단숨에 가라앉혀 줍니다. 솔향 머금은 진의 깔끔한 끝맛이 머릿속 소음까지 말끔히 비워내죠.',
-      recipeLine:'얼음은 아끼지 마세요.',
-      card:'과열된 하루, 쿨링 한 잔',
-      cat:'라임주스 · 토닉워터 / 하이볼 글라스',
-      copy:'화기를 식히는 핵심은 탄산과 산미, 집에서도 바처럼.'
-    },
-    su:{
-      verdict:'수(水) 기운이 깊게 고여 마음까지 살짝 서늘해진 날입니다. 지금은 채찍질보다 따뜻한 온기가 먼저입니다.',
-      why:'묵직한 버번에 꿀과 시나몬을 더한 따뜻한 한 잔이 차가워진 수기를 부드럽게 데워줍니다. 첫 모금의 스파이시한 향이 뭉친 긴장을 천천히 풀어줄 거예요.',
-      recipeLine:'김이 오를 때 천천히.',
-      card:'식은 기운을 데우는 밤',
-      cat:'시나몬 스틱 · 내열 글라스',
-      copy:'따뜻한 향이 퍼질 때 수기가 풀립니다. 겨울밤 필수템.'
-    },
-    mok:{
-      verdict:'목(木) 기운이 사방으로 뻗어 생각과 할 일이 너무 많아진 상태입니다. 가지치기처럼 선명한 정리가 필요한 때네요.',
-      why:'군더더기 없는 진과 드라이 베르무트의 직선적인 풍미가 흩어진 집중력을 한 점으로 모아줍니다. 차가운 올리브 한 알이 복잡한 하루에 깔끔한 마침표를 찍어주죠.',
-      recipeLine:'단정하게, 딱 한 모금.',
-      card:'복잡한 생각, 선명한 정리',
-      cat:'칵테일 스트레이너 · 마티니 잔',
-      copy:'얼음 조각 하나 없이 맑게 걸러내야 생각이 정돈됩니다.'
-    },
-    geum:{
-      verdict:'금(金) 기운이 날카롭게 서서 스스로에게 너무 엄격했던 하루입니다. 이제는 각진 마음을 둥글게 녹여줄 차례입니다.',
-      why:'큼직한 얼음 위에서 천천히 풀리는 버번의 바닐라·오크 향이 팽팽한 긴장을 누그러뜨립니다. 급하게 마시지 않아도 괜찮아요, 얼음이 녹듯 마음도 느슨해질 테니까요.',
-      recipeLine:'서두르지 말고 천천히.',
-      card:'날 선 하루를 둥글게',
-      cat:'위스키 스톤 · 온더락 글라스',
-      copy:'천천히 녹는 온도가 생명, 묵직한 여운을 지키는 도구.'
-    },
-    to:{
-      verdict:'토(土) 기운이 무겁게 가라앉아 몸도 마음도 정체된 느낌입니다. 고인 공기를 단번에 바꿔줄 상쾌한 바람이 필요합니다.',
-      why:'짓이긴 민트 잎과 라임의 청량함이 답답하게 눌려 있던 토기를 가볍게 흔들어 깨웁니다. 한 모금 넘길 때마다 멈춰 있던 리듬이 다시 산뜻하게 돌기 시작할 거예요.',
-      recipeLine:'민트는 향만 살살 깨워요.',
-      card:'무거운 기운, 상쾌한 환기',
-      cat:'바 스푼 · 머들러 · 지거 세트',
-      copy:'민트 향을 부드럽게 깨워주는 홈바 입문 필수 3종.'
-    },
-    balance:{
-      verdict:'오늘 오행의 균형이 꽤 단단하게 잡혀 있습니다. 무리하게 흔들기보다 지금의 중심을 우아하게 지켜낼 때입니다.',
-      why:'위스키 본연의 깊은 맛에 비터스와 오렌지 필을 얹은 클래식한 한 잔이 오늘의 안정감을 더 단단히 받쳐줍니다. 요란하지 않지만 오래 남는 여운이 손님의 하루를 품격 있게 닫아줍니다.',
-      recipeLine:'오렌지 향부터 맛보세요.',
-      card:'흔들리지 않는 밤의 균형',
-      cat:'칵테일 비터스 · 오렌지 필 / 글라스',
-      copy:'마지막 한 방울과 향이 클래식한 균형을 완성합니다.'
-    }
-  }
-};
-
-/* ---------- 처방 (v2 그대로 · 제휴 딥링크 36개 포함) ---------- */
-const RX={
-  hwa:{
-    name:'진 토닉',en:'GIN & TONIC',glass:'highball',
-    tag:'불은 물로 식힙니다. 오늘 독한 술은 불에 기름 붓는 일.',
-    why:'불(火)이 넘치면 잠깐은 뜨겁지만 금세 지칩니다. 물(水)이 그 열을 식히고, 탄산이 목을 지나 숨을 트이게 합니다. 오늘 필요한 건 강한 술이 아니라 <span class="em">식는 시간</span>입니다.',
-    rel:['水가 火를 식힙니다','소주 대신 탄산'],abv:'약 8도',temp:'아주 차갑게',
-    ing:[['진 (드라이 진)','45ml'],['토닉워터','120ml'],['라임 휠','1장'],['큰 얼음','3–4개']],
-    steps:['잔에 큰 얼음을 가득 채우고 한 바퀴 돌려 잔을 차갑게 만든다.',
-      '녹은 물을 버리고, 진 45ml를 얼음 위에 붓는다.',
-      '토닉을 잔 벽을 타고 천천히. 마지막에 라임 즙 2방울, 라임 휠을 끼운다.'],
-    sip:'얼음을 피해 윗부분부터. 라임은 마시기 직전에 눌러야 향이 살아납니다.',
-    forbid:'오늘의 금기 — 소주·독주, 마라탕·매운 찌개',
-    day:'화기가 넘치는 날엔 말이 먼저 나갑니다. 오늘의 처방은 <span class="em">3초 멈춤</span>입니다.',
-    quote:'“열은 식히는 게 아니라 흘려보내는 거예요. 잔부터 차갑게 드릴게요.”',
-    food:['감태·소금 견과','체다 치즈 한 조각','라임 하나 더'],
-    items:[{nm:'프리미엄 토닉워터 6병',why:'진 토닉의 8할은 토닉입니다. 탄산이 세야 불이 꺼집니다.',cp:'https://link.coupang.com/a/jwnVw46gF2',nv:'https://naver.me/xVRijBd8'},
-      {nm:'큰 얼음 트레이 (4.5cm)',why:'작은 얼음은 5분이면 녹아 술을 밍밍하게 만듭니다.',cp:'https://link.coupang.com/a/jwnWvPp0fc',nv:'https://naver.me/5l25FnTr'},
-      {nm:'라임 5입',why:'즙 2방울이 향을, 휠 하나가 사진을 살립니다.',cp:'https://link.coupang.com/a/jwnY6AE3c4',nv:'https://naver.me/5WUJXSrB'}],
-    todo:['물 1.5L 마시기','퇴근길 3정거장 먼저 내려 걷기','화난 말은 30분 뒤에 하기']
-  },
-  su:{
-    name:'시나몬 버번 핫토디',en:'CINNAMON BOURBON HOT TODDY',glass:'mug',
-    tag:'생각이 많아지는 밤은, 따뜻한 걸로 덮습니다.',
-    why:'물(水)이 많으면 밤에 생각이 꼬리를 물고 잠이 얕아집니다. 따뜻함(火)으로 몸을 데우고, 단맛(土)으로 흐르는 물길에 둑을 두는 겁니다.',
-    rel:['火가 水를 데웁니다','土의 단맛이 물길을 잡습니다'],abv:'약 10도',temp:'뜨겁게',
-    ing:[['버번 위스키','45ml'],['꿀','10ml'],['레몬즙','15ml'],['뜨거운 물','90ml'],['시나몬 스틱','1개']],
-    steps:['머그에 꿀과 레몬즙을 넣고, 뜨거운 물 두 숟갈로 먼저 녹인다.',
-      '버번을 붓고 남은 뜨거운 물을 채운다. 끓는 물은 향을 태우니 살짝 식힌 물로.',
-      '시나몬 스틱으로 세 번 젓고, 레몬 필을 띄운다.'],
-    sip:'두 손으로 감싸고 김부터. 술은 식으면 없어집니다 — 뜨거울 때 천천히.',
-    forbid:'오늘의 금기 — 얼음 가득한 칵테일, 밤 11시 이후 카페인',
-    day:'물이 많으면 밤이 길어집니다. 생각을 끄는 대신 <span class="em">몸을 데우세요</span>.',
-    quote:'“밤에 생각이 많아지는 건 마음이 아니라 물(水)이 넘쳐서예요. 덥혀드릴게요.”',
-    food:['꿀 버터 토스트','대추·호두','따뜻한 밤고구마'],
-    items:[{nm:'시나몬 스틱 100g',why:'젓는 도구이자 향입니다. 한 모금마다 달라집니다.',cp:'https://link.coupang.com/a/jwn13vXJGm',nv:'https://naver.me/FnsQC4wv'},
-      {nm:'국산 아카시아 꿀',why:'설탕보다 훨씬 부드럽게 목을 넘어갑니다.',cp:'https://link.coupang.com/a/jwn3efw09k',nv:'https://naver.me/5l25FDZX'},
-      {nm:'레몬 1kg',why:'즙 15ml면 충분하지만, 필과 함께 쓰면 향이 남습니다.',cp:'https://link.coupang.com/a/jwn5mLutlA',nv:'https://naver.me/FDcrIu7p'}],
-    todo:['잠들기 1시간 전 폰 내려놓기','오늘 미룬 결정 하나만 내리기','자기 전 따뜻한 물 한 잔']
-  },
-  mok:{
-    name:'드라이 마티니',en:'DRY MARTINI',glass:'martini',
-    tag:'계획이 열 개면, 오늘은 하나만 끝내세요.',
-    why:'나무(木)는 뻗는 기운입니다. 과하면 벌려놓기만 하고 끝을 못 냅니다. 쇠(金)는 그 가지를 치는 역할 — 차갑고 정확한 술이 오늘의 약입니다.',
-    rel:['金이 木을 칩니다','한 잔만, 정확하게'],abv:'약 35도',temp:'얼음처럼',
-    ing:[['진','50ml'],['드라이 베르무트','10ml'],['오렌지 필 또는 올리브','1개']],
-    steps:['마티니 글라스를 얼려 두거나 얼음물로 채워 5분 식힌다.',
-      '얼음을 채운 믹싱글라스에 진과 베르무트를 넣고 30초간 저어 식힌다.',
-      '스트레이너로 따라 붓고, 오렌지 필의 기름을 한 번 짜서 올린다.'],
-    sip:'첫 모금 전에 물 한 모금. 두 잔째는 오늘 안 됩니다 — 이 술은 35도입니다.',
-    forbid:'오늘의 금기 — 3잔째, 회식 2차, 새벽 아이디어 회의',
-    day:'나무가 넘치면 벌려놓기만 하고 끝을 못 냅니다. 접는 연습이 약입니다. 오늘은 <span class="em">하나만 끝내기</span>.',
-    quote:'“손님은 시작은 잘하는데, 끝을 못 봐요. 오늘은 하나만 끝내고 오세요.”',
-    food:['올리브 마리네이드','파르미지아노 얇게','차가운 생굴'],
-    items:[{nm:'마티니 글라스 2개 세트',why:'두껍고 작은 잔은 이 술에선 반칙입니다.',cp:'https://link.coupang.com/a/jwn6ToS3Ii',nv:'https://naver.me/5jXS4MhN'},
-      {nm:'칵테일 스트레이너',why:'진과 베르무트를 저은 뒤 얼음을 걸러내는 도구. 마티니는 여과가 맛의 절반입니다.',cp:'https://link.coupang.com/a/jwn8m61FkG',nv:'https://naver.me/5zUQPO7k'},
-      {nm:'오렌지 필 필러',why:'기름이 향의 절반입니다.',cp:'https://link.coupang.com/a/jwobnvo5xk',nv:'https://naver.me/GcAuxlzl'}],
-    todo:['오늘 할 일 3개만 적기','하나는 무조건 끝내기','새 계획은 오늘 세우지 않기']
-  },
-  geum:{
-    name:'버번 온더락',en:'BOURBON ON THE ROCKS',glass:'rocks',
-    tag:'칼을 세워둔 하루엔, 둥근 단맛이 필요합니다.',
-    why:'쇠(金)는 벼리는 기운입니다. 이런 날은 남의 일에도 잣대가 갑니다. 불(火)이 쇠를 부드럽게 만들 듯, 바닐라와 캐러멜 향이 그 하루를 풀어줍니다.',
-    rel:['火가 金을 부드럽게','바닐라 향이 잣대를 풉니다'],abv:'약 33도',temp:'차갑게, 얼음 하나',
-    ing:[['버번 위스키','50ml'],['큰 얼음','1개'],['오렌지 필','1개']],
-    steps:['록스 글라스에 큰 얼음을 하나 넣는다. 많을수록 빨리 밍밍해진다.',
-      '버번을 천천히 붓고 30초 그대로 둔다. 이 시간에 향이 열린다.',
-      '오렌지 필의 즙 면을 아래로 눌러 잔 위에 짜고, 테두리에 걸친다.'],
-    sip:'처음 세 모금은 얼음을 피해. 녹으면서 달라지는 맛이 이 술의 절반입니다.',
-    forbid:'오늘의 금기 — 완벽한 보고서 다시 쓰기, 남의 결재 기다리기',
-    day:'쇠가 강한 날은 남의 일에도 잣대가 갑니다. 오늘은 <span class="em">80%에서 멈추기</span>.',
-    quote:'“오늘은 칼을 좀 내려두세요. 단 걸로 채워드릴게요.”',
-    food:['다크 초콜릿','아몬드 브리틀','숙성 체다'],
-    items:[{nm:'위스키 스톤 6개 세트',why:'큰 얼음이 없을 때 쓰는 차선책. 술을 희석하지 않고 차갑게 식힙니다.',cp:'https://link.coupang.com/a/jwodqkQKQ0',nv:'https://naver.me/551Md6bP'},
-      {nm:'클리어 아이스 큐브 트레이',why:'투명한 큰 얼음이 맛과 사진을 모두 살립니다.',cp:'https://link.coupang.com/a/jwofhKAaDQ',nv:'https://naver.me/GqfqAMoa'},
-      {nm:'다크 초콜릿 70%',why:'쓴맛이 버번의 단맛을 정확히 받쳐줍니다.',cp:'https://link.coupang.com/a/jwoh1xgloq',nv:'https://naver.me/5dhHw917'}],
-    todo:['일은 80%에서 멈추기','남의 일에 잣대 대지 않기','어깨·목 3분 스트레칭']
-  },
-  to:{
-    name:'모히또',en:'MOJITO',glass:'highball',
-    tag:'무거운 몸은 상큼함으로 뚫습니다.',
-    why:'흙(土)이 두꺼우면 잘 머물지만 잘 움직이지 못합니다. 나무(木)가 흙을 뚫고 나가야 합니다. 민트와 라임은 가장 초록의 맛입니다.',
-    rel:['木이 土를 뚫습니다','민트와 라임, 초록의 맛'],abv:'약 9도',temp:'얼음 가득',
-    ing:[['화이트 럼','45ml'],['라임','반 개 (20ml)'],['민트','8장'],['설탕 시럽','10ml'],['탄산수','80ml']],
-    steps:['민트는 손뼉으로 한 번 쳐서 향만 깨운다. 절대 갈지 않는다 — 쓴맛이 난다.',
-      '잔에 라임즙·시럽·럼·민트를 넣고 얼음을 채운다.',
-      '탄산수를 채우고 바 스푼으로 아래에서 한 번만 젓는다.'],
-    sip:'빨대는 짧게 잘라 얼굴에 꽂히지 않게. 민트는 먹지 말고 향만.',
-    forbid:'오늘의 금기 — 소파, 낮잠 3시간, 배달앱 재실행',
-    day:'흙이 두꺼운 날은 결정이 미끄러집니다. 몸을 먼저 움직이면 <span class="em">머리가 따라옵니다</span>.',
-    quote:'“무거울 땐 생각을 바꾸는 게 아니라 자리를 바꾸는 거예요.”',
-    food:['나초·살사','구운 옥수수','새우 칵테일'],
-    items:[{nm:'생민트 100g',why:'갈면 써집니다. 손뼉으로만 깨우세요.',cp:'https://link.coupang.com/a/jwokz6nz52',nv:'https://naver.me/xzHbrEb2'},
-      {nm:'라임주스 1L',why:'럼 없이 무알콜 모히또로 즐길 때도 라임의 신선도가 맛의 절반입니다.',cp:'https://link.coupang.com/a/jwonpfTLYi',nv:'https://naver.me/FuNHOhVY'},
-      {nm:'바 스푼·지거 세트',why:'한 번만 젓는 게 핵심입니다.',cp:'https://link.coupang.com/a/jwooDNjhdI',nv:'https://naver.me/xD8yPIXN'}],
-    todo:['10분만 밖에 나가 걷기','무거운 결정은 내일로','단 음식 오늘은 한 번만']
-  },
-  balance:{
-    name:'올드 패션드',en:'OLD FASHIONED',glass:'rocks',
-    tag:'오늘은 어느 쪽으로도 치우치지 않았습니다. 가장 오래된 방식으로.',
-    why:'다섯 기운이 고르게 돌고 있습니다. 이런 날은 새것보다 오래된 것이 맞습니다. 설탕·쓴맛·향·얼음, 네 가지로 완성되는 술이 오늘과 닮았습니다.',
-    rel:['五行이 고르게 돕니다','설탕·쓴맛·향·얼음'],abv:'약 32도',temp:'차갑게',
-    ing:[['버번 위스키','45ml'],['설탕 시럽','7.5ml'],['앙고스투라 비터스','2 dash'],['큰 얼음','1개'],['오렌지 필','1개']],
-    steps:['록스 글라스에 설탕 시럽과 비터스를 넣고 20초 저어 섞는다.',
-      '버번과 큰 얼음을 넣고 다시 20초. 희석이 맛의 절반입니다.',
-      '오렌지 필의 기름을 잔 위에 짜고 테두리에 걸친다.'],
-    sip:'밤이 길면 두 잔째는 물로. 균형이 좋은 날일수록 과하지 않게.',
-    forbid:'오늘의 금기 — 없습니다. 다만 두 잔째는 물로',
-    day:'오행이 고른 날은 흔들 일이 적습니다. 대신 <span class="em">기록해 두세요</span>. 이런 날이 기준이 됩니다.',
-    quote:'“오늘 같은 날은 새거 말고 오래된 걸로 드릴게요. 잘 만들어진 건 안 변하니까.”',
-    food:['호두·건포도','숙성 치즈','말린 무화과'],
-    items:[{nm:'칵테일 체리',why:'올드 패션드 마지막 한 알. 단맛과 산미가 오렌지 향을 마무리합니다.',cp:'https://link.coupang.com/a/jwpwRU8oaO',nv:'https://naver.me/xhPV9EvV'},
-      {nm:'록스 글라스 2개',why:'두꺼운 잔이 얼음을 오래 살립니다.',cp:'https://link.coupang.com/a/jwouywOaKO',nv:'https://naver.me/GVVJQzQH'},
-      {nm:'오렌지 1kg',why:'필 하나로 향이 결정됩니다.',cp:'https://link.coupang.com/a/jwoxZtEvPE',nv:'https://naver.me/xXnVZGfb'}],
-    todo:['오늘 잘한 일 하나 적기','물 한 잔 더','내일 할 일 하나만 미리 정하기']
-  }
-};
-
-const DRINK_IMG={
-  hwa:'cocktail-gin-tonic.webp',
-  su:'cocktail-hot-toddy.webp',
-  mok:'cocktail-dry-martini.webp',
-  geum:'cocktail-bourbon-rocks.webp',
-  to:'cocktail-mojito.webp',
-  balance:'cocktail-old-fashioned.webp'
-};
-const MOOD_COLOR={angry:'#FF7A55',tired:'#D0A86E',burn:'#E0AE6E',think:'#6FB3DB',flutter:'#FF8FB8',blank:'#B8C2CE'};
-
-/* ---------- 분석 (v2 그대로) ---------- */
-function analyze(inp){
-  const p=pillars(inp.y,inp.m,inp.d,inp.h===''?null:+inp.h);
-  const base=elCount(p);
-  const mood=MOODS.find(m=>m.id===inp.mood)||MOODS[0];
-  const today={...base};
-  Object.entries(mood.dt).forEach(([k,v])=>{ today[k]=Math.max(0,(today[k]||0)+v); });
-  const bp=pct(base), tp=pct(today);
-  let dom=EK.reduce((a,k)=>tp[k]>tp[a]?k:a,EK[0]);
-  const max=tp[dom], min=Math.min(...EK.map(k=>tp[k]));
-  const rxKey=((max-min)<=14)?'balance':dom;
-  const rx=RX[rxKey];
-  const lack=EK.reduce((a,k)=>tp[k]<tp[a]?k:a,EK[0]);
-  return {p,base,today,bp,tp,dom,rxKey,rx,lack,max,min,mood,inp};
-}
-
-/* ---------- 상태 ---------- */
-const store={
-  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
-  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-};
-let state={y:null,m:null,d:null,h:'',mood:null,birthDone:false};
-let last=null;
-let pending=null;
-const pad=n=>String(n).padStart(2,'0');
-
-function todayStr(){
-  const d=new Date();
-  const wd=['일','월','화','수','목','금','토'][d.getDay()];
-  return `${d.getFullYear()}. ${pad(d.getMonth()+1)}. ${pad(d.getDate())} (${wd})`;
-}
-function hourLabel(h){
-  if(h===''||h===null||h===undefined) return '생시 모름';
-  const i=+h;
-  return `${JI_KR[i]}시 (${pad((i*2+23)%24)}–${pad((i*2+1)%24)})`;
-}
-
-/* ---------- 화면 전환 ---------- */
-const SCENES=['v-intro','v-input','v-mix','v-card'];
-function show(id){
-  $$('.scene-view').forEach(v=>v.classList.toggle('on', v.id===id));
-  const idx=SCENES.indexOf(id)+1;
-  document.body.dataset.scene=String(idx);
-  $$('.scene-dots').forEach(d=>{ $$('i',d).forEach((el,i)=>el.classList.toggle('on', i<idx)); });
-  window.scrollTo({top:0,behavior:'auto'});
-}
-
-/* ============================================================
-   사운드 (Web Audio API · 선택 토글)
-   ============================================================ */
-let soundOn = store.get('sound')!=='0';
-const AUD={ctx:null,noise:null,src:null,gain:null,timer:null};
-function getAudio(){
-  if(!soundOn) return null;
-  try{
-    if(!AUD.ctx) AUD.ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(AUD.ctx.state==='suspended') AUD.ctx.resume();
-    return AUD.ctx;
-  }catch(e){ return null; }
-}
-function noiseBuffer(ctx){
-  if(AUD.noise) return AUD.noise;
-  const len=ctx.sampleRate*1.2;
-  const b=ctx.createBuffer(1,len,ctx.sampleRate);
-  const d=b.getChannelData(0);
-  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
-  AUD.noise=b; return b;
-}
-function blip(freq,vol,dur){
-  const ctx=getAudio(); if(!ctx) return;
-  try{
-    const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
-    o.type='sine'; o.frequency.value=freq||880;
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(vol||0.035,t+0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.22));
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+(dur||0.22)+0.03);
-  }catch(e){}
-}
-function clink(ctx){
-  try{
-    const t=ctx.currentTime;
-    const o=ctx.createOscillator(), g=ctx.createGain();
-    o.type=Math.random()<.5?'triangle':'sine';
-    o.frequency.value=1600+Math.random()*2300;
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(0.038,t+0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.1);
-    const o2=ctx.createOscillator(), g2=ctx.createGain();
-    o2.type='square'; o2.frequency.value=380+Math.random()*200;
-    g2.gain.setValueAtTime(0.0001,t);
-    g2.gain.exponentialRampToValueAtTime(0.011,t+0.003);
-    g2.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
-    o2.connect(g2).connect(ctx.destination); o2.start(t); o2.stop(t+0.06);
-  }catch(e){}
-}
-function startShakeSfx(){
-  const ctx=getAudio(); if(!ctx||AUD.src) return;
-  try{
-    const src=ctx.createBufferSource(); src.buffer=noiseBuffer(ctx); src.loop=true;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2500; bp.Q.value=.85;
-    const g=ctx.createGain(); g.gain.value=0.0001;
-    g.gain.linearRampToValueAtTime(0.045,ctx.currentTime+0.12);
-    src.connect(bp).connect(g).connect(ctx.destination); src.start();
-    AUD.src=src; AUD.gain=g;
-    AUD.timer=setInterval(()=>{ if(mix.holding) clink(ctx); },95);
-    clink(ctx);
-  }catch(e){}
-}
-function stopShakeSfx(){
-  if(AUD.timer){ clearInterval(AUD.timer); AUD.timer=null; }
-  if(AUD.gain&&AUD.ctx){
-    try{
-      const t=AUD.ctx.currentTime;
-      AUD.gain.gain.cancelScheduledValues(t);
-      AUD.gain.gain.setValueAtTime(AUD.gain.gain.value,t);
-      AUD.gain.gain.linearRampToValueAtTime(0.0001,t+0.12);
-      const s=AUD.src; setTimeout(()=>{ try{s.stop()}catch(e){} },200);
-    }catch(e){}
-  }
-  AUD.src=null; AUD.gain=null;
-}
-/* v3.1 — 「찰랑—」 완성 피크: 유리질 배음 + 짧은 노이즈 스파이크 */
-function clinkPeak(){
-  const ctx=getAudio(); if(!ctx) return;
-  try{
-    const t=ctx.currentTime;
-    [2093,2637,3136].forEach((f,i)=>{
-      const o=ctx.createOscillator(), g=ctx.createGain();
-      o.type=i===0?'triangle':'sine'; o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,t+i*0.008);
-      g.gain.exponentialRampToValueAtTime(0.05/(i+1),t+i*0.008+0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.34+i*0.05);
-      o.connect(g).connect(ctx.destination); o.start(t+i*0.008); o.stop(t+0.45+i*0.05);
-    });
-    const src=ctx.createBufferSource?ctx.createBufferSource():null;
-    if(src){
-      src.buffer=noiseBuffer(ctx);
-      const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=3200;
-      const ng=ctx.createGain();
-      ng.gain.setValueAtTime(0.0001,t); ng.gain.exponentialRampToValueAtTime(0.05,t+0.012);
-      ng.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
-      src.connect(hp).connect(ng).connect(ctx.destination); src.start(t); src.stop(t+0.2);
-    }
-  }catch(e){}
-}
-/* 지원 기기에서만 — 진동은 실패해도 조용히 무시 */
-function safeVibrate(pat){
-  try{ if(navigator&&typeof navigator.vibrate==='function') navigator.vibrate(pat); }catch(e){}
-}
-function chimeComplete(){
-  const ctx=getAudio(); if(!ctx) return;
-  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
-    try{
-      const t=ctx.currentTime+i*0.09;
-      const o=ctx.createOscillator(), g=ctx.createGain();
-      o.type='sine'; o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.065,t+0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.75);
-      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.78);
-    }catch(e){}
-  });
-}
-function setSound(on,announce){
-  soundOn=!!on;
-  store.set('sound',soundOn?'1':'0');
-  const b=$('#btn-sound'); if(!b) return;
-  b.textContent=soundOn?'🔊':'🔇';
-  b.classList.toggle('off',!soundOn);
-  b.setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기');
-  if(!soundOn) stopShakeSfx();
-  if(announce&&soundOn) blip(880,.04,.2);
-}
-
-/* ============================================================
-   SCENE 1 — 문 열림 · 타이핑 대사 · 예시
-   ============================================================ */
-function openDoor(){
-  const door=$('#door'); if(!door) return;
-  setTimeout(()=>door.classList.add('open'),260);
-  setTimeout(()=>door.classList.add('done'),2100);
-}
-function buildEmbers(){
-  const box=$('#embers'); if(!box) return;
-  for(let i=0;i<16;i++){
-    const s=document.createElement('span'); s.className='ember';
-    s.style.left=(Math.random()*100).toFixed(1)+'%';
-    s.style.setProperty('--sz',(2+Math.random()*3).toFixed(1)+'px');
-    s.style.setProperty('--dur',(8+Math.random()*9).toFixed(1)+'s');
-    s.style.setProperty('--delay',(-Math.random()*14).toFixed(1)+'s');
-    s.style.setProperty('--drift',(Math.random()*90-45).toFixed(0)+'px');
-    box.appendChild(s);
-  }
-}
-/* v3.1 — Scene 1 주간·심야 웰컴 분기
-   낮·저녁(06:00–20:59)은 낮 대사, 심야(21:00–05:59)는 심야 대사.
-   확인용: 주소에 ?t=day / ?t=night 를 붙이면 시간대를 고정합니다. */
-function isNightNow(){
-  let q=null;
-  try{ q=new URLSearchParams(location.search).get('t'); }catch(e){}
-  if(q==='day') return false;
-  if(q==='night') return true;
-  const h=new Date().getHours();
-  return (h>=21||h<6);
-}
-let S1_LINES=SCRIPT.scene1.night;
-function prepareS1(){
-  const night=isNightNow();
-  S1_LINES=night?SCRIPT.scene1.night:SCRIPT.scene1.day;
-  document.body.dataset.timeofday=night?'night':'day';
-}
-const s1={idx:0,typing:false,timer:null,next:null,full:''};
-function s1PlayLine(i){
-  clearInterval(s1.timer); clearTimeout(s1.next);
-  s1.idx=i; s1.full=S1_LINES[i]; s1.typing=true;
-  const el=$('#s1-type'); el.textContent='';
-  $('#s1-cursor').style.display='inline-block';
-  $('#s1-skip').style.opacity='1';
-  let k=0;
-  s1.timer=setInterval(()=>{
-    k++; el.textContent=s1.full.slice(0,k);
-    if(k>=s1.full.length) s1FinishTyping();
-  },34);
-}
-function s1FinishTyping(){
-  clearInterval(s1.timer);
-  s1.typing=false;
-  $('#s1-type').textContent=s1.full;
-  $('#s1-cursor').style.display='none';
-  if(s1.idx<S1_LINES.length-1){
-    s1.next=setTimeout(()=>{ if(document.body.dataset.scene==='1') s1PlayLine(s1.idx+1); },2300);
-  }else{
-    $('#s1-skip').style.opacity='.35';
-  }
-}
-function s1Advance(){
-  clearTimeout(s1.next);
-  if(s1.typing){ s1FinishTyping(); return; }
-  if(s1.idx<S1_LINES.length-1){ s1PlayLine(s1.idx+1); }
-}
-function s1SkipAll(){
-  clearInterval(s1.timer); clearTimeout(s1.next);
-  s1.idx=S1_LINES.length-1; s1.full=S1_LINES[s1.idx]; s1.typing=false;
-  $('#s1-type').textContent=s1.full;
-  $('#s1-cursor').style.display='none';
-  $('#s1-skip').style.opacity='.35';
-}
-
-/* 예시 처방 */
-function renderSample(){
-  const r=analyze({y:1992,m:8,d:8,h:'',mood:'angry'});
-  const dom=ELEM[r.dom];
-  const second=Math.max(...EK.filter(k=>k!==r.dom).map(k=>r.tp[k]));
-  const gap=r.tp[r.dom]-second;
-  const denom=Math.max(10,...EK.map(k=>Math.max(r.tp[k],r.bp[k])));
-  const bars=EK.map(k=>{
-    const e=ELEM[k];
-    return `<div class="sm-bar"><span class="h" style="color:${e.hex}">${e.han}</span>
-      <span class="t"><i style="width:${Math.round(r.tp[k]/denom*92)}%;background:${e.hex}"></i></span>
-      <span class="p">${r.tp[k]}%</span></div>`;
-  }).join('');
-  $('#sample').innerHTML=`
-    <div class="frame">
-      <div class="sm-head">
-        <span class="sm-lbl">SAMPLE · 예시</span>
-        <span class="sm-ge">1992.08.08 · 들이받을 뻔</span>
-      </div>
-      <div class="sm-body">
-        <div class="sm-verdict">오늘은 <em>${dom.han}</em>${josa(dom.kr,'이/가')} ${gap>=8?'넘칩니다':'가장 셉니다'}</div>
-        <div class="sm-drink">
-          <img src="assets/${DRINK_IMG[r.rxKey]}" alt="${r.rx.name} 예시 일러스트" loading="lazy">
-          <div>
-            <div class="sm-name">${r.rx.name}</div>
-            <div class="sm-en">${r.rx.en}</div>
-            <div class="sm-tag">${r.rx.tag}</div>
-          </div>
-        </div>
-        <div class="sm-bars">${bars}</div>
-        <div class="sm-quote">${r.rx.quote}</div>
-        <div class="sm-foot">실제로는 사주 네 기둥·오행 레이더·스토리·레시피·오늘의 숙제까지<br>처방전 한 장으로 나옵니다</div>
-      </div>
-    </div>`;
-}
-
-/* ============================================================
-   SCENE 2 — 사주 입력 · 오행 수집 · 기분 대화
-   ============================================================ */
-function renderMoods(){
-  const box=$('#moods');
-  box.innerHTML=MOODS.map(m=>`<button class="mood" data-mood="${m.id}" type="button" style="--mc:${MOOD_COLOR[m.id]}">
-    <span class="em">${m.em}</span>
-    <span class="mx"><b>${m.label}</b><span class="el">${m.el}</span></span>
-  </button>`).join('');
-  $$('.mood',box).forEach(b=>b.addEventListener('click',()=>selectMood(b.dataset.mood)));
-}
-function paintReaction(){
-  const rb=$('#mood-reaction');
-  if(!state.mood){ rb.hidden=true; $('#btn-go').disabled=true; return; }
-  const m=MOODS.find(x=>x.id===state.mood)||MOODS[0];
-  rb.hidden=false;
-  $('#s2-reaction').innerHTML=`${m.react||m.line}<div class="delta-row">${Object.entries(m.dt).map(([k,v])=>`<span class="dchip" style="--dc:${ELEM[k].hex}">${ELEM[k].han} ${v>0?'+':''}${v}</span>`).join('')}</div>`;
-  $('#btn-go').disabled=false;
-}
-function selectMood(id){
-  state.mood=id;
-  $$('.mood').forEach(x=>x.classList.toggle('sel', x.dataset.mood===id));
-  paintReaction();
-  const rb=$('#mood-reaction');
-  rb.classList.remove('pop'); void rb.offsetWidth; rb.classList.add('pop');
-  const mi=MOODS.findIndex(x=>x.id===id);
-  blip(520+mi*70,.035,.18);
-  setTimeout(()=>{
-    const rect=rb.getBoundingClientRect();
-    if(rect.bottom>window.innerHeight-70) rb.scrollIntoView({behavior:'smooth',block:'center'});
-  },100);
-}
-function readBirth(){
-  const y=+$('#in-y').value, m=+$('#in-m').value, d=+$('#in-d').value;
-  const h=$('#in-h').value;
-  if(!y||!m||!d||y<1900||y>2030||m<1||m>12||d<1||d>31) return {err:'생년월일을 정확히 적어주세요'};
-  const dt=new Date(y,m-1,d);
-  if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d) return {err:'달력에 없는 날짜예요'};
-  return {y,m,d,h};
-}
-function flashErr(msg){
-  const f=$('#slip-foot');
-  f.textContent=msg; f.classList.add('err');
-  setTimeout(()=>{ f.classList.remove('err'); f.textContent='만세력 기준으로 오늘의 오행을 세우고, 그에 맞는 한 잔을 짓습니다.'; },2400);
-}
-let summonTimers=[];
-function clearSummonTimers(){ summonTimers.forEach(t=>clearTimeout(t)); summonTimers=[]; }
-function burstSparks(orb){
-  const ring=$('#summon-ring'); if(!ring) return;
-  const rr=ring.getBoundingClientRect(), br=orb.getBoundingClientRect();
-  const sx=(br.left-rr.left+br.width/2-rr.width/2);
-  const sy=(br.top-rr.top+br.height/2-rr.height/2);
-  for(let i=0;i<7;i++){
-    const s=document.createElement('span'); s.className='spark';
-    s.style.setProperty('--sx',sx.toFixed(0)+'px');
-    s.style.setProperty('--sy',sy.toFixed(0)+'px');
-    s.style.animationDelay=(i*45)+'ms';
-    ring.appendChild(s);
-    setTimeout(()=>s.remove(),1100);
-  }
-}
-function playSummon(p,base){
-  const sum=$('#summon'); clearSummonTimers();
-  sum.hidden=false;
-  const orbs=$$('.orb',sum);
-  orbs.forEach(o=>{
-    o.classList.remove('on');
-    const k=o.dataset.el;
-    $('i',o).textContent='×'+(base[k]||0);
-  });
-  $('#summon-line').textContent=SCRIPT.scene2.loading[0];
-  $('#summon-pills').innerHTML=EK.map(k=>`<span class="sp" style="--c:${ELEM[k].hex}">${ELEM[k].han} <b>${base[k]||0}</b></span>`).join('');
-  orbs.forEach((o,i)=>{
-    summonTimers.push(setTimeout(()=>{
-      o.classList.add('on'); burstSparks(o); blip(392*Math.pow(2,i/6),.03,.28);
-    }, 140+i*190));
-  });
-  summonTimers.push(setTimeout(()=>{
-    $('#summon-line').textContent=SCRIPT.scene2.loading[1];
-  }, 760));
-  summonTimers.push(setTimeout(()=>{
-    $('#summon-line').textContent=SCRIPT.scene2.loadingDone;
-  }, 1320));
-  summonTimers.push(setTimeout(()=>{
-    sum.hidden=true;
-    revealMoodStep(p);
-  }, 1900));
-}
-function pillarText(p){
-  const arr=[GAN[p.yg]+JI[p.yj],GAN[p.mg]+JI[p.mj],GAN[p.dg]+JI[p.dj]];
-  if(p.hg!==null&&p.hg!==undefined) arr.push(GAN[p.hg]+JI[p.hj]);
-  return arr.join(' ');
-}
-function setupBirthUI(p,opts){
-  opts=opts||{};
-  $('#birth-card').style.display='none';
-  $('#summon').hidden=true;
-  const hello=$('#s2-hello'); if(hello) hello.style.display='none';
-  $('#step-mood').hidden=false;
-  $('#birth-summary').innerHTML=`<span class="bs-when"><b>${state.y}.${pad(state.m)}.${pad(state.d)}</b> · ${hourLabel(state.h)}</span><span class="bs-pillar">${pillarText(p)}</span><button type="button" class="edit" id="btn-edit-birth">수정</button>`;
-  $('#btn-edit-birth').addEventListener('click',()=>{
-    $('#step-mood').hidden=true;
-    $('#summon').hidden=true;
-    const hello=$('#s2-hello'); if(hello) hello.style.display='';
-    $('#birth-card').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-  $('#mood-reaction').hidden = !state.mood;
-  paintReaction();
-  if(opts.bubbleText){
-    typeBubble($('#s2-bubble2'), opts.bubbleText);
-  }
-  if(opts.scroll){
-    setTimeout(()=>{ const el=$('#step-mood'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },140);
-  }
-}
-let bubbleTimer=null;
-function typeBubble(el,text,speed){
-  clearInterval(bubbleTimer);
-  el.textContent=''; let i=0; const sp=speed||20;
-  bubbleTimer=setInterval(()=>{
-    i++; el.textContent=text.slice(0,i);
-    if(i>=text.length) clearInterval(bubbleTimer);
-  },sp);
-}
-function submitBirth(){
-  const v=readBirth();
-  if(v.err){ flashErr(v.err); return; }
-  state.y=v.y; state.m=v.m; state.d=v.d; state.h=v.h; state.birthDone=true;
-  store.set('guest.birth',`${v.y}-${v.m}-${v.d}`);
-  store.set('guest.hour',v.h);
-  const p=pillars(v.y,v.m,v.d,v.h===''?null:+v.h);
-  const base=elCount(p);
-  $('#birth-card').style.display='none';
-  $('#step-mood').hidden=true;
-  playSummon(p,base);
-}
-function revealMoodStep(p){
-  setupBirthUI(p,{
-    bubbleText:SCRIPT.scene2.prompt3,
-    scroll:true
-  });
-}
-
-/* ============================================================
-   SCENE 3 — 셰이커 인터랙션
-   ============================================================ */
-const RING_LEN=452.4;
-const mix={p:0,holding:false,done:false,auto:false,raf:null,last:0,partT:null,token:0};
-function setRing(p){
-  const c=$('#shake-ring'); if(!c) return;
-  c.style.strokeDashoffset=String(RING_LEN*(1-Math.max(0,Math.min(1,p))));
-}
-function startMixing(){
-  const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,mood:state.mood||MOODS[0].id});
-  pending=r;
-  mix.token++; cancelAnimationFrame(mix.raf); mix.raf=null;
-  mix.p=0; mix.holding=false; mix.done=false; mix.auto=false;
-  stopParticles(); stopShakeSfx();
-  $('#mix-visual').classList.remove('shaking','done');
-  $('#shake-btn').classList.remove('pressing');
-  $('#shake-label').innerHTML='길게 눌러<br>흔들기';
-  $('#btn-auto').disabled=false;
-  $('#mix-sub').textContent=SCRIPT.scene3.before;
-  $('#mix-mood').textContent=`오늘의 기분 · ${r.mood.full}`;
-  $('#shake-hint').innerHTML=SCRIPT.scene3.hint;
-  $('#mix-particles').innerHTML='';
-  setRing(0);
-  // 미리 결과 이미지 로드
-  const pre=new Image(); pre.src='assets/'+DRINK_IMG[r.rxKey];
-  show('v-mix');
-}
-function startParticles(){
-  stopParticles();
-  mix.partT=setInterval(()=>{
-    if(!mix.holding) return;
-    spawnParticle();
-    if(Math.random()<.35) spawnParticle('bub');
-    if(Math.random()<.25) spawnParticle('spark');
-  },72);
-}
-function stopParticles(){ if(mix.partT){ clearInterval(mix.partT); mix.partT=null; } }
-function spawnParticle(type){
-  const box=$('#mix-particles'); if(!box||box.childElementCount>46) return;
-  const t=type||(['ice','spark','bub','ice'][Math.floor(Math.random()*4)]);
-  const el=document.createElement('span'); el.className='mp '+t;
-  const x=36+Math.random()*28, y=26+Math.random()*26;
-  const dx=(Math.random()*200-100).toFixed(0)+'px';
-  const dy=(-50-Math.random()*150).toFixed(0)+'px';
-  const rot=(Math.random()*720-360).toFixed(0)+'deg';
-  const sz=t==='ice'?(6+Math.random()*8):t==='bub'?(5+Math.random()*7):t==='gold'?(5+Math.random()*5):(3+Math.random()*4);
-  el.style.cssText=`left:${x}%;top:${y}%;--dx:${dx};--dy:${dy};--rot:${rot};--sz:${sz.toFixed(1)}px;--dur:${(0.6+Math.random()*0.5).toFixed(2)}s`;
-  box.appendChild(el);
-  setTimeout(()=>el.remove(),1250);
-}
-function burstParticles(){
-  for(let i=0;i<26;i++){
-    setTimeout(()=>{ spawnParticle(i%4===0?'gold':undefined); }, i*16);
-  }
-}
-function mixLoop(ts){
-  if(!mix.last) mix.last=ts;
-  const dt=Math.min(0.05,(ts-mix.last)/1000); mix.last=ts;
-  if(mix.holding){
-    addProgress(dt*(mix.auto?0.82:0.42));
-    if(mix.auto) spawnParticle(Math.random()<.55?'ice':'spark');
-  }else if(mix.p>0&&!mix.done){
-    mix.p=Math.max(0,mix.p-dt*0.03);
-    setRing(mix.p);
-  }
-  if(mix.holding&&!mix.done){ mix.raf=requestAnimationFrame(mixLoop); }
-  else{ mix.raf=null; }
-}
-function addProgress(d){
-  if(mix.done) return;
-  mix.p=Math.min(1,mix.p+d);
-  setRing(mix.p);
-  if(mix.p>=1) finishMixing();
-}
-function shakeDown(e){
-  if(mix.done) return;
-  if(e&&e.cancelable) e.preventDefault();
-  if(e&&e.pointerId!==undefined&&e.currentTarget&&e.currentTarget.setPointerCapture){
-    try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(_){}
-  }
-  if(mix.holding) return;
-  mix.holding=true; mix.auto=false; mix.last=0;
-  addProgress(0.07);
-  if(mix.done) return;
-  $('#shake-btn').classList.add('pressing');
-  $('#mix-visual').classList.add('shaking');
-  $('#shake-hint').innerHTML=SCRIPT.scene3.during;
-  startShakeSfx(); startParticles();
-  if(!mix.raf) mix.raf=requestAnimationFrame(mixLoop);
-}
-function shakeUp(){
-  if(!mix.holding||mix.auto) return;
-  mix.holding=false;
-  $('#shake-btn').classList.remove('pressing');
-  if(!mix.done){ $('#mix-visual').classList.remove('shaking'); $('#shake-hint').innerHTML=SCRIPT.scene3.hint; }
-  stopParticles(); stopShakeSfx();
-}
-function abortMixing(){
-  mix.token++;
-  mix.holding=false; mix.auto=false; mix.done=false;
-  cancelAnimationFrame(mix.raf); mix.raf=null;
-  stopParticles(); stopShakeSfx();
-  const mv=$('#mix-visual'); if(mv) mv.classList.remove('shaking','done');
-  const sb=$('#shake-btn'); if(sb) sb.classList.remove('pressing');
-  const pa=$('#btn-auto'); if(pa) pa.disabled=false;
-}
-function finishMixing(){
-  if(mix.done) return;
-  mix.done=true; mix.holding=false; mix.auto=false;
-  cancelAnimationFrame(mix.raf); mix.raf=null;
-  stopParticles(); stopShakeSfx(); setRing(1);
-  $('#shake-btn').classList.remove('pressing');
-  $('#mix-visual').classList.remove('shaking');
-  $('#mix-visual').classList.add('done');
-  $('#btn-auto').disabled=true;
-  $('#shake-label').innerHTML='완성!';
-  $('#mix-sub').textContent=SCRIPT.scene3.after;
-  $('#shake-hint').innerHTML=SCRIPT.scene3.hint;
-  burstParticles(); chimeComplete(); clinkPeak(); safeVibrate([30,40,60]);
-  const tok=++mix.token;
-  setTimeout(()=>{
-    if(tok!==mix.token) return;
-    const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,mood:state.mood||MOODS[0].id});
-    renderResult(r);
-    show('v-card');
-  },1050);
-}
-
-/* ============================================================
-   SCENE 4 — 시그니처 처방 렌더
-   ============================================================ */
-function radarSVG(r){
-  const keys=EK;
-  const cx=160, cy=150, R=88;
-  const maxV=Math.max(20,Math.ceil(Math.max(...keys.map(k=>Math.max(r.tp[k],r.bp[k])))/10)*10);
-  const ang=i=>-Math.PI/2+i*Math.PI*2/5;
-  const pt=(i,v)=>{ const rr=R*Math.min(1,Math.max(0,v)/maxV); return [cx+Math.cos(ang(i))*rr, cy+Math.sin(ang(i))*rr]; };
-  const grid=[0.25,0.5,0.75,1].map(f=>{
-    const pts=keys.map((k,i)=>{ const rr=R*f; return `${(cx+Math.cos(ang(i))*rr).toFixed(1)},${(cy+Math.sin(ang(i))*rr).toFixed(1)}`; }).join(' ');
-    return `<polygon points="${pts}" fill="${f===1?'rgba(255,255,255,.36)':'none'}" stroke="rgba(36,31,24,${f===1?'.26':'.12'})" stroke-width="${f===1?1.3:1}"/>`;
-  }).join('');
-  const axes=keys.map((k,i)=>{
-    const x=cx+Math.cos(ang(i))*R, y=cy+Math.sin(ang(i))*R;
-    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(36,31,24,.14)" stroke-width="1"/>`;
-  }).join('');
-  const basePts=keys.map((k,i)=>pt(i,r.bp[k]).map(v=>v.toFixed(1)).join(',')).join(' ');
-  const todayPts=keys.map((k,i)=>pt(i,r.tp[k]).map(v=>v.toFixed(1)).join(',')).join(' ');
-  const dots=keys.map((k,i)=>{
-    const [x,y]=pt(i,r.tp[k]); const e=ELEM[k];
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${e.hex}" stroke="#FBF3E2" stroke-width="1.6"/>`;
-  }).join('');
-  const labels=keys.map((k,i)=>{
-    const e=ELEM[k]; const lr=R+30;
-    const lx=cx+Math.cos(ang(i))*lr, ly=cy+Math.sin(ang(i))*lr;
-    const c=Math.cos(ang(i));
-    const anchor=Math.abs(c)<0.25?'middle':(c>0?'start':'end');
-    const dy=anchor==='middle'?(Math.sin(ang(i))<0?0:12):4;
-    return `<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anchor}" style="font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;fill:${e.ink}">${e.han} ${r.tp[k]}%</text>`;
-  }).join('');
-  return `<svg class="radar-svg" viewBox="0 0 320 272" role="img" aria-label="오행 균형 레이더 차트 — 오늘 ${r.tp.mok}% 목, ${r.tp.hwa}% 화, ${r.tp.to}% 토, ${r.tp.geum}% 금, ${r.tp.su}% 수">
-    ${grid}${axes}
-    <polygon points="${basePts}" fill="rgba(36,31,24,.06)" stroke="rgba(36,31,24,.4)" stroke-width="1.8" stroke-dasharray="5 4"/>
-    <polygon class="radar-today" points="${todayPts}" fill="rgba(231,166,70,.3)" stroke="#B8812C" stroke-width="2.4" stroke-linejoin="round"/>
-    ${dots}${labels}
-  </svg>`;
-}
-
-function renderResult(r){
-  const {p,bp,tp,rx,dom,lack,mood}=r;
-  const inp=r.inp;
-  const cp=SCRIPT.rx[r.rxKey]||SCRIPT.rx.balance;
-  const dateStr=`${inp.y}. ${pad(+inp.m)}. ${pad(+inp.d)}`;
-  const pillarsData=[{k:'년주',g:p.yg,j:p.yj},{k:'월주',g:p.mg,j:p.mj},{k:'일주',g:p.dg,j:p.dj},{k:'시주',g:p.hg,j:p.hj}];
-  const pillHTML=pillarsData.map(x=>{
-    if(x.g===null||x.g===undefined) return `<div class="pill"><div class="pill-k">${x.k}</div><div class="pill-c" style="opacity:.26">—</div><div class="pill-r">모름</div></div>`;
-    const e1=ELEM[GAN_EL[x.g]], e2=ELEM[JI_EL[x.j]];
-    return `<div class="pill">
-      <div class="pill-k">${x.k}</div>
-      <div class="pill-c"><span style="color:${e1.ink}">${GAN[x.g]}</span><span style="color:${e2.ink}">${JI[x.j]}</span></div>
-      <div class="pill-r">${GAN_KR[x.g]}${JI_KR[x.j]}</div>
-    </div>`;
-  }).join('');
-
-  const denom=Math.max(10,...EK.map(k=>Math.max(tp[k],bp[k])));
-  const wOf=v=>Math.round(v/denom*92);
-  const bars=EK.map(k=>{
-    const e=ELEM[k];
-    return `<div class="ebar">
-      <div class="han" style="color:${e.ink}">${e.han}</div>
-      <div class="track"><div class="ghost" style="width:${wOf(bp[k])}%"></div><div class="fill" data-w="${wOf(tp[k])}" style="background:linear-gradient(90deg,${e.hex}cc,${e.hex})"></div></div>
-      <div class="pct">${tp[k]}<em>%</em></div>
-    </div>`;
-  }).join('');
-
-  const domE=ELEM[dom], lackE=ELEM[lack];
-  const isBal=(r.rxKey==='balance');
-  const otherKeys=EK.filter(k=>k!==dom);
-  const secondKey=otherKeys.reduce((a,k)=>tp[k]>tp[a]?k:a,otherKeys[0]);
-  const second=tp[secondKey];
-  const gap=tp[dom]-second;
-  const domPh=`${domE.kr}(${domE.han})`;
-  const headTitle=isBal?'오늘은 오행이 고릅니다':`오늘은 ${domPh}${josa(domE.kr,'이/가')} ${gap>=8?'넘칩니다':'가장 셉니다'}`;
-  const subLine=isBal
-    ? `다섯 기운이 ${Math.min(...EK.map(k=>tp[k]))}~${Math.max(...EK.map(k=>tp[k]))}% 사이에 고르게 놓였습니다 · 가장 얕은 ${lackE.han}(${lackE.kr}) ${tp[lack]}%`
-    : `${domE.han}(${domE.kr}) ${tp[dom]}% · 2위 ${ELEM[secondKey].han} ${second}% · 가장 얕은 ${lackE.han} ${tp[lack]}%`;
-  const leadText=isBal
-    ? `타고난 사주에서 다섯 기운이 이미 ${Math.min(...EK.map(k=>bp[k]))}~${Math.max(...EK.map(k=>bp[k]))}%로 고르게 놓였고, 오늘 기분을 더해도 흐트러지지 않았습니다.`
-    : (bp[dom]===0
-      ? `타고난 사주엔 <b>${domE.name}(${domE.han})이 하나도 없었습니다.</b> 오늘 기분이 <em>${domE.han}</em>를 <b>${tp[dom]}%</b>까지 끌어올려, 결국 오늘 가장 센 기운이 됐습니다.`
-      : `타고난 사주에서 <b>${domE.name}(${domE.han}) ${bp[dom]}%</b>였던 기운이 오늘 기분을 더해 <b>${tp[dom]}%</b>가 됐습니다. 두 번째로 센 ${ELEM[secondKey].han}(${ELEM[secondKey].kr})와는 ${gap}%p 차이입니다.`);
-
-  const diag=[
-    mood.line,
-    isBal
-      ? `사주 여섯 글자를 세어보면 오행이 거의 고르게 돌아갑니다. 흔한 날이 아니라, <span class="em">균형이 잡힌 날</span>입니다.`
-      : `사주 여섯 글자를 세어보면 <b>${domE.name}(${domE.han}) ${tp[dom]}%</b> — ${domE.tone} 기운이 가장 셉니다. 가장 얇은 건 ${lackE.name}(${lackE.han}) ${tp[lack]}%.`,
-    cp.why
-  ].map((t,i)=>`<p class="${i===0?'hand':''}">${t}</p>`).join('');
-
-  const baseMax=EK.reduce((a,k)=>bp[k]>bp[a]?k:a,EK[0]);
-  const baseMin=EK.reduce((a,k)=>bp[k]<bp[a]?k:a,EK[0]);
-  const baseNote=bp[dom]===0
-    ? `타고난 사주엔 ${domE.han}가 <em>하나도 없습니다</em> · 가장 두꺼운 건 ${ELEM[baseMax].han} ${bp[baseMax]}%`
-    : `타고난 사주에서 <em>${domE.han} ${bp[dom]}%</em> · 가장 얇은 건 ${ELEM[baseMin].han} ${bp[baseMin]}%`;
-  const chain=`
-    <div class="ch"><span class="n">1</span><div class="tx"><b>사주 여섯 글자</b> — ${GAN[p.yg]}${JI[p.yj]} · ${GAN[p.mg]}${JI[p.mj]} · ${GAN[p.dg]}${JI[p.dj]}${p.hg!==null&&p.hg!==undefined?` · ${GAN[p.hg]}${JI[p.hj]}`:''}<br>${baseNote}</div></div>
-    <div class="ch"><span class="n">2</span><div class="tx"><b>오늘 기분</b> — ${mood.full}<br>${Object.entries(mood.dt).map(([k,v])=>`<em class="${v>0?'':'up'}">${ELEM[k].han} ${v>0?'+':''}${v}</em>`).join(' ')} 기운을 더해 <em>${domE.han} ${bp[dom]}% → ${tp[dom]}%</em></div></div>
-    <div class="ch"><span class="n">3</span><div class="tx"><b>그래서</b> — ${domE.han} ${tp[dom]}%로 가장 두껍고, ${lackE.han} ${tp[lack]}%로 가장 얇습니다<br>${rx.rel[0]}</div></div>
-    <div class="ch"><span class="n gold">4</span><div class="tx"><b>처방</b> — 오늘의 한 잔은 <em>${rx.name}</em></div></div>`;
-
-  const elemNote=isBal
-    ? '다섯 기운이 고르게 돌고 있습니다. 이런 날은 새것보다 오래된 것이 잘 맞습니다.'
-    : `가장 얇은 기운은 <b>${lackE.name}(${lackE.han}) ${tp[lack]}%</b>${EK.filter(k=>k!==lack&&tp[k]===tp[lack]).map(k=>` · ${ELEM[k].name}(${ELEM[k].han})`).join('')}입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — ${rx.rel[0]}.`;
-
-  const glassName=rx.glass==='mug'?'머그':rx.glass==='martini'?'마티니 글래스':rx.glass==='rocks'?'록스 글래스':'하이볼';
-
-  /* 결과 히어로 */
-  $('#c-date').textContent=`${todayStr()} · ${dateStr}생 · ${mood.full}`;
-  const dimg=$('#c-drink-img'); dimg.src='assets/'+DRINK_IMG[r.rxKey]; dimg.alt=`${rx.name} 시그니처 칵테일 일러스트`;
-  $('#c-name').textContent=rx.name;
-  $('#c-en').textContent=rx.en;
-  $('#c-tag').textContent=rx.tag;
-  $('#c-rel').innerHTML=rx.rel.map(x=>`<span class="rel-chip">${x}</span>`).join('');
-  $('#c-meta').innerHTML=`
-    <div><dt>GLASS</dt><dd>${glassName}</dd></div>
-    <div><dt>ABV</dt><dd>${rx.abv}</dd></div>
-    <div><dt>SERVE</dt><dd>${rx.temp}</dd></div>`;
-
-  $('#c-body').innerHTML=`
-  <div class="paper">
-    <div class="k2">사주 명식 · 四柱命式</div>
-    <div class="verdict">
-      <div class="em-ico" style="color:${domE.ink}">${domE.han}</div>
-      <div>
-        <div class="verdict-k">TODAY'S READING</div>
-        <h3>${headTitle}</h3>
-      </div>
-    </div>
-    <p class="rx-verdict">${cp.verdict}</p>
-    <p class="story-lead">${leadText}</p>
-    <div class="guest-line"><b>${dateStr}생</b> · ${hourLabel(inp.h)} · 오늘 기분 <b>${mood.full}</b><br><span style="color:#8A7357">${subLine}</span></div>
-    <div class="pillars">${pillHTML}</div>
-
-    <div class="story-sec">
-      <div class="sec-title"><span class="n">1</span><span class="t">오늘의 오행 지도</span><span class="en">FIVE ELEMENTS</span></div>
-      <div class="radar-wrap">${radarSVG(r)}</div>
-      <div class="radar-legend"><i style="background:rgba(36,31,24,.45)"></i>점선 = 타고난 사주<i style="background:#B8812C"></i>면 = 오늘 기분까지 더한 기운</div>
-      <div class="elem-head">
-        <div class="elem-title">오행의 그릇</div>
-        <div class="elem-legend"><i style="background:rgba(36,31,24,.22)"></i>타고난<i style="background:${domE.hex}"></i>오늘</div>
-      </div>
-      <div class="ebars">${bars}</div>
-      <div class="elem-note">${elemNote}</div>
-    </div>
-
-    <div class="story-sec">
-      <div class="sec-title"><span class="n">2</span><span class="t">주모댕이의 이야기</span><span class="en">THE STORY</span></div>
-      <div class="chain">${chain}</div>
-      <div class="diag">${diag}</div>
-      <div class="ilju"><b>일간 ${GAN[p.dg]}(${GAN_KR[p.dg]}${ELEM[GAN_EL[p.dg]].kr})</b> — ${ILJU[p.dg]}</div>
-    </div>
-
-    <div class="sign-row"><span class="sign-cap">위와 같이 처방합니다</span><div class="seal">주모<br>댕이</div></div>
-  </div>
-
-  <div class="rx-card">
-    <div class="rx-top"><span class="rx-lab">RECIPE · 오늘의 한 잔</span><span class="rx-no">NO. ${String(inp.y).slice(2)}${pad(+inp.m)}${pad(+inp.d)}-${domE.han}</span></div>
-    <div class="rx-body">
-      <p class="rx-h">INGREDIENTS</p>
-      <div class="ing">${rx.ing.map(([n,q])=>`<div class="ing-row"><span>${n}</span><span>${q}</span></div>`).join('')}</div>
-      <p class="rx-h" style="margin-top:16px">HOW TO BUILD</p>
-      <ol class="steps-list">${rx.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-      <div class="rx-line"><span class="k">한마디</span>${cp.recipeLine}</div>
-      <div class="rx-sip">${rx.sip}</div>
-      <blockquote class="rx-quote">${rx.quote}</blockquote>
-    </div>
-  </div>
-
-  <div class="todo-card">
-    <div class="sec-title"><span class="n">3</span><span class="t">오늘의 숙제</span><span class="en">TODAY'S TASK</span></div>
-    <div class="todo-list" id="todos">${rx.todo.map((t,i)=>`<div class="todo" data-i="${i}"><span class="box"></span><span class="tx">${t}</span></div>`).join('')}</div>
-    <div class="forbid"><b>한 잔 전에</b>${rx.forbid.replace('오늘의 금기 — ','')}</div>
-    <div class="rx-sip" style="margin-top:10px;color:#C9BFAE">${rx.day}</div>
-  </div>`;
-
-  /* 숙제 체크 저장 */
-  const todayKey=new Date().toISOString().slice(0,10);
-  $$('.todo',$('#todos')).forEach(el=>{
-    const key=`todo.${todayKey}.${el.dataset.i}`;
-    if(store.get(key)==='1') el.classList.add('done');
-    el.addEventListener('click',()=>{
-      el.classList.toggle('done');
-      store.set(key,el.classList.contains('done')?'1':'0');
-    });
-  });
-
-  /* 분리 영역 — 고지 먼저, 링크는 그 아래 (v2 그대로) */
-  $('#c-shop').innerHTML=`
-  <div class="shop">
-    <div class="shop-title">이 한 잔과 어울리는 안주 · 홈바 준비물</div>
-    <div class="shop-sub">오늘 처방에 맞춰 주모댕이가 고른 것들입니다. 있는 건 그냥 쓰세요.</div>
-    <div class="disclosure">
-      이 영역은 제휴 활동의 일환으로, 링크를 통해 구매하실 경우 주모댕이가 일정액의 수수료를 받을 수 있습니다. 구매 가격은 동일합니다.
-      <span class="must">오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다</span>
-    </div>
-    <div class="shop-cat"><span class="cat-k">HOME BAR</span><b>${cp.cat}</b></div>
-    <div class="shop-copy">${cp.copy}</div>
-    ${rx.items.map(it=>`
-      <div class="shop-item">
-        <div class="nm">${it.nm}</div>
-        <div class="why">${it.why}</div>
-        <div class="links">
-          <a href="${it.cp}" target="_blank" rel="noopener noreferrer sponsored" data-partner="AF4622493">쿠팡에서 보기</a>
-          <a class="nv" href="${it.nv}" target="_blank" rel="noopener noreferrer sponsored" data-space="1028269244543648">네이버에서 보기</a>
-        </div>
-      </div>`).join('')}
-    <div class="partner-id">제휴 링크 · 쿠팡 파트너스 / 네이버 쇼핑 커넥트</div>
-  </div>`;
-
-  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill').forEach(f=>f.style.width=f.dataset.w+'%'); },160));
-  last=r;
-}
-
-/* ============================================================
-   9:16 공유 카드 (1080×1920) — 고퀄리티 일러스트 합성
-   ============================================================ */
-function letterSpaced(ctx,text,cx,y,sp){
-  const chars=[...text];
-  let total=0;
-  const widths=chars.map(ch=>{const w=ctx.measureText(ch).width;total+=w;return w;});
-  total+=sp*Math.max(0,chars.length-1);
-  let x=cx-total/2;
-  ctx.textAlign='left';
-  chars.forEach((ch,i)=>{ctx.fillText(ch,x,y);x+=widths[i]+sp;});
-  ctx.textAlign='center';
-}
-function wrapText(ctx,text,x,y,maxW,lh,maxLines){
-  const words=String(text).split(' ');
-  let line='', yy=y, n=0;
-  for(const w of words){
-    const t=line?line+' '+w:w;
-    if(ctx.measureText(t).width>maxW && line){
-      ctx.fillText(line,x,yy); line=w; yy+=lh; n++;
-      if(maxLines&&n>=maxLines) return yy;
-    } else line=t;
-  }
-  if(line) ctx.fillText(line,x,yy);
-  return yy;
-}
-function fitFont(c,text,maxW,size,fam,step){
-  let s=size;
-  do{ c.font=`400 ${s}px ${fam}`; if(c.measureText(text).width<=maxW) break; s-=(step||2); }while(s>26);
-  return s;
-}
-function wrapLines(c,text,maxW){
-  const words=String(text).split(' ');
-  const lines=[]; let line='';
-  for(const w of words){
-    const t=line?line+' '+w:w;
-    if(c.measureText(t).width>maxW && line){ lines.push(line); line=w; }
-    else line=t;
-  }
-  if(line) lines.push(line);
-  return lines;
-}
-function loadImg(src){
-  return new Promise(res=>{
-    const im=new Image();
-    im.onload=()=>res(im);
-    im.onerror=()=>res(null);
-    im.src=src;
-  });
-}
-function drawCover(c,img,x,y,w,h){
-  if(!img||!img.width) return;
-  const ir=img.width/img.height, br=w/h;
-  let sw,sh,sx,sy;
-  if(ir>br){ sh=img.height; sw=sh*br; sx=(img.width-sw)/2; sy=0; }
-  else{ sw=img.width; sh=sw/br; sx=0; sy=(img.height-sh)/2; }
-  c.drawImage(img,sx,sy,sw,sh,x,y,w,h);
-}
-function drawCoverFocus(c,img,x,y,w,h,fy){
-  if(!img||!img.width) return;
-  const ir=img.width/img.height, br=w/h;
-  let sw,sh,sx,sy;
-  if(ir>br){ sh=img.height; sw=sh*br; sx=(img.width-sw)/2; sy=0; }
-  else{ sw=img.width; sh=sw/br; sx=0; sy=(img.height-sh)*(fy===undefined?.5:fy); }
-  c.drawImage(img,sx,sy,sw,sh,x,y,w,h);
-}
-function drawRadarCanvas(c,r,cx,cy,R){
-  const keys=EK;
-  const F=(w,s,fam)=>`${w} ${s}px ${fam}`;
-  const maxV=Math.max(20,Math.ceil(Math.max(...keys.map(k=>Math.max(r.tp[k],r.bp[k])))/10)*10);
-  const ang=i=>-Math.PI/2+i*Math.PI*2/5;
-  const pt=(i,v)=>{ const rr=R*Math.min(1,Math.max(0,v)/maxV); return [cx+Math.cos(ang(i))*rr, cy+Math.sin(ang(i))*rr]; };
-  const poly=(vals)=>{ c.beginPath(); keys.forEach((k,i)=>{ const [x,y]=pt(i,vals[i]); if(i===0) c.moveTo(x,y); else c.lineTo(x,y); }); c.closePath(); };
-  // rings
-  [.25,.5,.75,1].forEach(f=>{
-    c.beginPath();
-    keys.forEach((k,i)=>{ const rr=R*f; const x=cx+Math.cos(ang(i))*rr, y=cy+Math.sin(ang(i))*rr; if(i===0) c.moveTo(x,y); else c.lineTo(x,y); });
-    c.closePath();
-    c.fillStyle=f===1?'rgba(255,255,255,.04)':'transparent';
-    c.fill();
-    c.strokeStyle=f===1?'rgba(242,196,109,.28)':'rgba(242,196,109,.12)';
-    c.lineWidth=f===1?1.6:1;
-    c.stroke();
-  });
-  // axes
-  keys.forEach((k,i)=>{
-    c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(ang(i))*R, cy+Math.sin(ang(i))*R);
-    c.strokeStyle='rgba(242,196,109,.14)'; c.lineWidth=1; c.stroke();
-  });
-  // base
-  poly(keys.map(k=>r.bp[k]));
-  c.setLineDash([6,5]); c.strokeStyle='rgba(242,196,109,.45)'; c.lineWidth=2; c.stroke(); c.setLineDash([]);
-  // today
-  poly(keys.map(k=>r.tp[k]));
-  c.fillStyle='rgba(242,196,109,.2)'; c.fill();
-  c.strokeStyle='#F2C46D'; c.lineWidth=3.2; c.lineJoin='round'; c.stroke();
-  // dots + labels
-  keys.forEach((k,i)=>{
-    const e=ELEM[k]; const [x,y]=pt(i,r.tp[k]);
-    c.beginPath(); c.arc(x,y,6,0,Math.PI*2); c.fillStyle=e.hex; c.fill();
-    c.strokeStyle='#FBF3E2'; c.lineWidth=2.2; c.stroke();
-    const lr=R+34; const lx=cx+Math.cos(ang(i))*lr, ly=cy+Math.sin(ang(i))*lr;
-    const co=Math.cos(ang(i));
-    c.textAlign=Math.abs(co)<.25?'center':(co>0?'left':'right');
-    c.fillStyle=e.hex; c.font=F(700,21,'Pretendard,sans-serif');
-    c.fillText(`${e.han} ${r.tp[k]}%`,lx,ly+7);
-  });
-  c.textAlign='center';
-}
-async function makeShareImage(){
-  const r=last; if(!r) return null;
-  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
-  const W=1080,H=1920;
-  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
-  const c=cv.getContext('2d');
-  const F=(w,s,fam)=>`${w} ${s}px ${fam}`;
-  const isBal=(r.rxKey==='balance');
-  const dom=ELEM[r.dom], lackE=ELEM[r.lack];
-
-  const [bg,drinkImg,dogImg]=await Promise.all([
-    loadImg('assets/bg-hanok-bar.webp'),
-    loadImg('assets/'+DRINK_IMG[r.rxKey]),
-    loadImg('assets/jumodangi-welcome.webp')
-  ]);
-
-  /* 배경 */
-  if(bg) drawCover(c,bg,0,0,W,H);
-  else { c.fillStyle='#081210'; c.fillRect(0,0,W,H); }
-  let g=c.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'rgba(4,9,8,.72)'); g.addColorStop(.35,'rgba(4,9,8,.82)');
-  g.addColorStop(.7,'rgba(4,9,8,.9)'); g.addColorStop(1,'rgba(3,7,6,.96)');
-  c.fillStyle=g; c.fillRect(0,0,W,H);
-  let rg=c.createRadialGradient(W/2,690,60,W/2,690,640);
-  rg.addColorStop(0,'rgba(255,170,80,.24)'); rg.addColorStop(.6,'rgba(255,150,60,.05)'); rg.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=rg; c.fillRect(0,0,W,H);
-
-  /* 프레임 */
-  c.strokeStyle='rgba(242,196,109,.5)'; c.lineWidth=2.6; c.strokeRect(38,38,W-76,H-76);
-  c.strokeStyle='rgba(242,196,109,.16)'; c.lineWidth=1.4; c.strokeRect(56,56,W-112,H-112);
-  c.strokeStyle='rgba(242,196,109,.8)'; c.lineWidth=4;
-  [[38,38,1,1],[W-38,38,-1,1],[38,H-38,1,-1],[W-38,H-38,-1,-1]].forEach(([x,y,sx,sy])=>{
-    c.beginPath(); c.moveTo(x,y+sy*44); c.lineTo(x,y); c.lineTo(x+sx*44,y); c.stroke();
-  });
-
-  /* 헤더 */
-  c.textAlign='center';
-  c.fillStyle='rgba(242,196,109,.8)'; c.font=F(400,22,'"Barlow Condensed"');
-  letterSpaced(c,'SIMYA HANOK BAR',W/2,102,8);
-  c.fillStyle='#FBEACB'; c.font=F(400,44,'Hanna, "Do Hyeon"');
-  c.fillText('주모댕이',W/2,158);
-  c.fillStyle='rgba(160,172,164,.82)'; c.font=F(400,19,'"Barlow Condensed"');
-  letterSpaced(c,'TODAY’S PRESCRIPTION',W/2,190,4);
-  c.fillStyle='rgba(218,225,217,.88)'; c.font=F(400,20,'Pretendard'); c.fillText(todayStr(),W/2,220);
-  c.strokeStyle='rgba(242,196,109,.22)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(150,242); c.lineTo(W-150,242); c.stroke();
-
-  /* 결론 — v3.1: 처방 6종 12자 헤드라인을 메인 크기로, 계산 판정은 보조 줄로 */
-  const cp2=SCRIPT.rx[r.rxKey]||SCRIPT.rx.balance;
-  c.fillStyle='rgba(175,186,178,.92)'; c.font=F(400,22,'Pretendard');
-  c.fillText(isBal?'다섯 기운이 고르게 돈 날':'오늘 가장 센 기운',W/2,278);
-  c.fillStyle='#FBF1DD';
-  c.font=F(400,fitFont(c,cp2.card,960,74,'"Black Han Sans"'),'"Black Han Sans"');
-  c.fillText(cp2.card,W/2,352);
-  const vtxt=isBal?'오늘은 오행이 고릅니다':`오늘은 ${dom.kr}(${dom.han})${josa(dom.kr,'이/가')} ${r.tp[r.dom]-(Math.max(...EK.filter(k=>k!==r.dom).map(k=>r.tp[k])))>=8?'넘칩니다':'가장 셉니다'}`;
-  c.fillStyle='rgba(242,196,109,.94)'; c.font=F(400,fitFont(c,vtxt,900,30,'Pretendard'),'Pretendard');
-  c.fillText(vtxt,W/2,392);
-  c.fillStyle='rgba(242,196,109,.78)'; c.font=F(400,21,'Pretendard');
-  c.fillText(isBal?`가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`:`${dom.han}(${dom.kr}) ${r.tp[r.dom]}%  ·  가장 얕은 ${lackE.han}(${lackE.kr}) ${r.tp[r.lack]}%`,W/2,420);
-  c.fillStyle='rgba(162,174,166,.84)'; c.font=F(400,18,'Pretendard');
-  c.fillText('오늘의 기분 · '+r.mood.full,W/2,446);
-
-  /* 칵테일 아치 */
-  const dcx=540, dcy=688, dr=214;
-  c.save();
-  c.beginPath(); c.arc(dcx,dcy,dr+24,0,Math.PI*2); c.fillStyle='rgba(255,170,80,.1)'; c.fill();
-  rg=c.createRadialGradient(dcx,dcy,dr*.4,dcx,dcy,dr+80);
-  rg.addColorStop(0,'rgba(255,180,90,.28)'); rg.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=rg; c.beginPath(); c.arc(dcx,dcy,dr+80,0,Math.PI*2); c.fill();
-  c.restore();
-  c.save();
-  c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.clip();
-  if(drinkImg) drawCover(c,drinkImg,dcx-dr,dcy-dr,dr*2,dr*2);
-  else { c.fillStyle='#0b1512'; c.fillRect(dcx-dr,dcy-dr,dr*2,dr*2); }
-  c.restore();
-  // fade at edge
-  rg=c.createRadialGradient(dcx,dcy,dr*.74,dcx,dcy,dr);
-  rg.addColorStop(0,'rgba(4,9,8,0)'); rg.addColorStop(1,'rgba(4,9,8,.55)');
-  c.fillStyle=rg; c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.fill();
-  c.strokeStyle='rgba(242,196,109,.9)'; c.lineWidth=4; c.beginPath(); c.arc(dcx,dcy,dr,0,Math.PI*2); c.stroke();
-  c.strokeStyle='rgba(242,196,109,.28)'; c.lineWidth=1.6; c.beginPath(); c.arc(dcx,dcy,dr+13,0,Math.PI*2); c.stroke();
-
-  /* 이름 */
-  c.fillStyle='#FCEECF';
-  c.font=F(400,fitFont(c,r.rx.name,780,68,'Jua, "Do Hyeon"'),'Jua, "Do Hyeon"');
-  c.fillText(r.rx.name,W/2,958);
-  c.fillStyle='rgba(242,196,109,.84)'; c.font=F(400,20,'"Bodoni Moda"');
-  letterSpaced(c,r.rx.en,W/2,988,4);
-  c.fillStyle='rgba(232,222,204,.95)'; c.font=F(400,23,'Pretendard');
-  const tagLines=wrapLines(c,r.rx.tag,840).slice(0,2);
-  tagLines.forEach((l,i)=>c.fillText(l,W/2,1024+i*31));
-
-  /* 오행 레이더 */
-  drawRadarCanvas(c,r,540,1244,86);
-
-  /* 요약 */
-  let y=1396;
-  c.fillStyle='rgba(240,233,219,.95)'; c.font=F(400,23,'Pretendard');
-  const one=isBal
-    ? '다섯 기운이 고르게 돕니다. 이런 날은 새것보다 오래된 것이 맞습니다.'
-    : `${dom.name}(${dom.han}) ${r.tp[r.dom]}%가 가장 두껍고 ${lackE.name}(${lackE.han})${josa(lackE.kr,'은/는')} ${r.tp[r.lack]}%. ${r.rx.rel[0]}.`;
-  const sumLines=wrapLines(c,one,840).slice(0,2);
-  sumLines.forEach((l,i)=>c.fillText(l,W/2,y+i*31));
-
-  /* 한마디 박스 */
-  const qTop=1488, qH=122;
-  c.fillStyle='rgba(242,196,109,.08)'; c.fillRect(62,qTop,W-124,qH);
-  c.strokeStyle='rgba(242,196,109,.5)'; c.lineWidth=2; c.strokeRect(62,qTop,W-124,qH);
-  if(dogImg){
-    c.save(); c.beginPath(); c.arc(126,qTop+qH/2,42,0,Math.PI*2); c.clip();
-    drawCoverFocus(c,dogImg,126-42,qTop+qH/2-42,84,84,.16); c.restore();
-    c.strokeStyle='rgba(242,196,109,.85)'; c.lineWidth=2.6; c.beginPath(); c.arc(126,qTop+qH/2,42,0,Math.PI*2); c.stroke();
-  }
-  c.fillStyle='rgba(242,196,109,.86)'; c.font=F(400,17,'"Barlow Condensed"');
-  letterSpaced(c,'JUMO DAENGI SAYS',566,qTop+27,5);
-  const qt=r.rx.quote.replace(/[“”]/g,'');
-  c.fillStyle='#FDEDCE'; c.font=F(400,32,'"Nanum Pen Script", "Nanum Pen"');
-  const qLines=wrapLines(c,qt,690).slice(0,2);
-  qLines.forEach((l,i)=>c.fillText(l,566,qTop+66+i*36));
-
-  /* 레시피 */
-  c.fillStyle='rgba(242,196,109,.8)'; c.font=F(400,17,'"Barlow Condensed"');
-  letterSpaced(c,'RECIPE',W/2,1644,6);
-  c.fillStyle='rgba(244,239,229,.98)'; c.font=F(400,22,'Pretendard');
-  const recLines=wrapLines(c,r.rx.ing.map(([n,q])=>`${n} ${q}`).join('  ·  '),840).slice(0,2);
-  recLines.forEach((l,i)=>c.fillText(l,W/2,1674+i*29));
-
-  /* 푸터 */
-  c.strokeStyle='rgba(242,196,109,.24)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(150,1728); c.lineTo(W-150,1728); c.stroke();
-  c.fillStyle='rgba(242,196,109,.82)'; c.font=F(400,20,'Pretendard');
-  c.fillText('오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다',W/2,1758);
-  c.fillStyle='rgba(160,172,164,.74)'; c.font=F(400,18,'Pretendard');
-  c.fillText('만 19세 미만 구매·음주 금지 · 사주는 만세력 기준',W/2,1784);
-  c.fillStyle='rgba(242,196,109,.78)'; c.font=F(400,26,'Hanna, "Do Hyeon"');
-  c.fillText('주모댕이  ·  @issue_puppy',W/2,1822);
-  c.fillStyle='rgba(160,172,164,.58)'; c.font=F(400,15,'"Barlow Condensed"');
-  letterSpaced(c,'YOUR TODAY’S GLASS',W/2,1850,4);
-  return cv;
-}
-
-/* ============================================================
-   이벤트 & 초기화
-   ============================================================ */
-function goReMood(){
-  abortMixing();
-  if($('#step-mood').hidden===false){
-    const b=$('#s2-bubble2');
-    if(b) b.textContent=SCRIPT.scene2.again;
-  }
-  show('v-input');
-}
-function resumeFlow(){
-  const b=store.get('guest.birth'); if(!b) return;
-  const parts=b.split('-').map(Number);
-  const y=parts[0], m=parts[1], d=parts[2];
-  const hh=store.get('guest.hour');
-  const h=(hh===null||hh===undefined)?'':String(hh);
-  const md=store.get('guest.mood')||MOODS[0].id;
-  state.y=y; state.m=m; state.d=d; state.h=h; state.mood=md; state.birthDone=true;
-  $('#in-y').value=y; $('#in-m').value=pad(m); $('#in-d').value=pad(d); $('#in-h').value=h;
-  $$('.mood').forEach(x=>x.classList.toggle('sel', x.dataset.mood===md));
-  const p=pillars(y,m,d,h===''?null:+h);
-  setupBirthUI(p,{});
-  const r=analyze({y,m,d,h,mood:md});
-  pending=r; renderResult(r); show('v-card');
-  blip(660,.04,.25);
-}
-
-/* SCENE 1 이벤트 */
-$('#s1-dialogue').addEventListener('click',e=>{ if(e.target.closest('#s1-skip')) return; s1Advance(); });
-$('#s1-dialogue').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); s1Advance(); } });
-$('#s1-skip').addEventListener('click',e=>{ e.stopPropagation(); s1SkipAll(); });
-$('#btn-start').addEventListener('click',()=>{ show('v-input'); });
-$('#btn-resume').addEventListener('click',resumeFlow);
-
-$('#btn-sound').addEventListener('click',()=>{ const on=!soundOn; setSound(on,true); if(on){ blip(880,.04,.2); } });
-
-$('#acc-h').addEventListener('click',()=>{
-  const a=$('#acc'); a.classList.toggle('open');
-  $('#acc-h').setAttribute('aria-expanded',a.classList.contains('open')?'true':'false');
-});
-$('#btn-sample').addEventListener('click',()=>{
-  const s=$('#sample'), b=$('#btn-sample');
-  const open=s.classList.toggle('open');
-  b.classList.toggle('open',open);
-  b.firstChild.textContent=open?'예시 처방 접기 ':'예시 처방 미리 보기 ';
-  if(open) setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'center'}),60);
-});
-
-/* SCENE 2 이벤트 */
-$('#btn-to-intro').addEventListener('click',()=>show('v-intro'));
-$('#btn-birth').addEventListener('click',submitBirth);
-$('#btn-go').addEventListener('click',()=>{
-  if(!state.birthDone) return;
-  if(!state.mood){ $('#s2-bubble2').textContent=SCRIPT.scene2.noMood; return; }
-  store.set('guest.mood',state.mood);
-  pending=analyze({y:state.y,m:state.m,d:state.d,h:state.h,mood:state.mood});
-  startMixing();
-});
-$('#btn-again').addEventListener('click',resumeFlow);
-['in-y','in-m','in-d'].forEach(id=>{
-  const el=$('#'+id);
-  el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
-});
-$('#in-h').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
-
-/* SCENE 3 이벤트 */
-const shakeBtn=$('#shake-btn');
-shakeBtn.addEventListener('pointerdown',shakeDown);
-shakeBtn.addEventListener('pointerup',shakeUp);
-shakeBtn.addEventListener('pointercancel',shakeUp);
-shakeBtn.addEventListener('pointerleave',shakeUp);
-shakeBtn.addEventListener('lostpointercapture',shakeUp);
-shakeBtn.addEventListener('contextmenu',e=>e.preventDefault());
-shakeBtn.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); shakeDown(); } });
-shakeBtn.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); shakeUp(); } });
-window.addEventListener('blur',()=>{ if(mix.holding&&!mix.auto) shakeUp(); });
-$('#btn-auto').addEventListener('click',()=>{
-  if(mix.done||mix.holding) return;
-  mix.holding=true; mix.auto=true; mix.last=0;
-  $('#mix-sub').textContent=SCRIPT.scene3.auto;
-  $('#shake-hint').innerHTML=SCRIPT.scene3.during;
-  $('#shake-btn').classList.add('pressing');
-  $('#mix-visual').classList.add('shaking');
-  startShakeSfx(); startParticles();
-  if(!mix.raf) mix.raf=requestAnimationFrame(mixLoop);
-});
-$('#btn-mix-back').addEventListener('click',goReMood);
-
-/* SCENE 4 이벤트 */
-$('#btn-back').addEventListener('click',goReMood);
-$('#btn-redo').addEventListener('click',goReMood);
-let shareFile=null;
-$('#btn-share').addEventListener('click',async()=>{
-  const btn=$('#btn-share'); const old=btn.innerHTML;
-  btn.innerHTML='카드를 그리는 중…'; btn.disabled=true;
-  try{
-    const cv=await makeShareImage();
-    if(!cv) throw new Error('no canvas');
-    let url=null, blob=null;
-    try{
-      blob=await new Promise(res=>cv.toBlob(res,'image/png'));
-      if(blob) url=URL.createObjectURL(blob);
-    }catch(e){}
-    if(!url) url=cv.toDataURL('image/png');
-    $('#share-img').src=url; $('#dl').href=url;
-    shareFile=null;
-    if(blob){
-      try{ shareFile=new File([blob],'jumodaengi-prescription.png',{type:'image/png'}); }catch(e){ shareFile=null; }
-    }
-    const nb=$('#sh-native');
-    if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})){ nb.style.display='block'; }
-    else{ nb.style.display='none'; }
-    $('#modal').classList.add('on');
-  }catch(e){
-    $('#share-img').src=''; $('#modal').classList.add('on');
-  }
-  btn.innerHTML=old; btn.disabled=false;
-});
-$('#sh-native').addEventListener('click',async()=>{
-  if(!shareFile) return;
-  try{ await navigator.share({files:[shareFile],title:'주모댕이 오늘의 처방전',text:'오늘의 사주 칵테일 한 잔'}); }catch(e){}
-});
-$('#modal-close').addEventListener('click',()=>$('#modal').classList.remove('on'));
-$('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal').classList.remove('on'); });
-
-/* 초기화 */
-(function init(){
-  const d=new Date();
-  $('#i-today').textContent=`${pad(d.getMonth()+1)}.${pad(d.getDate())} ${['일','월','화','수','목','금','토'][d.getDay()]}`;
-  setSound(soundOn,false);
-  renderMoods();
-  renderSample();
-  /* 입력칸은 항상 비워 둔다 — 방문자가 이미 채워진 값으로 오제출하지 않도록 */
-  ['#in-y','#in-m','#in-d'].forEach(s=>{ $(s).value=''; });
-  $('#in-h').value='';
-  $$('.mood').forEach(x=>x.classList.remove('sel'));
-  state.mood=null;
-  const b=store.get('guest.birth');
-  if(b){ $('#again').classList.add('on'); $('#btn-resume').style.display='block'; }
-  buildEmbers();
-  openDoor();
-  prepareS1();
-  s1PlayLine(0);
-})();
-</script>
+<script src="assets/v4-data-moods.js"></script>
+<script src="assets/v4-data-drinks-a.js"></script>
+<script src="assets/v4-data-drinks-b.js"></script>
+<script src="assets/v4-data-drinks-c.js"></script>
+<script src="assets/v4-core.js"></script>
+<script src="assets/v4-ui.js"></script>
+<script src="assets/v4-result.js"></script>
 </body>
 </html>
