@@ -107,7 +107,7 @@ function renderResult(r){
     <div class="v4-narr">
       <div class="q">${esc(narr.q)}</div>
       ${narr.ps.map(t=>`<p>${t}</p>`).join('')}
-      <div class="src">3층 판정 · 일간 ${GAN[p.dg]}${ELEM[GAN_EL[p.dg]].han} / ${r.isBal?'五行 균형':ELEM[r.dom].han+' 과다'} / ${esc(chip.label)}${r.lex.matched?' + 주관식':''}</div>
+      <div class="src">세 겹의 풀이 · 타고난 결 ${GAN[p.dg]}${ELEM[GAN_EL[p.dg]].han} / ${r.isBal?'五行 균형':ELEM[r.dom].han+' 과다'} / ${esc(chip.label)}${r.lex.matched?' + 한마디':''}</div>
     </div>
     ${narr.tail?`<p class="rx-verdict" style="margin-top:10px">${esc(narr.tail)}</p>`:''}`;
 
@@ -219,14 +219,14 @@ function renderResult(r){
         <h3>${r.isBal?'오늘은 오행이 고릅니다':`오늘은 ${domE.kr}(${domE.han})${josa(domE.kr,'이/가')} ${r.gap>=8?'넘칩니다':'가장 셉니다'}`}</h3>
       </div>
     </div>
-    <p class="rx-verdict">${r.isBal?'넘치는 기운 없이 고르게 놓인 날입니다. 오늘의 판정은 사주·기분·한 단어 세 층으로 섭니다.':drink.why}</p>
+    <p class="rx-verdict">${r.isBal?'넘치는 기운 없이 고르게 놓인 날입니다. 오늘의 풀이는 타고난 사주·오늘의 마음·한마디 세 겹으로 봅니다.':drink.why}</p>
     <div class="guest-line"><b>${dateStr}생</b> · ${hourLabel(inp.h)} · 오늘 기분 <b>${esc(chip.label)} · ${intenLabel}</b><br>
       <span style="color:#8A7357">${r.isBal?`가장 두꺼운 ${domE.han} ${tp[r.dom]}% · 가장 얇은 ${lackE.han} ${tp[r.lack]}%`:`${domE.han} ${tp[r.dom]}% · 2위 ${ELEM[EK.filter(k=>k!==r.dom).reduce((a,k)=>tp[k]>tp[a]?k:a,EK[0])].han} ${Math.max(...EK.filter(k=>k!==r.dom).map(k=>tp[k]))}% · 가장 얇은 ${lackE.han} ${tp[r.lack]}%`}</span>
     </div>
     <div class="pillars">${pillHTML}</div>
 
     <div class="story-sec">
-      <div class="sec-title"><span class="n">1</span><span class="t">3층 판정 — 왜 이 잔인가</span><span class="en">THREE LAYERS</span></div>
+      <div class="sec-title"><span class="n">1</span><span class="t">세 겹으로 보는 오늘 — 왜 이 잔인가</span><span class="en">THREE LAYERS</span></div>
       <div class="diag-top" style="display:none"></div>
       <div class="diag-wrap">${layerHTML}</div>
       ${narrHTML}
@@ -235,18 +235,20 @@ function renderResult(r){
     <div class="story-sec">
       <div class="sec-title"><span class="n">2</span><span class="t">오늘의 오행 지도</span><span class="en">FIVE ELEMENTS</span></div>
       <div class="radar-wrap">${radarSVG(r)}</div>
-      <div class="radar-legend"><i style="background:rgba(36,31,24,.45)"></i>점선 = 타고난 사주<i style="background:#B8812C"></i>면 = 기분·한 단어까지 더한 오늘</div>
+      <div class="radar-legend"><i style="background:rgba(36,31,24,.45)"></i>점선 = 타고난 사주<i style="background:#B8812C"></i>면 = 오늘의 마음·한마디까지 더한 오늘</div>
       <div class="elem-head">
         <div class="elem-title">오행의 그릇</div>
         <div class="elem-legend"><i style="background:rgba(36,31,24,.22)"></i>타고난<i style="background:${domE.hex}"></i>오늘</div>
       </div>
       <div class="ebars">${bars}</div>
-      <div class="elem-note">${r.isBal?'다섯 기운이 14%p 안에서 고르게 놓였습니다. 이런 날은 새것보다 오래된 것이 맞습니다.':'가장 얇은 기운은 '+EK.filter(k=>tp[k]===tp[r.lack]).map(k=>ELEM[k].name+'('+ELEM[k].han+') '+tp[k]+'%').join(' · ')+'입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — '+esc(drink.rel[0])+'.'}</div>
+      <div class="elem-note">${r.isBal?'다섯 기운이 서로 비슷하게 고르게 놓였습니다. 이런 날은 새것보다 오래된 것이 맞습니다.':'가장 얇은 기운은 '+EK.filter(k=>tp[k]===tp[r.lack]).map(k=>ELEM[k].name+'('+ELEM[k].han+') '+tp[k]+'%').join(' · ')+'입니다. 다만 오늘은 넘치는 쪽을 먼저 다루는 게 순서 — '+esc(drink.rel[0])+'.'}</div>
       <div class="v4-chips" style="justify-content:flex-start;margin-top:10px">${lexLine}</div>
     </div>
 
     <div class="sign-row"><span class="sign-cap">위와 같이 처방합니다</span><div class="seal">주모<br>댕이</div></div>
   </div>
+
+  ${typeof pairingHTML==='function'?pairingHTML(r):''}
 
   ${altHTML}
 
@@ -594,22 +596,29 @@ $('#btn-mix-back').addEventListener('click',goReMood);
 $('#btn-back').addEventListener('click',goReMood);
 $('#btn-redo').addEventListener('click',goReMood);
 let shareFile=null;
+const DEFAULT_MODAL_HINT='이미지를 길게 눌러 저장할 수도 있어요.<br>스토리에 올리고 친구의 오늘 한 잔도 물어봐 주세요.';
+async function showImageModal(cv,filename,hintHTML){
+  const fn=filename||'jumodaengi-prescription.png';
+  let url=null, blob=null;
+  try{ blob=await new Promise(res=>cv.toBlob(res,'image/png')); if(blob) url=URL.createObjectURL(blob); }catch(e){}
+  if(!url) url=cv.toDataURL('image/png');
+  $('#share-img').src=url; $('#dl').href=url;
+  $('#dl').setAttribute('download',fn);
+  shareFile=null;
+  if(blob){ try{ shareFile=new File([blob],fn,{type:'image/png'}); }catch(e){ shareFile=null; } }
+  const nb=$('#sh-native');
+  if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})) nb.style.display='block';
+  else nb.style.display='none';
+  const hint=$('#modal-hint'); if(hint) hint.innerHTML=hintHTML||DEFAULT_MODAL_HINT;
+  $('#modal').classList.add('on');
+}
 $('#btn-share').addEventListener('click',async()=>{
   const btn=$('#btn-share'); const old=btn.innerHTML;
   btn.innerHTML='카드를 그리는 중…'; btn.disabled=true;
   try{
     const cv=await makeShareImage();
     if(!cv) throw new Error('no canvas');
-    let url=null, blob=null;
-    try{ blob=await new Promise(res=>cv.toBlob(res,'image/png')); if(blob) url=URL.createObjectURL(blob); }catch(e){}
-    if(!url) url=cv.toDataURL('image/png');
-    $('#share-img').src=url; $('#dl').href=url;
-    shareFile=null;
-    if(blob){ try{ shareFile=new File([blob],'jumodaengi-prescription.png',{type:'image/png'}); }catch(e){ shareFile=null; } }
-    const nb=$('#sh-native');
-    if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})) nb.style.display='block';
-    else nb.style.display='none';
-    $('#modal').classList.add('on');
+    await showImageModal(cv,'jumodaengi-prescription.png',DEFAULT_MODAL_HINT);
     MET.inc('share_open');
   }catch(e){
     $('#share-img').src=''; $('#modal').classList.add('on');

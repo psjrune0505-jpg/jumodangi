@@ -213,7 +213,7 @@ function matchLex(text){
 const BAL_NARR={
   k:'五行이 고른 날', q:'왜 오늘은 특별히 흔들리지 않았나',
   lines:[
-    '다섯 기운이 14%p 안에서 고르게 놓였습니다. 넘치는 기운이 없으면 하루가 당신을 크게 흔들지 않습니다.',
+    '다섯 기운이 서로 비슷하게 고르게 놓였습니다. 넘치는 기운이 없으면 하루가 당신을 크게 흔들지 않습니다.',
     '대신 기운 날보다 남는 것이 적습니다. 오늘 하루가 무난했던 건 게을러서가 아니라, 기울지 않아서입니다.',
     '이런 날이 기준이 됩니다. 흔들리는 날 돌아올 자리를 오늘 만들어 두세요.'
   ],
@@ -298,14 +298,14 @@ function buildNarrative(r){
 
   /* 1층 */
   const l1={
-    no:1, k:'1층 · 일간(日干) — 타고난 결',
+    no:1, k:'1층 · 타고난 결 — 일간(日干)',
     h:`${GAN[p.dg]}(${GAN_KR[p.dg]}${ELEM[ilEl].kr}) · ${stem.t}`,
     p:[stem.line, `이 결은 오늘 바뀌지 않습니다. 오늘의 기운이 이 결 위에 얹히는 것뿐입니다.`],
     ev:[`일간 ${GAN[p.dg]}${ELEM[ilEl].han}`, ILJU[p.dg].split('.')[0]]
   };
   /* 2층 */
   const l2={
-    no:2, k:'2층 · 오늘의 억부(抑扶) — 넘치고 비는 것',
+    no:2, k:'2층 · 오늘의 기운 — 넘치고 비는 것',
     h: isBal
       ? `다섯 기운이 ${Math.min(...EK.map(k=>tp[k]))}–${Math.max(...EK.map(k=>tp[k]))}%로 고르게 놓임`
       : `${domN.k} · ${ELEM[dom].han}(${ELEM[dom].kr}) ${tp[dom]}% · 가장 얇은 ${ELEM[lack].han} ${tp[lack]}%`,
@@ -323,17 +323,17 @@ function buildNarrative(r){
   /* 3층 */
   const lastHitW=lex.hits.length?lex.hits[lex.hits.length-1].w:'';
   const lexLine=lex.matched
-    ? `‘${lex.hits.map(h=>h.w).join('·')}’ — ${lex.hits.map(h=>h.note).filter(Boolean).slice(0,2).join(', ')}${lex.capped?' (상한 적용)':''}`
-    : '주관식 없음 — 사주와 기분만으로 판정';
+    ? `‘${lex.hits.map(h=>h.w).join('·')}’ — ${lex.hits.map(h=>h.note).filter(Boolean).slice(0,2).join(', ')}`
+    : '한마디 없음 — 사주와 기분만으로 풀이';
   const l3={
-    no:3, k:'3층 · 오늘의 기분과 한 단어',
-    h:`${chip.label} · ${intenWord?intenWord.adv:''} ${deltaTxt?`(${deltaTxt})`:''}`,
+    no:3, k:'3층 · 오늘의 마음 — 기분과 한마디',
+    h:`${chip.label} · ${intenWord?intenWord.adv:''}`,
     p:[
       chip.hint+'.',
       detail.tale,
       lex.matched
-        ? `여기에 ‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 ${Object.entries(lex.delta).filter(([,v])=>v!==0).map(([k,v])=>`${ELEM[k].han} ${v>0?'+':''}${v}`).join(', ')}를 더했습니다. 사주를 바꾸지 않고, 오늘의 무게만 조금 옮긴 값입니다.`
-        : '주관식은 비워두셨습니다. 억지로 읽지 않고, 사주와 기분 두 층만으로 판정했습니다.'
+        ? `여기에 ‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 한마디가 오늘의 기운에 무게를 살짝 더했습니다. 사주를 바꾸지 않고, 오늘의 무게만 조금 옮긴 것입니다.`
+        : '한마디는 비워두셨습니다. 억지로 읽지 않고, 타고난 사주와 오늘의 마음만으로 풀었습니다.'
     ],
     ev:[chip.label, lexLine]
   };
@@ -341,13 +341,13 @@ function buildNarrative(r){
 
   /* 왜 오늘 이랬나 — 4문단 */
   const p1=crossT||`타고난 ${ELEM[ilEl].han} 위에 오늘 ${ELEM[dom].han}가 얹혔습니다.`;
-  const p2=`오늘 고른 기분은 ‘${chip.label}’(${intenWord?intenWord.adv:''})입니다. ${chip.dt&&Object.keys(chip.dt).length?`이 선택이 ${deltaTxt}를 더했습니다. `:''}${detail.tale}`;
+  const p2=`오늘 고른 마음은 ‘${chip.label}’(${intenWord?intenWord.adv:''})입니다. ${chip.dt&&Object.keys(chip.dt).length?`이 마음이 오늘의 기운을 한쪽으로 살짝 기울였습니다. `:''}${detail.tale}`;
   const deltaSum=Object.keys(lex.delta).reduce((a,k)=>a+Math.abs(lex.delta[k]),0);
   const p3=lex.matched
     ? (deltaSum>0
-      ? `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어가 근거를 하나 더했습니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'보정은 총 ±1.5를 넘지 않게 잘라 두었습니다.':''}`
-      : `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 단어는 오행을 흔들지 않았습니다. 균형 쪽으로 읽었고, 사주 원값을 그대로 둡니다.`)
-    :`단어를 비워두셨으니 오늘의 판정은 사주와 기분 두 층으로만 섭니다. 이것만으로도 충분합니다.`;
+      ? `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 한마디가 오늘의 마음을 더 또렷하게 읽게 해줍니다. ${lex.hits[0].note?lex.hits[0].note+'. ':''}${lex.capped?'한마디는 사주를 뒤엎지 않을 만큼만 조용히 얹었습니다.':''}`
+      : `‘${lex.hits.map(h=>h.w).join('·')}’${josa(lastHitW,'이라는/라는')} 한마디는 오늘의 기운을 흔들지 않았습니다. 균형 쪽으로 읽었고, 타고난 사주를 그대로 둡니다.`)
+    :`한마디를 비워두셨으니 오늘의 풀이는 타고난 사주와 오늘의 마음만으로 섭니다. 이것만으로도 충분합니다.`;
   const p4=`그래서 오늘 필요한 건 ${domN.help} 처방은 <span class="em">${esc(drink.name)}</span>입니다. ${esc(drink.rel[0])}.`;
   const suppress = (chip.ax!=='balance' && r.axis!==chip.ax)
     ? `기분으로 ${ELEM[chip.ax]?ELEM[chip.ax].han:''}를 더했지만, 사주에 이미 ${ELEM[dom].han}가 ${bp[dom]}% 쌓여 있어 넘치는 쪽은 ${ELEM[dom].han}입니다. 오늘의 잔은 기분이 아니라 넘치는 쪽을 먼저 다룹니다.` : '';

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050B09">
 <meta name="color-scheme" content="dark">
-<title>주모댕이 · 오늘의 사주 칵테일 — 8가지 기분 · 24잔</title>
-<meta name="description" content="생년월일과 오늘 기분, 한 단어로 오행을 세우고 3층으로 판정해 24잔 중 한 잔을 처방하는 심야 한옥 바 주모댕이.">
+<title>주모댕이 · 오늘의 사주 칵테일</title>
+<meta name="description" content="생년월일과 오늘의 기분, 한마디로 오늘의 기운을 읽고 내 사주에 꼭 맞는 한 잔을 처방하는 심야 한옥 바 주모댕이.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="주모댕이">
 <meta property="og:title" content="주모댕이 · 오늘의 사주 칵테일">
-<meta property="og:description" content="오늘 기분과 한 단어로, 3층 사주 판정과 24잔 중 한 잔을 처방받으세요.">
+<meta property="og:description" content="오늘 기분과 한마디로, 내 사주에 꼭 맞는 오늘의 한 잔을 처방받으세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://psjrune0505-jpg.github.io/jumodangi/og.png">
 <meta property="og:image:width" content="1200">
@@ -310,7 +310,7 @@ body[data-scene="4"] #bg-stage .bg-img{filter:brightness(.32) blur(1.6px) satura
 .din:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,196,109,.15);background:rgba(255,255,255,.08)}
 .din.y{width:86px}.din.m,.din.d{width:50px}
 .dunit{font-size:11px;color:var(--txt2);padding-bottom:15px}
-.hint2{font-size:10px;color:var(--txt3);line-height:1.55;margin:7px 0 0;letter-spacing:.01em}
+.hint2{font-size:10px;color:var(--txt3);line-height:1.55;margin:7px 0 0;letter-spacing:.01em;word-break:keep-all}
 select.dsel{width:100%;height:48px;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.05);
   border:1px solid rgba(242,196,109,.24);border-radius:10px;color:#FFF4E0;font-family:var(--sans);font-size:14px;padding:0 36px 0 12px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23F2C46D' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -674,7 +674,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 }
 </style>
 <link rel="stylesheet" href="assets/v4.css">
-<body data-scene="1" data-v="4.0">
+<body data-scene="1" data-v="4.0.1">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -713,7 +713,6 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <div class="s1-title">
         <p class="kicker">SAJU × MOOD × COCKTAIL</p>
         <h1 class="h1">생년월일 <em>여섯 글자</em>에<br>오늘 기분 <em>한 글자</em>를 더해<span class="h1-tail">당신의 한 잔을 짓습니다</span></h1>
-        <div class="v4-mark"><b>8 MOODS</b> · <b>24 GLASSES</b> · <b>3 LAYERS</b></div>
       </div>
       <div class="hero-char">
         <span class="char-halo" aria-hidden="true"></span>
@@ -733,38 +732,38 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button class="btn-resume" id="btn-resume" type="button" style="display:none">지난 처방 다시 보기</button>
-      <p class="cta-sub">30초 · 생년월일과 오늘 기분만 있으면 됩니다</p>
+      <p class="cta-sub">생년월일과 오늘의 기분만 있으면 됩니다</p>
     </div>
 
     <div class="formula">
-      <div class="fcell"><div class="fh">生</div><div class="ft">타고난 사주</div><div class="fs">6 LETTERS</div></div>
+      <div class="fcell"><div class="fh">生</div><div class="ft">타고난 사주</div><div class="fs">SAJU</div></div>
       <div class="fop">+</div>
-      <div class="fcell"><div class="fh">氣</div><div class="ft">기분 · 한 단어</div><div class="fs">8 MOODS + 30자</div></div>
+      <div class="fcell"><div class="fh">氣</div><div class="ft">오늘의 기분</div><div class="fs">MOOD</div></div>
       <div class="fop">=</div>
-      <div class="fcell"><div class="fh">酒</div><div class="ft">한 잔 처방</div><div class="fs">24 GLASSES</div></div>
+      <div class="fcell"><div class="fh">酒</div><div class="ft">한 잔 처방</div><div class="fs">GLASS</div></div>
     </div>
 
     <div class="steps">
-      <div class="steps-h"><span class="t">이렇게 나옵니다</span><span class="s">3 STEPS · 30 SEC</span></div>
+      <div class="steps-h"><span class="t">이렇게 나옵니다</span><span class="s">HOW IT WORKS</span></div>
       <div class="step">
         <span class="no">1</span>
         <div>
-          <h3>생년월일을 넣습니다 <span>SAJU</span></h3>
-          <p>만세력으로 년·월·일·시 네 기둥을 세웁니다. 태어난 시간을 몰라도 여섯 글자로 충분합니다.</p>
+          <h3>태어난 날을 적습니다 <span>SAJU</span></h3>
+          <p>태어난 해·달·일만 알려주시면, 만세력으로 타고난 기운을 읽습니다. 태어난 시간을 몰라도 괜찮아요.</p>
         </div>
       </div>
       <div class="step">
         <span class="no">2</span>
         <div>
-          <h3>오늘 기분에 한 단어를 얹습니다 <span>MOOD</span></h3>
-          <p>여덟 가지 중 하나. 거기에 ‘야근’처럼 한 단어를 더하면, 사전 135개가 그 단어를 읽어 보정합니다. 사주는 그대로 두고 무게만 옮깁니다.</p>
+          <h3>오늘 마음에 한마디를 얹습니다 <span>MOOD</span></h3>
+          <p>오늘 기분에 가장 가까운 하나를 고르고, 지금 떠오르는 상황이나 한마디를 적어 주세요. 타고난 사주는 그대로 두고, 오늘 하루의 결을 살짝 더합니다.</p>
         </div>
       </div>
       <div class="step">
         <span class="no">3</span>
         <div>
-          <h3>3층 판정과 한 잔을 받습니다 <span>SHAKE</span></h3>
-          <p>일간 → 오늘의 억부 → 기분·한 단어. 왜 오늘 그랬는지까지 풀어 쓰고, 24잔 중 한 잔과 3층 레시피를 드립니다.</p>
+          <h3>오늘의 한 잔을 받습니다 <span>POUR</span></h3>
+          <p>왜 오늘 그런 마음이었는지 풀어 쓰고, 지금의 당신에게 꼭 맞는 한 잔과 만드는 법을 처방해 드립니다.</p>
         </div>
       </div>
     </div>
@@ -779,13 +778,13 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
     <div class="acc" id="acc">
       <button class="acc-h" id="acc-h" aria-expanded="false" type="button">
-        <span>3층 판정은 뭐고, 왜 24잔인가요?</span>
+        <span>이 처방은 어떻게 나오나요?</span>
         <span class="sign">+</span>
       </button>
       <div class="acc-b" id="acc-b">
         <p>사주는 태어난 연·월·일·시를 각각 두 글자(천간·지지)로 적은 것입니다. 시간을 모르면 여섯 글자, 알면 여덟 글자. 여기에 나무(木)·불(火)·흙(土)·쇠(金)·물(水) 다섯 기운이 나뉘어 담깁니다.</p>
-        <p>주모댕이는 세 층으로 봅니다. <b>① 일간</b> — 타고난 결, <b>② 억부</b> — 오늘 어느 기운이 넘치고 어느 쪽이 얇은지, <b>③ 기분과 한 단어</b> — 오늘의 무게. 기분과 단어는 사주를 바꾸지 않고 조정만 합니다(총 ±1.5).</p>
-        <p>그래서 처방이 24잔입니다. 같은 ‘화(火) 과다’라도 강도에 따라 진토닉·팔로마·버번하이볼·스파클링이 나뉘고, 각 잔마다 바 버전·집 버전·도구 없이 1분 버전이 따로 있습니다.</p>
+        <p>주모댕이는 세 가지로 봅니다. <b>① 타고난 결</b> — 타고난 일간, <b>② 오늘의 기운</b> — 어느 기운이 넘치고 어느 쪽이 얇은지, <b>③ 오늘의 마음</b> — 고른 기분과 한마디. 오늘의 마음은 사주를 바꾸지 않고, 하루의 결만 살짝 기울입니다.</p>
+        <p>그래서 오늘의 처방은 한 잔으로 끝나지 않습니다. 같은 불(火)이 넘치는 날도 열기가 세면 더 차갑게 식히는 잔이, 한 김 꺾였을 땐 향을 남기는 잔이 어울립니다. 잔마다 바에서 만드는 법·집에서 간단히 만드는 법·도구 없이 1분 만드는 법이 함께 준비되어 있습니다.</p>
         <p class="tiny">사주는 만세력(절기 기준)으로 계산합니다. 결과는 오락용 콘텐츠이며 의학적 조언이 아닙니다. 주관식으로 입력한 문장은 서버로 보내지 않고 기기에서만 처리합니다.</p>
       </div>
     </div>
@@ -809,9 +808,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     </div>
 
     <div class="glass-card" id="birth-card">
-      <div class="card-k">STEP 1 · 사주 세우기</div>
+      <div class="card-k">STEP 1 · 사주 펼치기</div>
 
-      <div class="flabel2"><span class="dot"></span>생년월일 <span class="opt">사주를 세우는 데 씁니다</span></div>
+      <div class="flabel2"><span class="dot"></span>생년월일 <span class="opt">타고난 기운을 읽는 데 씁니다</span></div>
       <div class="date-row">
         <input class="din y" id="in-y" type="number" inputmode="numeric" placeholder="1991" min="1900" max="2030" aria-label="태어난 해">
         <span class="dunit">년</span>
@@ -823,7 +822,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
       <div class="flabel2"><span class="dot"></span>태어난 시간 <span class="opt">모르면 넘어가도 됩니다</span></div>
       <select class="dsel" id="in-h" aria-label="태어난 시간">
-        <option value="">모름 · 시주 없이 여섯 글자로 봅니다</option>
+        <option value="">모름 · 태어난 시간 없이 봅니다</option>
         <option value="0">자시 · 23:00–01:00</option>
         <option value="1">축시 · 01:00–03:00</option>
         <option value="2">인시 · 03:00–05:00</option>
@@ -837,14 +836,14 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <option value="10">술시 · 19:00–21:00</option>
         <option value="11">해시 · 21:00–23:00</option>
       </select>
-      <p class="hint2">태어난 시간은 모르셔도 괜찮습니다. 넣으면 시주(時柱)가 더해져 여덟 글자가 됩니다.</p>
+      <p class="hint2">태어난 시간은 모르셔도 괜찮습니다. 알려주시면 시주(時柱)까지 더해 더 자세히 봅니다.</p>
 
       <button class="btn-go" id="btn-birth" type="button">사주 펼치기 →</button>
-      <div class="slip-foot" id="slip-foot">만세력 기준으로 오늘의 오행을 세우고, 그에 맞는 한 잔을 짓습니다.</div>
+      <div class="slip-foot" id="slip-foot">타고난 사주에 오늘의 기운을 얹어, 지금 가장 어울리는 한 잔을 짓습니다.</div>
     </div>
 
     <div class="summon" id="summon" hidden>
-      <div class="card-k" style="text-align:center">FIVE ELEMENTS · 오행 수집</div>
+      <div class="card-k" style="text-align:center">五行 · 다섯 기운 모으기</div>
       <div class="summon-ring" id="summon-ring">
         <div class="summon-core"><b>氣</b><small>오행</small></div>
         <div class="orb" data-el="mok" style="color:#7BC493"><b>木</b><i>×0</i></div>
@@ -853,7 +852,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <div class="orb" data-el="geum" style="color:#B8C2CE"><b>金</b><i>×0</i></div>
         <div class="orb" data-el="su" style="color:#6FB3DB"><b>水</b><i>×0</i></div>
       </div>
-      <div class="summon-line" id="summon-line">타고난 여섯 글자에서 다섯 기운을 모으는 중…</div>
+      <div class="summon-line" id="summon-line">타고난 사주에서 다섯 기운을 모으는 중…</div>
       <div class="summon-pills" id="summon-pills"></div>
     </div>
 
@@ -862,28 +861,28 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
       <div class="chat-row">
         <div class="avatar"><img src="assets/jumodangi-welcome.webp" alt="주모댕이"></div>
-        <div class="bubble" id="s2-bubble2">좋아요. 이제 오늘 손님 기분을 하나만 골라주세요.</div>
+        <div class="bubble" id="s2-bubble2">좋아요. 이제 오늘 마음에 가장 가까운 기분을 골라주세요.</div>
       </div>
 
       <div class="mood-wrap">
-        <div class="flabel2"><span class="dot"></span>오늘의 기분 <span class="opt">여덟 중 하나</span></div>
+        <div class="flabel2"><span class="dot"></span>오늘의 기분 <span class="opt">마음에 가까운 하나</span></div>
         <div class="axis-grid" id="axis-grid" role="group" aria-label="오늘의 기분 선택"></div>
 
-        <div class="flabel2" style="margin-top:12px"><span class="dot"></span>얼마나 <span class="opt">강도</span></div>
+        <div class="flabel2" style="margin-top:12px"><span class="dot"></span>얼마나 <span class="opt">그 세기</span></div>
         <div class="inten-row" id="inten-row" role="group" aria-label="기분 강도"></div>
 
         <div class="free-box">
-          <div class="free-label"><span class="t">한 단어만 더 얹어주세요</span><span class="opt">선택 · 30자</span></div>
+          <div class="free-label"><span class="t">한마디만 더 얹어주세요</span><span class="opt">선택</span></div>
           <div class="free-field">
             <input id="in-note" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"
-                   placeholder="예: 야근, 상사, 불면, 연말정산" aria-label="오늘의 상황 한 단어 (선택, 30자)">
+                   placeholder="예: 야근, 상사, 불면, 연말정산" aria-label="오늘의 상황 한마디 (선택)">
             <span class="free-count" id="note-count">0/30</span>
           </div>
-          <p class="free-hint"><b>사주는 그대로</b> 둡니다. 이 단어로만 미세 조정합니다 — 총 ±1.5, 오행별 ±1.0.</p>
+          <p class="free-hint"><b>타고난 사주는 그대로</b> 두고, 오늘의 한마디로 하루의 결만 가볍게 기울여 드립니다.</p>
           <div class="sug-row" id="sug-row"></div>
           <div class="lex-hits" id="lex-hits" aria-live="polite"></div>
           <p class="lex-miss" id="lex-miss"></p>
-          <div class="lex-note">🔒 입력한 문장은 서버로 보내지 않고, 이 기기에서만 처리합니다.</div>
+          <div class="lex-note">🔒 적어주신 문장은 어디로도 보내지 않고, 이 기기 안에서만 조용히 읽습니다.</div>
         </div>
 
         <div id="last-mood" style="margin-top:9px"></div>
@@ -961,6 +960,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         결과 카드 저장 · 공유
       </button>
+      <button class="btn-ghost" id="btn-pairing-save-bottom" type="button">사주 × 한 잔 페어링 카드 저장</button>
       <button class="btn-ghost" id="btn-redo" type="button">기분을 바꿔 다시 받기</button>
     </div>
 
@@ -983,7 +983,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <button id="sh-native" type="button" style="display:none">공유 시트 열기</button>
       <button class="close" id="modal-close" type="button">닫기</button>
     </div>
-    <p class="modal-hint">이미지를 길게 눌러 저장할 수도 있어요.<br>스토리에 올리고 친구의 오늘 한 잔도 물어봐 주세요.</p>
+    <p class="modal-hint" id="modal-hint">이미지를 길게 눌러 저장할 수도 있어요.<br>스토리에 올리고 친구의 오늘 한 잔도 물어봐 주세요.</p>
   </div>
 </div>
 
@@ -991,8 +991,10 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 <script src="assets/v4-data-drinks-a.js"></script>
 <script src="assets/v4-data-drinks-b.js"></script>
 <script src="assets/v4-data-drinks-c.js"></script>
+<script src="assets/v4-data-pairing.js"></script>
 <script src="assets/v4-core.js"></script>
 <script src="assets/v4-ui.js"></script>
+<script src="assets/v4-pairing.js"></script>
 <script src="assets/v4-result.js"></script>
 </body>
 </html>

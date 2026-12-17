@@ -244,7 +244,7 @@ function renderSample(){
         </div>
         <div class="sm-bars">${bars}</div>
         <div class="sm-quote">${r.narrative.q}</div>
-        <div class="sm-foot">실제로는 3층 판정·오행 지도·대안 2잔·3층 레시피·재료표까지<br>처방전 한 장으로 나옵니다</div>
+        <div class="sm-foot">실제로는 사주 풀이·오행 지도·어울리는 다른 잔·만드는 법·재료표까지<br>처방전 한 장으로 나옵니다</div>
       </div>
     </div>`;
 }
@@ -311,17 +311,17 @@ function updateLex(){
   const m=matchLex(v);
   if(!m.matched){
     box.innerHTML='';
-    miss.innerHTML=`‘<b>${esc(v.slice(0,14))}</b>’는 아직 사전에 없습니다. 억지로 읽지 않겠습니다 — 아래 단어 중 하나만 골라주세요.`;
+    miss.innerHTML=`‘<b>${esc(v.slice(0,14))}</b>’는 아직 제가 다 읽지 못했어요. 억지로 짐작하지 않겠습니다 — 아래 단어 중 하나를 골라주시면 더 잘 읽어드릴게요.`;
     miss.classList.add('on');
     paintReaction();
     return;
   }
   miss.classList.remove('on');
   const applied=Object.entries(m.delta).filter(([,v])=>v!==0)
-    .map(([k,v])=>`<span class="lex-hit${k==='geum'||k==='su'?' taste':''}">적용 ${ELEM[k].han} <i>${v>0?'+':''}${v}</i></span>`).join('');
+    .map(([k,v])=>`<span class="lex-hit${k==='geum'||k==='su'?' taste':''}">${ELEM[k].name} 기운 한 줌 ${v>0?'더':'덜'}</span>`).join('');
   box.innerHTML=m.hits.map(h=>{
     return `<span class="lex-hit">${esc(h.w)} <i>${LEX_FAM_LABEL[h.fam]||''}</i></span>`;
-  }).join('')+(applied||`<span class="lex-hit">보정 없음 <i>균형 유지</i></span>`)+(m.capped?`<span class="lex-hit taste">상한 <i>±1.5</i></span>`:'');
+  }).join('')+(applied||`<span class="lex-hit">오늘 기운은 그대로 <i>균형 유지</i></span>`)+(m.capped?`<span class="lex-hit taste">한 번에 얹는 건 여기까지 <i>살짝만</i></span>`:'');
   paintReaction();
 }
 let noteTimer=null;
@@ -343,13 +343,13 @@ function deltaChipsHTML(){
     const chip=CHIPS.find(c=>c.id===state.chip);
     if(chip) Object.entries(chip.dt).forEach(([k,v])=>{
       const val=+(v*state.inten/2.2).toFixed(1);
-      if(val!==0) out.push(`<span class="dchip" style="--dc:${ELEM[k].hex}">${ELEM[k].han} ${val>0?'+':''}${val}</span>`);
+      if(val!==0) out.push(`<span class="dchip" style="--dc:${ELEM[k].hex}">${ELEM[k].name} 기운 살짝 ${val>0?'더':'덜'}</span>`);
     });
   }
   const m=matchLex(state.text||'');
   if(m.matched){
     Object.entries(m.delta).filter(([,v])=>v!==0).forEach(([k,v])=>{
-      out.push(`<span class="dchip lx" style="--dc:${ELEM[k].hex}">${ELEM[k].han} ${v>0?'+':''}${v} <b style="font-weight:500;opacity:.7">단어</b></span>`);
+      out.push(`<span class="dchip lx" style="--dc:${ELEM[k].hex}">${ELEM[k].name} 기운 살짝 ${v>0?'더':'덜'} <b style="font-weight:500;opacity:.7">한마디</b></span>`);
     });
   }
   return out.join('');
@@ -400,7 +400,7 @@ function readBirth(){
 function flashErr(msg){
   const f=$('#slip-foot'); if(!f) return;
   f.textContent=msg; f.classList.add('err');
-  setTimeout(()=>{ f.classList.remove('err'); f.textContent='만세력 기준으로 오늘의 오행을 세우고, 그에 맞는 한 잔을 짓습니다.'; },2400);
+  setTimeout(()=>{ f.classList.remove('err'); f.textContent='타고난 사주에 오늘의 기운을 얹어, 지금 가장 어울리는 한 잔을 짓습니다.'; },2400);
 }
 let summonTimers=[];
 function clearSummonTimers(){ summonTimers.forEach(t=>clearTimeout(t)); summonTimers=[]; }
@@ -428,7 +428,7 @@ function playSummon(p,base){
     const k=o.dataset.el;
     $('i',o).textContent='×'+(base[k]||0);
   });
-  $('#summon-line').textContent='여섯 글자에서 다섯 기운을 모으는 중…';
+  $('#summon-line').textContent='타고난 사주에서 다섯 기운을 하나씩 모으는 중…';
   $('#summon-pills').innerHTML=EK.map(k=>`<span class="sp" style="--c:${ELEM[k].hex}">${ELEM[k].han} <b>${base[k]||0}</b></span>`).join('');
   orbs.forEach((o,i)=>{
     summonTimers.push(setTimeout(()=>{
@@ -436,7 +436,7 @@ function playSummon(p,base){
     }, 140+i*190));
   });
   summonTimers.push(setTimeout(()=>{ $('#summon-line').textContent='음, 이쪽 기운이 제법 쏠려 있네요.'; },760));
-  summonTimers.push(setTimeout(()=>{ $('#summon-line').textContent='여섯 글자의 기운을 모두 모았습니다.'; },1320));
+  summonTimers.push(setTimeout(()=>{ $('#summon-line').textContent='타고난 기운을 모두 모았습니다.'; },1320));
   summonTimers.push(setTimeout(()=>{ sum.hidden=true; revealMoodStep(p); },1900));
 }
 function pillarText(p){
@@ -506,7 +506,7 @@ function submitBirth(){
 }
 function revealMoodStep(p){
   setupBirthUI(p,{
-    bubbleText:'좋아요. 이제 오늘 손님 기분을 하나만 골라주세요. 한 단어 더 얹어주시면 더 정확해집니다.',
+    bubbleText:'좋아요. 이제 오늘 마음에 가까운 기분을 골라주세요. 지금 떠오르는 일이 있다면 한마디 더 얹어주시면 더 잘 맞춰드립니다.',
     scroll:true
   });
 }
@@ -530,7 +530,7 @@ function startMixing(){
   $('#shake-btn').classList.remove('pressing');
   $('#shake-label').innerHTML='길게 눌러<br>흔들기';
   $('#btn-auto').disabled=false;
-  $('#mix-sub').textContent='얼음 넣고 닫았습니다. 자, 꾹 눌러서 기운을 섞어주세요.';
+  $('#mix-sub').textContent='얼음 넣고 닫았습니다. 자, 꾹 눌러서 오늘의 기운을 섞어주세요.';
   const chip=CHIPS.find(c=>c.id===r.chip.id)||r.chip;
   $('#mix-mood').textContent=`오늘의 기분 · ${chip.label} · ${r.drink.name}`;
   $('#shake-hint').innerHTML='버튼을 꾹 누르거나 빠르게 탭해서<br>셰이커를 흔들어 주세요 · 소리는 위 🔊 버튼';
