@@ -15,12 +15,12 @@ const KN_PEAT_LABEL = ['없음', '약함', '중간', '강함'];
 function knStemFit(r, el){
   if(!r||!r.p) return '';
   const se = GAN_EL[r.p.dg], g = GAN[r.p.dg];
-  const seHan = ELEM[se].han, elHan = ELEM[el].han, elKr = ELEM[el].kr;
-  if(se===el) return `일간 ${g}(${seHan})와 같은 ${elHan}의 결 — 타고난 기질을 그대로 닮은 잔입니다.`;
-  if(KN_SHENG[el]===se) return `일간 ${g}(${seHan})에게 ${elHan}(${elKr})은 당신을 살리는 기운 — 타고난 결을 북돋는 잔입니다.`;
-  if(KN_SHENG[se]===el) return `일간 ${g}(${seHan})이 ${elHan}(${elKr})로 흘려보내는 기운 — 쌓인 것을 내보내는 잔입니다.`;
-  if(KN_KE[el]===se) return `일간 ${g}(${seHan})을 ${elHan}(${elKr})이 다잡는 기운 — 오늘의 각을 세워주는 잔입니다.`;
-  return `일간 ${g}(${seHan})이 ${elHan}(${elKr})을 눌러 다스리는 기운 — 흐트러짐을 바로잡는 잔입니다.`;
+  const seHan = ELEM[se].han, elHan = ELEM[el].han, elKr = ELEM[el].kr, seKr = ELEM[se].kr;
+  if(se===el) return `일간 ${g}(${seHan})${josa(seKr,'과/와')} 같은 ${elHan}의 결 — 타고난 기질을 그대로 닮은 잔입니다.`;
+  if(KN_SHENG[el]===se) return `일간 ${g}(${seHan})에게 ${elHan}(${elKr})${josa(elKr,'은/는')} 당신을 살리는 기운 — 타고난 결을 북돋는 잔입니다.`;
+  if(KN_SHENG[se]===el) return `일간 ${g}(${seHan})${josa(seKr,'이/가')} ${elHan}(${elKr})${josa(elKr,'으로/로')} 흘려보내는 기운 — 쌓인 것을 내보내는 잔입니다.`;
+  if(KN_KE[el]===se) return `일간 ${g}(${seHan})${josa(seKr,'을/를')} ${elHan}(${elKr})${josa(elKr,'이/가')} 다잡는 기운 — 오늘의 각을 세워주는 잔입니다.`;
+  return `일간 ${g}(${seHan})${josa(seKr,'이/가')} ${elHan}(${elKr})${josa(elKr,'을/를')} 눌러 다스리는 기운 — 흐트러짐을 바로잡는 잔입니다.`;
 }
 
 function knBridge(r, K){
