@@ -118,6 +118,7 @@ function pairingHTML(r){
       ${pairingBlock('色','빛깔 · COLOR',M.colorName,M.color,M.today.color,p,'color')}
       ${pairingBlock('度','도수 · BODY',M.bodyName,M.body,M.today.body,p,'body')}
       ${pairingBlock('溫','온도 · SERVING',M.tempName,M.temp,M.today.temp,p,'temp')}
+      ${(()=>{ const k=(typeof knowledgeSummary==='function')?knowledgeSummary(r):null; return k?pairingBlock(k.han,k.label,k.title,k.text,k.today,p,'know'):''; })()}
       <div class="pc-release">
         <div class="pc-rk">오늘의 해방감 · RELEASE</div>
         <p class="pc-rt">${esc(M.release)}</p>
@@ -196,10 +197,12 @@ async function makePairingImage(){
     const boxH=64+(tdl.length-1)*32;
     return {tl,bl,tdl,h: boxTop+boxH+18};
   };
+  const kSum=(typeof knowledgeSummary==='function')?knowledgeSummary(r):null;
   const blocks=[
     {han:'色',label:'빛깔 · COLOR',title:M.colorName,text:M.color,today:M.today.color,kind:'color'},
     {han:'度',label:'도수 · BODY',title:M.bodyName,text:M.body,today:M.today.body,kind:'body'},
-    {han:'溫',label:'온도 · SERVING',title:M.tempName,text:M.temp,today:M.today.temp,kind:'temp'}
+    {han:'溫',label:'온도 · SERVING',title:M.tempName,text:M.temp,today:M.today.temp,kind:'temp'},
+    ...(kSum?[{han:kSum.han,label:kSum.label,title:kSum.title,text:kSum.text,today:kSum.today,kind:'know'}]:[])
   ].map(b=>({...b,...measureBlock(b.label,b.title,b.text,b.today)}));
   mc.font=F(400,20,SANS);
   const chipsLine=`${M.isBal?'가장 두꺼운':'넘치는'} ${M.dom.han} ${M.domPct}%   ·   가장 얇은 ${M.lack.han} ${M.lackPct}%   ·   ${M.mood} · ${M.inten}${M.word?`   ·   ‘${M.word}’`:''}`;

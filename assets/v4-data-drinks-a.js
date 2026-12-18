@@ -21,7 +21,23 @@ const ITEMS={
   barspoon:{nm:'바 스푼·지거 세트', why:'한 번만 젓는 게 핵심입니다. 계량이 맛을 지킵니다.', cp:'https://link.coupang.com/a/jwooDNjhdI', nv:'https://naver.me/xD8yPIXN'},
   cherry:{nm:'칵테일 체리', why:'마지막 한 알. 단맛과 산미가 오렌지 향을 마무리합니다.', cp:'https://link.coupang.com/a/jwpwRU8oaO', nv:'https://naver.me/xhPV9EvV'},
   rocks:{nm:'록스 글라스 2개', why:'두꺼운 잔이 얼음을 오래 살립니다.', cp:'https://link.coupang.com/a/jwouywOaKO', nv:'https://naver.me/GVVJQzQH'},
-  orange:{nm:'오렌지 1kg', why:'필 하나로 향이 결정됩니다.', cp:'https://link.coupang.com/a/jwoxZtEvPE', nv:'https://naver.me/xXnVZGfb'}
+  orange:{nm:'오렌지 1kg', why:'필 하나로 향이 결정됩니다.', cp:'https://link.coupang.com/a/jwoxZtEvPE', nv:'https://naver.me/xXnVZGfb'},
+  /* v4.1 신규 15종 — 쿠팡파트너스 간편링크(검증: 302 → lptag=AF4622493). 네이버 링크는 미발급(버튼 미노출). */
+  gingerbeer:{nm:'진저비어 6병', why:'위스키·럼과 가장 잘 맞는 생강 탄산. 토닉이 질린 날의 다음 카드.', cp:'https://link.coupang.com/a/jzOer2k9vg'},
+  lemonjuice:{nm:'레몬즙 1L', why:'레몬 필이 없어도 산미는 넣을 수 있습니다. 한 통이면 몇 주를 씁니다.', cp:'https://link.coupang.com/a/jzOhTQ7him'},
+  grenadine:{nm:'그레나딘 석류 시럽', why:'석류빛 한 술로 색과 단맛을 동시에. 다이키리·팔로마의 마무리.', cp:'https://link.coupang.com/a/jzOklfUa96'},
+  simplesyrup:{nm:'슈가 시럽 750ml', why:'설탕 녹이는 번거로움 없이 1초 계량. 셰이크 칵테일의 기본.', cp:'https://link.coupang.com/a/jzOm61Adps'},
+  iceball:{nm:'아이스볼 메이커 (원형)', why:'둥근 큰 얼음 하나면 온더락이 10분 더 차갑게 버팁니다.', cp:'https://link.coupang.com/a/jzOn3zo2BE'},
+  jigger:{nm:'칵테일 지거 (30/45ml)', why:'30·45ml를 한 잔에 계량. 눈대중보다 매일 같은 맛.', cp:'https://link.coupang.com/a/jzOqs38axE'},
+  glencairn:{nm:'글렌캐런 위스키 잔', why:'좁은 목이 향을 가둡니다. 위스키는 코로 먼저 마시는 술.', cp:'https://link.coupang.com/a/jzOsIfXIZw'},
+  highballglass:{nm:'하이볼 글라스 2개', why:'얇고 긴 잔이 탄산을 오래 지켜줍니다. 하이볼·미즈와리의 기본.', cp:'https://link.coupang.com/a/jzOtG6eubY'},
+  wineopener:{nm:'웨이터스 와인 오프너', why:'코르크를 부수지 않고 두 동작으로. 와인 한 병의 첫인상.', cp:'https://link.coupang.com/a/jzOvXcGMaO'},
+  vacuump:{nm:'와인 진공 마개', why:'남긴 잔의 산화를 막아 내일까지. 다 못 마시는 한 병을 위해.', cp:'https://link.coupang.com/a/jzOyrIRl6G'},
+  driedorange:{nm:'건조 오렌지 슬라이스', why:'필러가 없어도 향과 가니쉬는 그대로. 오래 두고 쓰는 말린 과일.', cp:'https://link.coupang.com/a/jzOzcSPkZg'},
+  nuts:{nm:'소금 견과 믹스', why:'짠맛이 도수를 완만하게. 손이 가벼운 혼술 안주.', cp:'https://link.coupang.com/a/jzOBq7Lhxk'},
+  jerky:{nm:'육포', why:'씹을수록 감칠맛. 위스키 한 잔 옆의 가장 작은 안주.', cp:'https://link.coupang.com/a/jzOC8WSXHE'},
+  shaker:{nm:'칵테일 셰이커 350ml', why:'셰이커만 있으면 집이 한옥 바가 됩니다. 10초 세게 흔들기.', cp:'https://link.coupang.com/a/jzOFESUxY4'},
+  soda:{nm:'탄산수 500ml', why:'하이볼의 8할은 탄산. 무향 탄산수라 위스키 향을 해치지 않습니다.', cp:'https://link.coupang.com/a/jzOHHbQeqW'}
 };
 
 const DRINKS=[];

@@ -135,19 +135,20 @@ function renderResult(r){
       </div>
     </div>`:'';
 
-  /* --- 재료표 (제휴 자리 · 고지 먼저) --- */
+  /* --- 재료표 (간단 체크리스트 · 구매 버튼) --- */
   const ingRows=drink.ing.map((it,i)=>{
     const item=it.item?ITEMS[it.item]:null;
+    const meta=it.item?(typeof ITEM_META!=='undefined'?ITEM_META[it.item]:null):null;
     let buy='';
     if(item){
       const subid=`jumodangi_${drink.id}_${it.item}`;
       buy=`<a class="buy" href="${item.cp}" target="_blank" rel="noopener noreferrer sponsored"
-              data-partner="AF4622493" data-subid="${subid}">구매</a>
-           <a class="buy nv" href="${item.nv}" target="_blank" rel="noopener noreferrer sponsored"
-              data-space="1028269244543648" data-subid="${subid}">네이버</a>`;
+              data-partner="AF4622493" data-subid="${subid}">쿠팡보기</a>`
+        +(item.nv?`<a class="buy nv" href="${item.nv}" target="_blank" rel="noopener noreferrer sponsored"
+              data-space="1028269244543648" data-subid="${subid}">네이버</a>`:'');
     }
     return `<div class="ing-row">
-      <div class="nm">${esc(it.n)}${item?`<em>구매: ${esc(item.nm)}</em>`:''}</div>
+      <div class="nm">${esc(it.n)}${item?`<em>구매: ${esc(item.nm)}${meta?` · ${esc(meta.p)} · ${esc(meta.u)}`:''}</em>`:''}</div>
       <span class="q">${esc(it.q)}</span>
       ${buy}
     </div>`;
@@ -158,16 +159,11 @@ function renderResult(r){
       <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
       오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다.
     </div>
-    <div class="ing-table">${ingRows}</div>
-    <div class="shop-tools">
-      ${drink.ing.filter(x=>x.item).slice(0,3).map(x=>{
-        const item=ITEMS[x.item];
-        return `<div class="tool-row">
-          <div class="tx"><div class="nm">${esc(item.nm)}</div><div class="wh">${esc(item.why)}</div></div>
-          <a class="buy" href="${item.cp}" target="_blank" rel="noopener noreferrer sponsored" data-partner="AF4622493" data-subid="jumodangi_${drink.id}_${x.item}_tool">구매</a>
-        </div>`;
-      }).join('')}
-    </div>`;
+    <div class="ing-head">
+      <div class="ih-t">오늘의 재료 <span>${drink.ing.length}가지</span></div>
+      <div class="ih-e">INGREDIENTS · CHECK LIST</div>
+    </div>
+    <div class="ing-table">${ingRows}</div>`;
 
   /* --- 3층 레시피 --- */
   const stepList=(arr)=>arr.map((s,i)=>`<div class="stepx"><span class="n">${i+1}</span><div class="tx">${esc(s.s)}<span class="w">${esc(s.w||'')}</span></div></div>`).join('');
@@ -186,19 +182,58 @@ function renderResult(r){
       <div class="build-foot"><b>한마디</b> ${esc(drink.sip)}</div>
     </div>`;
 
-  /* --- 안주·홈바 + 고지 --- */
+  /* --- 「집에서 바로 즐기기」 홈바 추천 (v4.1) --- */
   const foodList=drink.pair.food.split(',').map(s=>s.trim()).filter(Boolean);
-  const extraHTML=`
-    <div class="shop" style="margin-top:14px">
-      <div class="shop-title">오늘 이 잔과 어울리는 안주 · 홈바</div>
-      <div class="shop-sub">없는 건 사지 않아도 됩니다. 있는 것부터 쓰세요.</div>
-      <div class="shop-cat"><span class="cat-k">PAIRING</span><b>${esc(drink.pair.nm)}</b></div>
-      <div class="shop-copy">${esc(drink.pair.why)}</div>
-      <div class="v4-chips" style="justify-content:flex-start;margin-top:8px">${foodList.slice(0,3).map(f=>`<span class="v4-chip">${esc(f)}</span>`).join('')}</div>
-      <div class="partner-id" style="margin-top:10px">제휴 링크 · 쿠팡 파트너스 / 네이버 쇼핑 커넥트<br>
-        오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다 · 만 19세 미만은 구매·음주할 수 없습니다<br>
-        와인·위스키의 브랜드명은 표기하지 않습니다(품종·스타일만 안내). 가격 정보는 제공하지 않습니다.</div>
+  const ingKeys=drink.ing.filter(x=>x.item).map(x=>x.item);
+  const qtyOf={};
+  drink.ing.forEach(x=>{ if(x.item&&!qtyOf[x.item]) qtyOf[x.item]=x.q; });
+  const hbKeys=(typeof HOMEBAR!=='undefined'&&HOMEBAR[drink.id]?HOMEBAR[drink.id]:[])
+    .filter(k=>ITEMS[k]&&ITEMS[k].cp&&ingKeys.indexOf(k)<0).slice(0,5);
+  const hbCard=(key,opts)=>{
+    const item=ITEMS[key]; if(!item||!item.cp) return '';
+    const meta=(typeof ITEM_META!=='undefined'&&ITEM_META[key])||{p:'',u:''};
+    const subid=`jumodangi_${drink.id}_${key}${(opts&&opts.suffix)||'_hub'}`;
+    return `<div class="hb-item">
+      <div class="hb-ix">
+        <div class="hb-nm">${esc(item.nm)}${opts&&opts.qty?`<span class="hb-q">${esc(opts.qty)}</span>`:''}</div>
+        <div class="hb-why">${esc(item.why)}</div>
+        <div class="hb-tags">${meta.p?`<span class="hb-tag p">${esc(meta.p)}</span>`:''}${meta.u?`<span class="hb-tag u">${esc(meta.u)}</span>`:''}</div>
+      </div>
+      <div class="hb-cta">
+        <a class="buy-xl" href="${item.cp}" target="_blank" rel="noopener noreferrer sponsored" data-partner="AF4622493" data-subid="${subid}">쿠팡에서 보기<span aria-hidden="true">→</span></a>
+        ${item.nv?`<a class="buy-s nv" href="${item.nv}" target="_blank" rel="noopener noreferrer sponsored" data-space="1028269244543648" data-subid="${subid}">네이버</a>`:''}
+      </div>
     </div>`;
+  };
+  const hbRecipe=ingKeys.map(k=>hbCard(k,{qty:qtyOf[k],suffix:'_hub'})).join('');
+  const hbKit=hbKeys.map(k=>hbCard(k,{suffix:'_kit'})).join('');
+  const shopHubHTML=`
+    <section class="homebar-hub" aria-label="집에서 바로 즐기기 — 홈바 추천 상품">
+      <div class="hb-ribbon">HOME BAR · 집에서 바로 즐기기</div>
+      <h3 class="hb-title">오늘의 한 잔, <em>이걸로 완성</em></h3>
+      <p class="hb-lead">부담 없는 가격대의 홈바 준비물만 골랐습니다. 있는 건 그대로 쓰고, 없는 것만 담으세요.</p>
+      <div class="partner-note hb-note">
+        <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
+        가격대 태그는 검색 시점·판매처에 따라 달라질 수 있어요.
+        오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다. 와인·위스키의 브랜드명은 표기하지 않습니다(품종·스타일만 안내).
+      </div>
+      ${hbRecipe?`<div class="hb-sec">
+        <div class="hb-sh"><span class="hb-sh-n">01</span><span class="hb-sh-t">이 잔에 필요한 것</span><span class="hb-sh-e">RECIPE ITEMS</span></div>
+        <div class="hb-list">${hbRecipe}</div>
+      </div>`:''}
+      ${hbKit?`<div class="hb-sec">
+        <div class="hb-sh"><span class="hb-sh-n">02</span><span class="hb-sh-t">하나 더 있으면 좋은 홈바 기본템</span><span class="hb-sh-e">HOME BAR KIT</span></div>
+        <div class="hb-list">${hbKit}</div>
+      </div>`:''}
+      <div class="hb-pair">
+        <span class="hb-pair-ic" aria-hidden="true">🍽️</span>
+        <div class="hb-pair-tx">
+          <b>오늘의 안주 · ${esc(drink.pair.nm)}</b>
+          <span>${esc(drink.pair.why)}</span>
+          <div class="hb-chips">${foodList.slice(0,3).map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+        </div>
+      </div>
+    </section>`;
 
   const todoHTML=`
     <div class="todo-card">
@@ -249,17 +284,15 @@ function renderResult(r){
   </div>
 
   ${typeof pairingHTML==='function'?pairingHTML(r):''}
+  ${typeof knowledgeHTML==='function'?knowledgeHTML(r):''}
 
   ${altHTML}
 
-  <div class="partner-note" style="margin-top:16px">
-    <b>재료 ${drink.ing.length}가지 · 구매 동선</b> — 아래 표에서 필요한 것만 사세요. 없는 재료는 집 간이 버전으로 대체할 수 있습니다.
-  </div>
   ${ingHTML}
 
   ${buildHTML}
 
-  ${extraHTML}
+  ${shopHubHTML}
 
   ${todoHTML}
   `;
@@ -279,7 +312,7 @@ function renderResult(r){
   /* 대안 카드 · 탭 · 구매 클릭 */
   $$('.alt-card',$('#c-body')).forEach(b=>b.addEventListener('click',()=>switchDrink(b.dataset.alt)));
   $$('.tab',$('#c-body')).forEach(t=>t.addEventListener('click',()=>selectTab(parseInt(t.dataset.tab,10))));
-  $$('.buy',$('#c-body')).forEach(a=>a.addEventListener('click',()=>{
+  $$('.buy,.buy-xl,.buy-s',$('#c-body')).forEach(a=>a.addEventListener('click',()=>{
     const sub=a.dataset.subid||'unknown';
     MET.inc('ingredient_click',sub);
     blip(660,.025,.12);
