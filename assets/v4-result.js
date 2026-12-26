@@ -38,7 +38,7 @@ function radarSVG(r){
   </svg>`;
 }
 
-const GLASS_KR={highball:'하이볼',martini:'마티니 글래스',rocks:'록스 글래스',mug:'머그',coupe:'쿠페 글래스',wine:'와인 글래스',flute:'플루트',shot:'샷 글래스'};
+const GLASS_KR={highball:'하이볼',martini:'마티니 글래스',rocks:'록스 글래스',mug:'머그',coupe:'쿠페 글래스',wine:'와인 글래스',flute:'플루트',shot:'샷 글래스',glencairn:'글렌캐런 잔',sake:'사케 잔',bowl:'사발'};
 
 /* ---------- 만세력 4주 카드 (결과 상단 · v4.2) ---------- */
 function manseHTML(r){
@@ -76,13 +76,53 @@ function manseHTML(r){
   </div>`;
 }
 
+/* ---------- 오늘의 일진 × 내 일주 미니 블록 (v4.3) ---------- */
+function dayHTML(r){
+  const d=r.day; if(!d) return '';
+  return `<div class="day-card" role="group" aria-label="오늘의 일진과 내 일주 복합 성향">
+    <div class="day-head">
+      <div class="day-k">오늘의 일진 × 내 일주<small>ILJIN × MY PILLAR</small></div>
+      <div class="day-pill"><b>${d.labelKr}일</b><span>${d.label}日</span></div>
+    </div>
+    <div class="day-grid">
+      <div class="day-cell me">
+        <span class="lb">내 일간</span>
+        <b style="color:${ELEM[d.myEl].hex}">${d.myGan}</b>
+        <em>${d.myGanKr} · ${d.myElKr}(${d.myElHan})</em>
+      </div>
+      <div class="day-cell today">
+        <span class="lb">오늘 일진</span>
+        <b><span style="color:${ELEM[d.dayEl].hex}">${GAN[d.g]}</span><span style="color:${ELEM[d.dayJiEl].hex}">${JI[d.j]}</span></b>
+        <em>${d.labelKr} · ${ELEM[d.dayEl].kr}/${ELEM[d.dayJiEl].kr}</em>
+      </div>
+      <div class="day-cell rel rel-${d.rel}">
+        <span class="lb">천간 관계</span>
+        <b>${d.relShort}</b>
+        <em>${d.relName}</em>
+      </div>
+      <div class="day-cell ji ji-${d.jiRel}">
+        <span class="lb">일지 관계</span>
+        <b>${d.jiShort}</b>
+        <em>${d.jiName}</em>
+      </div>
+    </div>
+    <p class="day-line">${esc(d.line)}</p>
+    <p class="day-ji">${esc(d.jiSentence)}</p>
+    <div class="day-chips">
+      <span class="day-chip"><i>性</i>${esc(d.trait)}</span>
+      <span class="day-chip"><i>緣</i>${esc(d.jiTrait)}</span>
+    </div>
+    ${d.tilt?`<p class="day-tilt">${esc(d.tilt)}</p>`:''}
+  </div>`;
+}
+
 /* ---------- 결과 렌더 ---------- */
 function renderResult(r){
   const {p,bp,tp,drink,chip,detail,inp}=r;
   last=r;
   MET.inc('result_view');
-  try{ store.set('guest.lastResult',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,h:inp.h,chip:r.chip.id,inten:r.coef,text:inp.text||'',drink:drink.id})); }catch(e){}
-  try{ store.set('guest.lastMood',JSON.stringify({chip:r.chip.id,inten:r.coef,date:new Date().toISOString().slice(0,10)})); }catch(e){}
+  try{ store.set('guest.lastResult',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,h:inp.h,chip:r.chip.id,inten:r.coef,text:inp.text||'',drink:drink.id,mode:r.mode||'alc'})); }catch(e){}
+  try{ store.set('guest.lastMood',JSON.stringify({chip:r.chip.id,inten:r.coef,date:kstDateKey(),mode:r.mode||'alc'})); }catch(e){}
 
   const domE=ELEM[r.dom], lackE=ELEM[r.lack];
   const dateStr=`${inp.y}. ${pad(+inp.m)}. ${pad(+inp.d)}`;
@@ -101,6 +141,8 @@ function renderResult(r){
   const wOf=v=>Math.round(v/denom*92);
   const manseEl=$('#c-manse');
   if(manseEl) manseEl.innerHTML=manseHTML(r);
+  const dayEl=$('#c-day');
+  if(dayEl) dayEl.innerHTML=dayHTML(r);
   const bars=EK.map(k=>{
     const e=ELEM[k];
     return `<div class="ebar">
@@ -116,7 +158,7 @@ function renderResult(r){
     : `<span class="v4-chip">주관식 없음</span>`;
 
   /* --- 히어로 --- */
-  $('#c-date').textContent=`${todayStr()} · ${dateStr}생 · ${chip.label} ${intenLabel}`;
+  $('#c-date').textContent=`${todayStr(r.dateKey)} · ${dateStr}생 · ${chip.label} ${intenLabel}`;
   const dimg=$('#c-drink-img');
   dimg.src='assets/'+drink.img; dimg.alt=`${drink.name} 일러스트`;
   dimg.onerror=()=>{ dimg.src='assets/cocktail-gin-tonic.webp'; };
@@ -336,7 +378,7 @@ function renderResult(r){
   `;
 
   /* 숙제 체크 */
-  const todayKey=new Date().toISOString().slice(0,10);
+  const todayKey=r.dateKey||kstDateKey();
   $$('.todo',$('#c-body')).forEach(el=>{
     const key=`todo.${todayKey}.${drink.id}.${el.dataset.i}`;
     if(store.get(key)==='1') el.classList.add('done');
@@ -375,7 +417,8 @@ function selectTab(i){
 function switchDrink(id){
   const r=last; if(!r) return;
   const target=DRINKS.find(d=>d.id===id); if(!target||target.id===r.drink.id) return;
-  const pool=DRINKS.filter(d=>d.axis===r.axis&&d.id!==id);
+  const wantNA=isNA(r.drink);
+  const pool=DRINKS.filter(d=>d.axis===r.axis&&isNA(d)===wantNA&&d.id!==id);
   const targetTier=target.tier;
   const alts=pool.slice().sort((a,b)=>Math.abs(a.tier-targetTier)-Math.abs(b.tier-targetTier)).slice(0,2);
   r.drink=target;
@@ -589,6 +632,8 @@ function resumeFlow(){
   const y=data.y,m=data.m,d=data.d,h=data.h;
   state.y=y; state.m=m; state.d=d; state.h=h;
   state.chip=data.chip; state.inten=data.inten||2.2; state.text=data.text||''; state.birthDone=true;
+  state.mode=(data.mode==='na')?'na':'alc';
+  if(typeof paintMode==='function') paintMode();
   $('#in-y').value=y; $('#in-m').value=pad(m); $('#in-d').value=pad(d); $('#in-h').value=h;
   $$('.axis-chip').forEach(x=>x.classList.toggle('sel',x.dataset.chip===data.chip));
   $$('.inten-btn').forEach(x=>x.classList.toggle('sel',parseFloat(x.dataset.v)===state.inten));
@@ -596,8 +641,8 @@ function resumeFlow(){
   updateNoteCount(); updateLex();
   const p=pillars(y,m,d,h===''?null:+h);
   setupBirthUI(p,{});
-  const r=analyze({y,m,d,h,chip:data.chip,inten:state.inten,text:state.text});
-  if(data.drink&&DRINKS.find(d=>d.id===data.drink&&d.axis===r.axis)) r.drink=DRINKS.find(d=>d.id===data.drink);
+  const r=analyze({y,m,d,h,chip:data.chip,inten:state.inten,text:state.text,mode:state.mode});
+  if(data.drink&&DRINKS.find(d=>d.id===data.drink&&d.axis===r.axis&&(r.mode==='na')===isNA(d))) r.drink=DRINKS.find(d=>d.id===data.drink);
   pending=r; renderResult(r); show('v-card');
   blip(660,.04,.25);
 }
@@ -628,9 +673,9 @@ $('#btn-birth').addEventListener('click',submitBirth);
 $('#btn-go').addEventListener('click',()=>{
   if(!state.birthDone) return;
   if(!state.chip){ $('#s2-bubble2').textContent='오늘 기분을 하나만 골라주세요. 그 기운으로 한 잔을 지어드릴게요.'; return; }
-  store.set('guest.lastMood',JSON.stringify({chip:state.chip,inten:state.inten,date:new Date().toISOString().slice(0,10)}));
+  store.set('guest.lastMood',JSON.stringify({chip:state.chip,inten:state.inten,date:kstDateKey(),mode:state.mode||'alc'}));
   MET.inc('input_done');
-  pending=analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip,inten:state.inten,text:state.text});
+  pending=analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip,inten:state.inten,text:state.text,mode:state.mode});
   startMixing();
 });
 $('#btn-again').addEventListener('click',resumeFlow);
@@ -706,11 +751,12 @@ $('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal')
 
 /* 초기화 */
 (function init(){
-  const d=new Date();
-  $('#i-today').textContent=`${pad(d.getMonth()+1)}.${pad(d.getDate())} ${['일','월','화','수','목','금','토'][d.getDay()]}`;
+  const k=kstDate();
+  $('#i-today').textContent=`${pad(k.m)}.${pad(k.d)} ${['일','월','화','수','목','금','토'][new Date(Date.UTC(k.y,k.m-1,k.d)).getUTCDay()]}`;
   setSound(soundOn,false);
   renderChips();
   renderIntensity();
+  renderMode();
   renderSugs();
   bindNoteInput();
   renderSample();
@@ -721,6 +767,7 @@ $('#modal').addEventListener('click',e=>{ if(e.target===$('#modal')) $('#modal')
     const draft=JSON.parse(store.get('guest.draft')||'null');
     if(draft&&draft.chip&&CHIPS.find(c=>c.id===draft.chip)){
       state.chip=draft.chip; state.inten=draft.inten||2.2; state.text=draft.text||'';
+      state.mode=(draft.mode==='na')?'na':'alc'; paintMode();
       $$('.axis-chip').forEach(x=>x.classList.toggle('sel',x.dataset.chip===draft.chip));
       $$('.inten-btn').forEach(x=>x.classList.toggle('sel',parseFloat(x.dataset.v)===state.inten));
       const ni=$('#in-note'); if(ni) ni.value=state.text;

@@ -252,7 +252,7 @@ function renderSample(){
 /* ============================================================
    SCENE 2 — 입력
    ============================================================ */
-let state={y:null,m:null,d:null,h:'',chip:null,inten:2.2,text:'',birthDone:false};
+let state={y:null,m:null,d:null,h:'',chip:null,inten:2.2,text:'',birthDone:false,mode:'alc'};
 let last=null, pending=null;
 
 function renderChips(){
@@ -281,6 +281,26 @@ function renderIntensity(){
   }));
 }
 const SUGS=['야근','상사','불면','연말정산','이별','회식','속쓰림','이사'];
+/* v4.3 — 알콜 / 무알콜 토글 */
+function paintMode(){
+  const box=$('#mode-row'); if(!box) return;
+  $$('.mode-btn',box).forEach(b=>{
+    const on=(b.dataset.mode==='na')===(state.mode==='na');
+    b.classList.toggle('sel',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  const g=$('#btn-go');
+  if(g) g.textContent=(state.mode==='na')?'무알콜 한 잔 짓기 시작 →':'한 잔 제조 시작 →';
+}
+function renderMode(){
+  const box=$('#mode-row'); if(!box) return;
+  $$('.mode-btn',box).forEach(b=>b.addEventListener('click',()=>{
+    state.mode=b.dataset.mode==='na'?'na':'alc';
+    paintMode(); saveDraft();
+    blip(state.mode==='na'?640:500,.03,.16);
+  }));
+  paintMode();
+}
 function renderSugs(){
   const box=$('#sug-row'); if(!box) return;
   box.innerHTML=SUGS.map(w=>`<button class="sug" type="button" data-w="${w}">+ ${w}</button>`).join('');
@@ -386,7 +406,7 @@ function selectChip(id){
 }
 function saveDraft(){
   try{
-    store.set('guest.draft',JSON.stringify({chip:state.chip,inten:state.inten,text:state.text||''}));
+    store.set('guest.draft',JSON.stringify({chip:state.chip,inten:state.inten,text:state.text||'',mode:state.mode||'alc'}));
   }catch(e){}
 }
 function readBirth(){
@@ -476,7 +496,9 @@ function renderLastMoodShortcut(){
   $('#btn-last-mood').addEventListener('click',()=>{
     selectChip(chip.id);
     state.inten=inten.v;
+    if(lastMood.mode) state.mode=lastMood.mode==='na'?'na':'alc';
     renderIntensity();
+    paintMode();
     paintReaction();
     blip(640,.03,.18);
   });
@@ -521,7 +543,7 @@ function setRing(p){
   c.style.strokeDashoffset=String(RING_LEN*(1-Math.max(0,Math.min(1,p))));
 }
 function startMixing(){
-  const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip||CHIPS[0].id,inten:state.inten,text:state.text});
+  const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip||CHIPS[0].id,inten:state.inten,text:state.text,mode:state.mode});
   pending=r;
   mix.token++; cancelAnimationFrame(mix.raf); mix.raf=null;
   mix.p=0; mix.holding=false; mix.done=false; mix.auto=false;
@@ -532,7 +554,7 @@ function startMixing(){
   $('#btn-auto').disabled=false;
   $('#mix-sub').textContent='얼음 넣고 닫았습니다. 자, 꾹 눌러서 오늘의 기운을 섞어주세요.';
   const chip=CHIPS.find(c=>c.id===r.chip.id)||r.chip;
-  $('#mix-mood').textContent=`오늘의 기분 · ${chip.label} · ${r.drink.name}`;
+  $('#mix-mood').textContent=`오늘의 기분 · ${chip.label}${r.mode==='na'?' · 무알콜':''} · ${r.drink.name}`;
   $('#shake-hint').innerHTML='버튼을 꾹 누르거나 빠르게 탭해서<br>셰이커를 흔들어 주세요 · 소리는 위 🔊 버튼';
   $('#mix-particles').innerHTML='';
   setRing(0);
@@ -634,7 +656,7 @@ function finishMixing(){
   const tok=++mix.token;
   setTimeout(()=>{
     if(tok!==mix.token) return;
-    const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip||CHIPS[0].id,inten:state.inten,text:state.text});
+    const r=pending||analyze({y:state.y,m:state.m,d:state.d,h:state.h,chip:state.chip||CHIPS[0].id,inten:state.inten,text:state.text,mode:state.mode});
     renderResult(r);
     show('v-card');
   },1050);

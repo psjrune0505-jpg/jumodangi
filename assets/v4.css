@@ -572,3 +572,68 @@ html{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   #v-card .manse-wrap{animation:none!important}
 }
+
+/* ============================================================
+   v4.3 — 알콜 / 무알콜 토글 · 오늘의 일진 × 내 일주 미니 블록
+   ============================================================ */
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.mode-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(242,196,109,.2);background:rgba(10,20,17,.6);color:#C9D3CB;
+  font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:-.01em;transition:.18s}
+.mode-btn b{font-size:14px;line-height:1}
+.mode-btn.sel{color:#1B1408;border-color:transparent;
+  background:linear-gradient(180deg,#FFE0A0 0%,#F2C46D 45%,#D9A44E 100%);
+  box-shadow:0 10px 24px -12px rgba(242,196,109,.7), inset 0 1px 0 rgba(255,255,255,.55)}
+.mode-btn:active{transform:scale(.98)}
+.mode-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(242,196,109,.4)}
+
+#v-card .day-wrap{margin:0 0 14px;animation:v4Rise .55s cubic-bezier(.2,.8,.2,1) both}
+#v-card .day-wrap:empty{display:none}
+.day-card{position:relative;padding:13px 12px 12px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(242,196,109,.26);
+  background:
+    radial-gradient(110% 70% at 50% -10%, rgba(90,211,172,.16), transparent 62%),
+    linear-gradient(168deg, rgba(14,28,25,.92), rgba(6,13,11,.96));
+  box-shadow:0 24px 44px -30px #000, inset 0 1px 0 rgba(242,196,109,.16)}
+.day-card::before{content:'';position:absolute;inset:5px;border:1px solid rgba(242,196,109,.09);border-radius:11px;pointer-events:none}
+.day-card>*{position:relative;z-index:1}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 10px}
+.day-k{display:flex;align-items:baseline;gap:6px;font-family:var(--disp);font-size:13px;color:#F7E9CD;letter-spacing:-.01em;white-space:nowrap}
+.day-k small{font-family:var(--cond);font-size:8.5px;letter-spacing:.18em;color:rgba(242,196,109,.6);font-weight:400}
+.day-pill{display:flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(242,196,109,.42);background:rgba(242,196,109,.1);white-space:nowrap}
+.day-pill b{font-family:var(--brand);font-weight:400;font-size:14px;color:var(--gold);line-height:1;letter-spacing:.02em}
+.day-pill span{font-family:var(--num);font-size:9px;color:rgba(242,196,109,.75);letter-spacing:.06em}
+.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.day-cell{min-width:0;padding:8px 3px 7px;border-radius:10px;text-align:center;
+  border:1px solid rgba(242,196,109,.13);background:rgba(255,255,255,.028)}
+.day-cell .lb{display:block;font-size:8.5px;font-weight:700;letter-spacing:.06em;color:#C9B892;line-height:1.2;white-space:nowrap}
+.day-cell b{display:block;margin-top:5px;font-family:var(--brand);font-weight:400;font-size:20px;line-height:1.05;color:#F8E7C4;letter-spacing:.01em;white-space:nowrap}
+.day-cell em{display:block;margin-top:4px;font-style:normal;font-size:8.8px;line-height:1.25;color:#BFB29A;letter-spacing:-.01em;word-break:keep-all}
+.day-cell.me{border-color:rgba(242,196,109,.42);background:radial-gradient(90% 80% at 50% 0%, rgba(242,196,109,.16), rgba(255,255,255,.02))}
+.day-cell.today{border-color:rgba(90,211,172,.34);background:radial-gradient(90% 80% at 50% 0%, rgba(90,211,172,.14), rgba(255,255,255,.02))}
+.day-cell.rel b{font-family:var(--disp);font-size:15.5px;line-height:1.3;padding-top:1px;color:#FFD79A}
+.day-cell.ji b{font-family:var(--disp);font-size:15.5px;line-height:1.3;padding-top:1px;color:#9FE3CD}
+.day-cell.rel-geuk b,.day-cell.rel-pi b{color:#FF9E86}
+.day-cell.ji-chung b{color:#FF9E86}
+.day-line{margin:10px 1px 0;font-family:var(--serif);font-size:12.5px;line-height:1.72;color:#F1E5CF;word-break:keep-all}
+.day-ji{margin:5px 1px 0;font-size:11.5px;line-height:1.65;color:#B9C4BB;word-break:keep-all}
+.day-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.day-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;line-height:1.2;padding:4px 8px;border-radius:999px;
+  border:1px solid rgba(242,196,109,.22);background:rgba(242,196,109,.07);color:#E9D7B2;letter-spacing:-.01em}
+.day-chip i{font-style:normal;font-family:var(--brand);font-size:10px;color:var(--gold)}
+.day-tilt{margin:7px 1px 0;font-size:10.5px;line-height:1.55;color:rgba(242,196,109,.82);letter-spacing:-.01em}
+@media(max-width:360px){
+  .day-card{padding:12px 9px 10px}
+  .day-grid{gap:4px}
+  .day-cell{padding:7px 2px 6px}
+  .day-cell b{font-size:17px}
+  .day-cell.rel b,.day-cell.ji b{font-size:13px}
+  .day-cell em{font-size:8.2px}
+  .day-k{font-size:12px}
+  .day-k small{display:none}
+  .day-line{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #v-card .day-wrap{animation:none!important}
+}

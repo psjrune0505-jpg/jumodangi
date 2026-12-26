@@ -48,9 +48,41 @@ function pairBridges(r){
   return T[axis]||T.balance;
 }
 
+/* v4.3 — 신규 술 43종은 각 항목의 pc(짧은 페어링 문안)로, 없으면 축별 기본값으로 채운다 */
+const PC_AXIS_PAL={
+  hwa:['#EAFBFF','#9FDCE8','#3D8FB0'], to:['#EAFBE0','#BEE6B4','#6FAF8A'],
+  mok:['#FFF3D0','#E6C27A','#9A6A2F'], geum:['#F3E6D2','#C99A63','#7A4A22'],
+  su:['#FFE3C8','#E39A6A','#9A4B2F'], balance:['#F8EED8','#D8B77E','#8C6322']
+};
+function pairEntryOf(drink){
+  if(!drink) return null;
+  if(typeof PAIRING!=='undefined' && PAIRING[drink.id]) return PAIRING[drink.id];
+  if(drink.pc){
+    const pc=drink.pc;
+    return {
+      palette: pc.pal || PC_AXIS_PAL[drink.axis] || PC_AXIS_PAL.balance,
+      colorName: pc.cn || '한 잔의 빛깔', color: pc.c || '',
+      bodyName: pc.bn || `${drink.abv}의 바디`, body: pc.b || '',
+      tempName: pc.tn || drink.temp, temp: pc.t || '',
+      release: pc.r || ''
+    };
+  }
+  const pal=PC_AXIS_PAL[drink.axis]||PC_AXIS_PAL.balance;
+  return {
+    palette: pal,
+    colorName: drink.name+'의 빛깔',
+    color: `${drink.name}의 빛은 오늘 넘치는 ${ELEM[drink.axis]?ELEM[drink.axis].han:'기운'}의 결을 한 겹 눌러 주는 색입니다.`,
+    bodyName: `${drink.abv}의 바디`,
+    body: `${drink.name}은 ${drink.abv}, ${drink.temp}로 나가는 잔입니다. 오늘의 마음에 무리 없이 얹히는 무게입니다.`,
+    tempName: drink.temp,
+    temp: `${drink.temp}로 내보내는 온도가 오늘의 기운을 한쪽으로 기울이지 않게 잡아 줍니다.`,
+    release: `${drink.tag}`
+  };
+}
+
 function pairingModel(r){
   const drink=r.drink;
-  const entry=PAIRING[drink.id]||PAIRING['old-fashioned'];
+  const entry=pairEntryOf(drink) || pairEntryOf(DRINKS.find(d=>d.id==='old-fashioned')) || {palette:PC_AXIS_PAL.balance,colorName:'',color:'',bodyName:'',body:'',tempName:'',temp:'',release:''};
   const inp=r.inp||{};
   const inten=(MOOD_INTENSITY.find(x=>Math.abs(x.v-r.coef)<0.01)||MOOD_INTENSITY[1]).label;
   const word=(r.lex&&r.lex.matched&&r.lex.hits&&r.lex.hits[0])?r.lex.hits[0].w:'';
