@@ -317,6 +317,29 @@ function dayFortune(p, dateKey){
   };
 }
 
+/* ---------- 월지(계절 에너지) 보정 — 봄·여름·환절기·가을·겨울 ---------- */
+const SEASON_BY_MJ={
+  2:{key:'spring',name:'봄',el:'mok'}, 3:{key:'spring',name:'봄',el:'mok'},
+  4:{key:'cusp',name:'환절기',el:'to'},
+  5:{key:'summer',name:'여름',el:'hwa'}, 6:{key:'summer',name:'여름',el:'hwa'},
+  7:{key:'cusp',name:'환절기',el:'to'},
+  8:{key:'autumn',name:'가을',el:'geum'}, 9:{key:'autumn',name:'가을',el:'geum'},
+  10:{key:'cusp',name:'환절기',el:'to'},
+  11:{key:'winter',name:'겨울',el:'su'}, 0:{key:'winter',name:'겨울',el:'su'},
+  1:{key:'cusp',name:'환절기',el:'to'}
+};
+function seasonEnergy(p){
+  const s=SEASON_BY_MJ[p.mj]||SEASON_BY_MJ[1];
+  const delta={mok:0,hwa:0,to:0,geum:0,su:0};
+  delta[s.el]+=0.6;
+  const han=ELEM[s.el].han, kr=ELEM[s.el].kr;
+  const bHan=JI[p.mj], bKr=JI_KR[p.mj];
+  return {
+    key:s.key, name:s.name, el:s.el, mj:p.mj, branchHan:bHan, branchKr:bKr, delta,
+    line:`월지 ${bHan}(${bKr})는 ${s.name}의 자리 — 계절에서 ${han}(${kr}) 기운이 한 줌 더해집니다.`
+  };
+}
+
 /* ============================================================
    분석 — 3층 판정
    ============================================================ */
@@ -367,6 +390,7 @@ function analyze(inp){
   const mode=inp.mode==='na'?'na':'alc';
   const dateKey=parseDateKey(inp.dateKey)?inp.dateKey:kstDateKey();
   const day=dayFortune(p,dateKey);
+  const season=seasonEnergy(p);
   const moodDelta={};
   Object.entries(chip.dt).forEach(([k,v])=>{ moodDelta[k]=+((v*coef/2.2).toFixed(2)); });
   const lex=matchLex(inp.text||'');
@@ -374,6 +398,7 @@ function analyze(inp){
   Object.entries(moodDelta).forEach(([k,v])=>{ today[k]=Math.max(0,(today[k]||0)+v); });
   EK.forEach(k=>{ today[k]=Math.max(0,(today[k]||0)+(lex.delta[k]||0)); });
   EK.forEach(k=>{ today[k]=Math.max(0,(today[k]||0)+(day.delta[k]||0)); });
+  EK.forEach(k=>{ today[k]=Math.max(0,(today[k]||0)+(season.delta[k]||0)); });
 
   const bp=pct(base), tp=pct(today);
   const dom=EK.reduce((a,k)=>tp[k]>tp[a]?k:a,EK[0]);
@@ -403,7 +428,7 @@ function analyze(inp){
 
   const r={
     p, base, today, bp, tp, dom, lack, gap, isBal, axis,
-    chip, detail, coef, effCoef, moodDelta, lex, day, dateKey, mode,
+    chip, detail, coef, effCoef, moodDelta, lex, day, season, dateKey, mode,
     drink:main, alts,
     inp:{...inp, text:inp.text||''},
     layers:null, narrative:null
@@ -445,9 +470,10 @@ function buildNarrative(r){
         : tp[dom]<bp[dom]
           ? `타고난 사주에서는 ${ELEM[dom].han} ${bp[dom]}%였고 오늘은 ${tp[dom]}%로 조금 옅어졌습니다. 그래도 가장 두꺼운 쪽은 그대로입니다.`
           : `타고난 사주에서도 ${ELEM[dom].han} ${bp[dom]}%, 오늘도 ${tp[dom]}%로 같습니다.`),
-      ...(r.day ? [`오늘의 일진은 ${r.day.labelFull} · ${r.day.relName} — ${r.day.line}${r.day.tilt?' '+r.day.tilt:''}`] : [])
+      ...(r.day ? [`오늘의 일진은 ${r.day.labelFull} · ${r.day.relName} — ${r.day.line}${r.day.tilt?' '+r.day.tilt:''}`] : []),
+      ...(r.season ? [r.season.line] : [])
     ].filter(Boolean),
-    ev: EK.map(k=>`${ELEM[k].han} ${tp[k]}%`).concat(r.day?[`일진 ${r.day.labelKr}일 · ${r.day.relShort}`]:[])
+    ev: EK.map(k=>`${ELEM[k].han} ${tp[k]}%`).concat(r.day?[`일진 ${r.day.labelKr}일 · ${r.day.relShort}`]:[]).concat(r.season?[`계절 ${r.season.name} · ${ELEM[r.season.el].han}`]:[])
   };
   /* 3층 */
   const lastHitW=lex.hits.length?lex.hits[lex.hits.length-1].w:'';

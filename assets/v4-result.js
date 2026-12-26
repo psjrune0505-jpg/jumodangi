@@ -111,6 +111,7 @@ function dayHTML(r){
     <div class="day-chips">
       <span class="day-chip"><i>性</i>${esc(d.trait)}</span>
       <span class="day-chip"><i>緣</i>${esc(d.jiTrait)}</span>
+      ${r.season?`<span class="day-chip"><i>節</i>${esc(r.season.name)} · ${ELEM[r.season.el].han} 기운</span>`:''}
     </div>
     ${d.tilt?`<p class="day-tilt">${esc(d.tilt)}</p>`:''}
   </div>`;
