@@ -503,3 +503,72 @@ html{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   #v-card .kn-card,#v-card .homebar-hub{animation:none!important}
 }
+
+/* ============================================================
+   v4.2 — 결과 상단 만세력 4주팔자 카드
+   ============================================================ */
+#v-card .manse-wrap{margin:0 0 14px;animation:v4Rise .55s cubic-bezier(.2,.8,.2,1) both}
+.manse-card{position:relative;padding:13px 11px 10px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(242,196,109,.34);
+  background:
+    radial-gradient(120% 86% at 50% 0%, rgba(242,196,109,.11), transparent 60%),
+    linear-gradient(168deg, rgba(16,30,26,.94) 0%, rgba(8,15,13,.96) 58%, rgba(5,10,9,.98) 100%);
+  box-shadow:0 22px 44px -28px #000, inset 0 1px 0 rgba(255,255,255,.08), inset 0 -26px 44px -40px rgba(90,211,172,.22);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px)}
+.manse-card::before{content:'';position:absolute;inset:5px;border:1px solid rgba(242,196,109,.11);border-radius:11px;pointer-events:none}
+.manse-card>*{position:relative;z-index:1}
+.manse-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px 11px}
+.manse-k{display:flex;align-items:baseline;gap:6px;font-family:var(--disp);font-size:13px;color:#F7E9CD;letter-spacing:-.01em;white-space:nowrap}
+.manse-k span{font-family:var(--cond);font-size:8.5px;letter-spacing:.2em;color:rgba(242,196,109,.6);font-weight:400}
+.manse-me{font-size:10px;color:#EBD7B1;letter-spacing:.01em;padding:3px 8px 3px 9px;border-radius:999px;
+  border:1px solid rgba(242,196,109,.32);background:rgba(242,196,109,.08);white-space:nowrap;line-height:1.2}
+.manse-me b{font-family:var(--brand);font-weight:400;font-size:12.5px;color:var(--gold);margin-left:4px;letter-spacing:.02em}
+
+.manse-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.mcol{position:relative;min-width:0;padding:9px 2px 8px;border-radius:11px;text-align:center;
+  border:1px solid rgba(242,196,109,.13);background:rgba(255,255,255,.028)}
+.mcol-lb{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#C9B892;line-height:1}
+.mcol-lb small{display:block;font-family:var(--num);font-size:7.5px;font-weight:400;color:rgba(242,196,109,.44);letter-spacing:.1em;margin-top:2px}
+.mchar{margin-top:6px}
+.mhan{display:block;font-family:var(--brand);font-weight:400;font-size:27px;line-height:1;letter-spacing:.01em;
+  text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.mread{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-top:3px;
+  font-size:10px;line-height:1.25;color:#D9D2C2;letter-spacing:.01em;white-space:nowrap}
+.mread i{display:inline-block;width:5px;height:5px;border-radius:50%;flex:0 0 5px}
+.mread b{font-weight:700}
+.mread em{font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.03em;line-height:1;color:#1B1408;
+  background:linear-gradient(180deg,#FFE0A0,#F2C46D);padding:1.5px 3px;border-radius:3px;margin-right:1px}
+
+.mcol.is-me{border-color:rgba(242,196,109,.8);
+  background:radial-gradient(92% 72% at 50% 0%, rgba(242,196,109,.22), rgba(242,196,109,.05) 62%, rgba(255,255,255,.02));
+  box-shadow:0 0 0 1px rgba(242,196,109,.3), 0 0 24px -6px rgba(242,196,109,.55), inset 0 1px 0 rgba(255,255,255,.1)}
+.mcol.is-me .mcol-lb{color:var(--gold)}
+.mcol.is-me .mcol-lb small{color:rgba(242,196,109,.7)}
+.mcol-badge{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:2;
+  font-size:8.5px;font-weight:800;letter-spacing:.08em;line-height:1;padding:3px 8px;border-radius:999px;
+  color:#1B1408;background:linear-gradient(180deg,#FFE0A0,#F2C46D 55%,#D9A44E);white-space:nowrap;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.7)}
+
+.mcol.is-unknown{display:flex;flex-direction:column}
+.munknown{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:88px}
+.munknown b{font-family:var(--brand);font-weight:400;font-size:20px;line-height:1;color:rgba(217,210,194,.68);letter-spacing:.04em}
+.munknown small{font-size:8.5px;color:rgba(132,148,139,.9);letter-spacing:.01em}
+
+.manse-guide{margin:10px 2px 0;text-align:center;font-size:11.5px;line-height:1.5;color:#EADFC9;letter-spacing:-.01em;word-break:keep-all}
+.manse-guide b{color:var(--gold);font-weight:700}
+.manse-map{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 8px;margin:5px 2px 0;font-size:9.5px;line-height:1.45;letter-spacing:.01em;opacity:.92}
+.manse-map span{white-space:nowrap}
+.manse-foot{margin:7px 0 0;padding-top:7px;border-top:1px solid rgba(242,196,109,.1);text-align:center;
+  font-size:8.8px;line-height:1.45;color:rgba(132,148,139,.92);letter-spacing:.01em;word-break:keep-all}
+
+@media(max-width:360px){
+  .manse-card{padding:12px 9px 9px}
+  .manse-grid{gap:4px}
+  .mhan{font-size:24px}
+  .mread{font-size:9.5px}
+  .manse-k{font-size:12px}
+  .manse-me{font-size:9.5px;padding:3px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #v-card .manse-wrap{animation:none!important}
+}

@@ -40,6 +40,42 @@ function radarSVG(r){
 
 const GLASS_KR={highball:'하이볼',martini:'마티니 글래스',rocks:'록스 글래스',mug:'머그',coupe:'쿠페 글래스',wine:'와인 글래스',flute:'플루트',shot:'샷 글래스'};
 
+/* ---------- 만세력 4주 카드 (결과 상단 · v4.2) ---------- */
+function manseHTML(r){
+  const p=r.p;
+  const col=(label,han,g,j,isMe)=>{
+    const e1=ELEM[GAN_EL[g]], e2=ELEM[JI_EL[j]];
+    const read=(ch,el,isStem)=>`<span class="mread"><i style="background:${el.hex};box-shadow:0 0 6px ${el.hex}aa"></i>${isMe&&isStem?'<em>일간</em>':''}${ch} · <b style="color:${el.hex}">${el.kr}</b></span>`;
+    return `<div class="mcol${isMe?' is-me':''}">
+      ${isMe?'<span class="mcol-badge">나</span>':''}
+      <div class="mcol-lb">${label}<small>${han}</small></div>
+      <div class="mchar"><b class="mhan" style="color:${e1.hex}">${GAN[g]}</b>${read(GAN_KR[g],e1,true)}</div>
+      <div class="mchar"><b class="mhan" style="color:${e2.hex}">${JI[j]}</b>${read(JI_KR[j],e2,false)}</div>
+    </div>`;
+  };
+  const me=ELEM[GAN_EL[p.dg]];
+  const hourCol=(p.hg===null||p.hg===undefined)
+    ? `<div class="mcol is-unknown"><div class="mcol-lb">시주<small>時柱</small></div><div class="munknown"><b>미상</b><small>시간 모름</small></div></div>`
+    : col('시주','時柱',p.hg,p.hj,false);
+  const map=[['mok','갑·을 = 목(木)'],['hwa','병·정 = 화(火)'],['to','무·기 = 토(土)'],['geum','경·신 = 금(金)'],['su','임·계 = 수(水)']]
+    .map(([k,t])=>`<span style="color:${ELEM[k].hex}">${t}</span>`).join('');
+  return `<div class="manse-card" role="group" aria-label="사주팔자 만세력 — 년주 월주 일주 시주">
+    <div class="manse-head">
+      <div class="manse-k">사주팔자 만세력 <span>萬歲曆</span></div>
+      <div class="manse-me">내 일간<b>${GAN[p.dg]}(${GAN_KR[p.dg]}) · ${me.kr}(${me.han})</b></div>
+    </div>
+    <div class="manse-grid">
+      ${col('년주','年柱',p.yg,p.yj,false)}
+      ${col('월주','月柱',p.mg,p.mj,false)}
+      ${col('일주','日柱',p.dg,p.dj,true)}
+      ${hourCol}
+    </div>
+    <p class="manse-guide">테두리 친 <b>일주(日柱)</b>의 위 글자, <b>일간</b>이 내 오행이에요.</p>
+    <div class="manse-map">${map}</div>
+    <p class="manse-foot" title="절입일을 매월 4~8일의 근사값으로 계산합니다. 정밀 만세력과 하루 정도 차이가 날 수 있어요.">참고용 간이 만세력 · 절입일은 매월 4~8일 근사값 기준</p>
+  </div>`;
+}
+
 /* ---------- 결과 렌더 ---------- */
 function renderResult(r){
   const {p,bp,tp,drink,chip,detail,inp}=r;
@@ -63,6 +99,8 @@ function renderResult(r){
 
   const denom=Math.max(10,...EK.map(k=>Math.max(tp[k],bp[k])));
   const wOf=v=>Math.round(v/denom*92);
+  const manseEl=$('#c-manse');
+  if(manseEl) manseEl.innerHTML=manseHTML(r);
   const bars=EK.map(k=>{
     const e=ELEM[k];
     return `<div class="ebar">

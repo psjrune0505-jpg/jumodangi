@@ -681,8 +681,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.1">
-<body data-scene="1" data-v="4.1">
+<link rel="stylesheet" href="assets/v4.css?v=4.2">
+<body data-scene="1" data-v="4.2">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -793,7 +793,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <p>사주는 태어난 연·월·일·시를 각각 두 글자(천간·지지)로 적은 것입니다. 시간을 모르면 여섯 글자, 알면 여덟 글자. 여기에 나무(木)·불(火)·흙(土)·쇠(金)·물(水) 다섯 기운이 나뉘어 담깁니다.</p>
         <p>주모댕이는 세 가지로 봅니다. <b>① 타고난 결</b> — 타고난 일간, <b>② 오늘의 기운</b> — 어느 기운이 넘치고 어느 쪽이 얇은지, <b>③ 오늘의 마음</b> — 고른 기분과 한마디. 오늘의 마음은 사주를 바꾸지 않고, 하루의 결만 살짝 기울입니다.</p>
         <p>그래서 오늘의 처방은 한 잔으로 끝나지 않습니다. 같은 불(火)이 넘치는 날도 열기가 세면 더 차갑게 식히는 잔이, 한 김 꺾였을 땐 향을 남기는 잔이 어울립니다. 잔마다 바에서 만드는 법·집에서 간단히 만드는 법·도구 없이 1분 만드는 법이 함께 준비되어 있습니다.</p>
-        <p class="tiny">사주는 만세력(절기 기준)으로 계산합니다. 결과는 오락용 콘텐츠이며 의학적 조언이 아닙니다. 주관식으로 입력한 문장은 서버로 보내지 않고 기기에서만 처리합니다.</p>
+        <p class="tiny">사주는 간이 만세력(절입일 근사 기준)으로 계산합니다. 결과는 오락용 콘텐츠이며 의학적 조언이 아닙니다. 주관식으로 입력한 문장은 서버로 보내지 않고 기기에서만 처리합니다.</p>
       </div>
     </div>
 
@@ -947,6 +947,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <div class="scene-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span>04 / 04</span></div>
     </div>
 
+    <!-- 사주팔자 만세력 4주 (결과 상단 · v4.2) -->
+    <div id="c-manse" class="manse-wrap" aria-label="사주팔자 만세력"></div>
+
     <div class="res-hero">
       <div class="res-kicker">TODAY'S SIGNATURE</div>
       <div id="c-date">—</div>
@@ -995,17 +998,17 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.1"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.1"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.1"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.1"></script>
-<script src="assets/v4-data-pairing.js?v=4.1"></script>
-<script src="assets/v4-data-knowledge.js?v=4.1"></script>
-<script src="assets/v4-core.js?v=4.1"></script>
-<script src="assets/v4-ui.js?v=4.1"></script>
-<script src="assets/v4-pairing.js?v=4.1"></script>
-<script src="assets/v4-knowledge.js?v=4.1"></script>
-<script src="assets/v4-result.js?v=4.1"></script>
+<script src="assets/v4-data-moods.js?v=4.2"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.2"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.2"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.2"></script>
+<script src="assets/v4-data-pairing.js?v=4.2"></script>
+<script src="assets/v4-data-knowledge.js?v=4.2"></script>
+<script src="assets/v4-core.js?v=4.2"></script>
+<script src="assets/v4-ui.js?v=4.2"></script>
+<script src="assets/v4-pairing.js?v=4.2"></script>
+<script src="assets/v4-knowledge.js?v=4.2"></script>
+<script src="assets/v4-result.js?v=4.2"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
