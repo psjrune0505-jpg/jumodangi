@@ -267,7 +267,22 @@ function tarotRitualDrink(cards, r){
   return { drink:pick, axis };
 }
 
-function tarotResultHTML(cards, r, topic, cross, rit, revs){
+/* v4.6 — 3장 요약 스트립 (행동 처방 위에 이름·정/역·키워드만 한눈에) */
+function trSumHTML(cards, revs){
+  revs = revs || [];
+  return `<div class="tr-sum" aria-label="오늘 뽑은 세 장 요약">${cards.map((c,i)=>{
+    const rev = !!revs[i];
+    const kw = (rev ? (c.rev && c.rev.kw) : c.kw) || [];
+    return `<div class="trs-it${i===2?' is-act':''}${rev?' is-rev':''}">
+      <i class="trs-no">${i+1}</i>
+      <span class="trs-role">${esc(TAROT_ROLES[i].label)}</span>
+      <b class="trs-name">${esc(c.kr)}</b>
+      <span class="trs-sub"><em class="trs-orient ${rev?'rev':'up'}">${rev?'역방향':'정방향'}</em>${kw[0]?`<span class="trs-kw">${esc(kw[0])}</span>`:''}</span>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function tarotResultHTML(cards, r, topic, cross, rit, revs, rx){
   const d = r.day;
   revs = revs || [];
   const revCount = cards.filter((c,i)=>revs[i]).length;
@@ -306,9 +321,12 @@ function tarotResultHTML(cards, r, topic, cross, rit, revs){
     <div class="tr-head">
       <div class="tr-kicker">SAJU × TAROT · TODAY'S CROSS READING</div>
       <h2 class="tr-title">사주 × 타로<br><em>오늘의 세 장</em></h2>
-      <div class="tr-meta">${todayStr(r.dateKey)} · ${topic.em} ${esc(topic.label)} · ${r.mode==='na'?'무알콜':'한 잔'}${revCount?` · 역방향 ${revCount}장`:''}</div>
+      <div class="tr-meta">${todayStr(r.dateKey)} · ${topic.em} ${esc(topic.label)} · ${r.mode==='na'?'논알콜·차':'한 잔'}${revCount?` · 역방향 ${revCount}장`:''}</div>
       ${qBlock}
     </div>
+
+    ${trSumHTML(cards, revs)}
+    ${rx ? actionRxHTML(rx, topic) : ''}
 
     <section class="tr-cards" aria-label="뽑은 타로 카드 세 장 해석">
       ${cardsHTML}
@@ -325,8 +343,9 @@ function tarotResultHTML(cards, r, topic, cross, rit, revs){
       </div>
     </section>
 
-    <section class="tr-drink" aria-label="오늘 카드에 어울리는 리추얼 한 잔">
-      <div class="trd-head"><span>오늘 카드에 어울리는 리추얼 한 잔</span><small>RITUAL PAIRING · 68 DRINKS</small></div>
+    <section class="tr-drink" aria-label="오늘 카드에 곁들이는 리추얼 한 잔">
+      <div class="trd-head"><span>오늘 카드에 곁들이는 리추얼 한 잔</span><small>RITUAL PAIRING · 68 DRINKS</small></div>
+      <p class="trd-note">술이 아니어도 좋아요 — 따뜻한 차나 탄산수 한 잔으로도 같은 리추얼이 돼요.</p>
       <div class="trd-body">
         <span class="trd-img"><img src="assets/${drink.img}" alt="${esc(drink.name)} 일러스트" loading="lazy"></span>
         <div class="trd-tx">
@@ -362,15 +381,21 @@ function tarotShowResult(){
   const topic = TAROT_TOPICS.find(t=>t.code===TAROT.topic) || TAROT_TOPICS[3];
   const cross = tarotCross(cards, r);
   const rit = tarotRitualDrink(cards, r);
-  TAROT.result = { cards, revs, topic, cross, drink:rit.drink };
+  /* v4.6 — 사주×타로 구체 행동 처방 (질문 키워드는 메모리에서만 읽는다) */
+  const rx = (typeof computeActionRx==='function')
+    ? computeActionRx({ cards, revs, topic, r, question: TAROT.question })
+    : null;
+  TAROT.result = { cards, revs, topic, cross, drink:rit.drink, rx };
   const box = $('#tarot-result');
-  if(box) box.innerHTML = tarotResultHTML(cards, r, topic, cross, rit, revs);
+  if(box) box.innerHTML = tarotResultHTML(cards, r, topic, cross, rit, revs, rx);
   tarotBindResultEvents();
   tarotGo(4);
   tarotTrack('tarot_result_view', { topic: topic.code });
 }
 
 function tarotBindResultEvents(){
+  /* v4.6 — Do 체크박스 · 한마디 복사하기 */
+  if(typeof actionRxBind==='function') actionRxBind($('#tarot-result'));
   const save = $('#tarot-save');
   if(save) save.addEventListener('click', ()=>tarotSaveClick(save));
   const deep = $('#tarot-deep');
@@ -415,7 +440,7 @@ function tarotDrawIcon(c, key, cx, cy, size, color){
 }
 async function makeTarotImage(withQ){
   const r = last; if(!r || !TAROT.result) return null;
-  const { cards, revs, topic, cross, drink } = TAROT.result;
+  const { cards, revs, topic, cross, drink, rx } = TAROT.result;
   const ritDrink = drink;
   try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
   const W = 1080, H = 1920;
@@ -536,66 +561,100 @@ async function makeTarotImage(withQ){
     c.fillText(card.kr, x + cardW/2, cardsY + cardH + 31);
   });
 
-  /* 교차 해석 패널 */
+  /* 교차 해석 + 오늘의 결론 패널 (v4.6) */
   const cardsEnd = cardsY + cardH;
   const py = cardsEnd + 44;
   const pH = 1548 - py;
   tarotRoundRect(c, 64, py, 952, pH, 22);
   c.fillStyle = 'rgba(8,18,15,.74)'; c.fill();
   c.strokeStyle = 'rgba(242,196,109,.4)'; c.lineWidth = 2; c.stroke();
-  const off = Math.max(0, (pH - 580) / 2);
-  const y0 = py + off;
   const rbTop = py + pH - 166;
+  let cy0 = py + 36;
 
+  if(rx){
+    /* 오늘의 결론 — 액션 태그 + 1문장 (최대 2줄) */
+    c.textAlign = 'left';
+    c.fillStyle = 'rgba(242,196,109,.95)'; c.font = F(700, 20, 'Pretendard');
+    c.fillText(`오늘의 결론 · ${rx.tag}`, 106, cy0);
+    c.textAlign = 'right';
+    c.fillStyle = 'rgba(160,172,164,.7)'; c.font = F(400, 15, '"Barlow Condensed"');
+    letterSpaced(c, 'TODAY’S ACTION RX', 976, cy0, 3);
+    cy0 += 32;
+
+    c.textAlign = 'center'; c.fillStyle = '#FBF1DD';
+    let cSize = 24; c.font = F(600, cSize, 'Pretendard');
+    let cLines = wrapLines(c, rx.conclusion, 850);
+    if(cLines.length > 2){ cSize = 21; c.font = F(600, cSize, 'Pretendard'); cLines = wrapLines(c, rx.conclusion, 880); }
+    cLines = cLines.slice(0, 2);
+    const cStep = cSize + 9;
+    cLines.forEach((l, i)=>c.fillText(l, W/2, cy0 + i*cStep));
+    cy0 += (cLines.length - 1) * cStep + 30;
+
+    /* Do #1 — 핵심 행동 1줄 (최대 2줄) */
+    const pillX = 104, pillW = 72, pillH = 30;
+    tarotRoundRect(c, pillX, cy0 - 23, pillW, pillH, 15);
+    c.fillStyle = 'rgba(242,196,109,.92)'; c.fill();
+    c.textAlign = 'center'; c.fillStyle = '#1B1408'; c.font = F(800, 15, 'Pretendard');
+    c.fillText('DO 1', pillX + pillW/2, cy0 - 2);
+    c.textAlign = 'left'; c.fillStyle = '#FBF1DD';
+    let dSize = 20; c.font = F(500, dSize, 'Pretendard');
+    let dLines = wrapLines(c, rx.do[0], 750);
+    if(dLines.length > 2){ dSize = 18; c.font = F(500, dSize, 'Pretendard'); dLines = wrapLines(c, rx.do[0], 765); }
+    dLines = dLines.slice(0, 2);
+    const dStep = dSize + 7;
+    dLines.forEach((l, i)=>c.fillText(l, pillX + pillW + 16, cy0 + i*dStep));
+    cy0 += (dLines.length - 1) * dStep + 28;
+
+    /* 구분선 */
+    c.strokeStyle = 'rgba(242,196,109,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(104, cy0); c.lineTo(976, cy0); c.stroke();
+    cy0 += 30;
+  } else {
+    cy0 = py + 46;
+  }
+
+  /* 사주 × 타로 교차 총평 */
   c.textAlign = 'left';
-  c.fillStyle = 'rgba(242,196,109,.92)'; c.font = F(600, 22, 'Pretendard');
-  c.fillText('사주 × 타로 교차 총평', 106, y0 + 42);
+  c.fillStyle = 'rgba(242,196,109,.92)'; c.font = F(600, 21, 'Pretendard');
+  c.fillText('사주 × 타로 교차 총평', 106, cy0);
   c.textAlign = 'right';
-  c.fillStyle = 'rgba(160,172,164,.7)'; c.font = F(400, 16, '"Barlow Condensed"');
-  letterSpaced(c, 'CROSS READING', 976, y0 + 42, 4);
+  c.fillStyle = 'rgba(160,172,164,.7)'; c.font = F(400, 15, '"Barlow Condensed"');
+  letterSpaced(c, 'CROSS READING', 976, cy0, 3);
+  cy0 += 34;
 
-  c.textAlign = 'center';
-  c.fillStyle = '#FBF1DD';
-  let sumSize = 27;
+  c.textAlign = 'center'; c.fillStyle = '#FBF1DD';
+  let sumSize = 23;
   c.font = F(500, sumSize, 'Pretendard');
   let sumLines = wrapLines(c, cross.line, 870);
-  if(sumLines.length > 3){
-    sumSize = 24; c.font = F(500, sumSize, 'Pretendard');
-    sumLines = wrapLines(c, cross.line, 890);
-  }
+  if(sumLines.length > 3){ sumSize = 21; c.font = F(500, sumSize, 'Pretendard'); sumLines = wrapLines(c, cross.line, 890); }
   sumLines = sumLines.slice(0, 3);
-  const sumStep = sumSize + 11;
-  sumLines.forEach((l, i)=>c.fillText(l, W/2, y0 + 84 + i*sumStep));
-  const sumEnd = y0 + 84 + (sumLines.length-1)*sumStep;
+  const sumStep = sumSize + 8;
+  sumLines.forEach((l, i)=>c.fillText(l, W/2, cy0 + i*sumStep));
+  cy0 += (sumLines.length - 1) * sumStep + 28;
 
   c.fillStyle = 'rgba(185,196,187,.92)';
-  let detSize = 19;
+  let detSize = 17;
   c.font = F(400, detSize, 'Pretendard');
   let detLines = wrapLines(c, cross.why, 870);
-  if(detLines.length > 3){
-    detSize = 17; c.font = F(400, detSize, 'Pretendard');
-    detLines = wrapLines(c, cross.why, 890);
-  }
-  detLines = detLines.slice(0, 3);
-  const detStep = detSize + 8;
-  const detStart = sumEnd + 40;
-  detLines.forEach((l, i)=>c.fillText(l, W/2, detStart + i*detStep));
-  const detEnd = detStart + (detLines.length-1)*detStep;
+  if(detLines.length > 2){ detSize = 15.5; c.font = F(400, detSize, 'Pretendard'); detLines = wrapLines(c, cross.why, 890); }
+  detLines = detLines.slice(0, 2);
+  const detStep = detSize + 6;
+  detLines.forEach((l, i)=>c.fillText(l, W/2, cy0 + i*detStep));
+  cy0 += (detLines.length - 1) * detStep + 28;
 
-  /* 카드별 키워드 요약 줄 */
-  let rowY = detEnd + 36;
+  /* 카드별 키워드 요약 줄 (자리가 남을 때만) */
   cards.forEach((card, i)=>{
-    if(rowY > rbTop - 30) return;
+    if(cy0 > rbTop - 30) return;
     const rev = !!(revs && revs[i]);
     const kw = rev ? card.rev.kw : card.kw;
     c.textAlign = 'left';
-    c.fillStyle = 'rgba(242,196,109,.85)'; c.font = F(600, 19, 'Pretendard');
-    c.fillText(`${TAROT_ROLES[i].label}`, 108, rowY);
-    c.fillStyle = '#FBEFD6'; c.font = F(600, 21, 'Pretendard');
-    c.fillText(card.kr + (rev ? ' (역)' : ''), 268, rowY);
-    c.fillStyle = 'rgba(185,196,187,.86)'; c.font = F(400, 19, 'Pretendard');
-    c.fillText(kw.join(' · '), 440, rowY);
-    rowY += 29;
+    c.fillStyle = 'rgba(242,196,109,.85)'; c.font = F(600, 18, 'Pretendard');
+    c.fillText(`${TAROT_ROLES[i].label}`, 108, cy0);
+    c.fillStyle = '#FBEFD6'; c.font = F(600, 20, 'Pretendard');
+    c.fillText(card.kr + (rev ? ' (역)' : ''), 268, cy0);
+    c.fillStyle = 'rgba(185,196,187,.86)'; c.font = F(400, 18, 'Pretendard');
+    c.fillText(kw.join(' · '), 440, cy0);
+    cy0 += 27;
   });
 
   /* 리추얼 한 잔 (패널 하단 고정) */
@@ -613,7 +672,7 @@ async function makeTarotImage(withQ){
 
   c.textAlign = 'left';
   c.fillStyle = 'rgba(242,196,109,.85)'; c.font = F(600, 18, 'Pretendard');
-  c.fillText('오늘 카드에 어울리는 리추얼 한 잔', 246, rbTop + 38);
+  c.fillText('오늘 카드에 곁들이는 리추얼 한 잔 — 술이 아니어도 좋아요', 246, rbTop + 38);
   c.fillStyle = '#FCEECF'; c.font = F(400, fitFont(c, ritDrink.name, 660, 36, 'Jua, "Do Hyeon"'), 'Jua, "Do Hyeon"');
   c.fillText(ritDrink.name, 246, rbTop + 82);
   c.fillStyle = 'rgba(242,196,109,.82)'; c.font = F(400, 17, '"Barlow Condensed"');

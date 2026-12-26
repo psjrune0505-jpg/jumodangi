@@ -457,7 +457,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
 /* ---------- SCENE 4 : 시그니처 처방 ---------- */
 .res-hero{text-align:center;padding:0 0 4px}
-.res-kicker{font-family:var(--cond);font-size:10px;letter-spacing:.44em;color:rgba(242,196,109,.78)}
+.res-kicker{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.1em;color:rgba(242,196,109,.82)}
+.res-kicker small{font-weight:500;font-size:10px;letter-spacing:.02em;color:rgba(174,189,180,.85);margin-left:3px}
 #c-date{font-family:var(--num);font-size:11px;letter-spacing:.08em;color:var(--txt2);margin-top:6px}
 .drink-stage{position:relative;margin:14px auto 0;width:min(286px,74vw)}
 .drink-spark{position:absolute;inset:-13px;border-radius:50%;border:1px solid rgba(242,196,109,.3);animation:spinSlow 30s linear infinite;pointer-events:none}
@@ -681,8 +682,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.5">
-<body data-scene="1" data-v="4.5">
+<link rel="stylesheet" href="assets/v4.css?v=4.6">
+<body data-scene="1" data-v="4.6">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -879,10 +880,10 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <div class="flabel2" style="margin-top:12px"><span class="dot"></span>얼마나 <span class="opt">그 세기</span></div>
         <div class="inten-row" id="inten-row" role="group" aria-label="기분 강도"></div>
 
-        <div class="flabel2" style="margin-top:12px"><span class="dot"></span>오늘 한 잔 <span class="opt">술이 부담스러우면 무알콜로</span></div>
-        <div class="mode-row" id="mode-row" role="group" aria-label="알콜 또는 무알콜 선택">
+        <div class="flabel2" style="margin-top:12px"><span class="dot"></span>오늘 한 잔 <span class="opt">술이 부담되면 논알콜·차·음료로</span></div>
+        <div class="mode-row" id="mode-row" role="group" aria-label="알콜 또는 논알콜·차·음료 선택">
           <button class="mode-btn sel" type="button" data-mode="alc" aria-pressed="true"><b>🍸</b> 알콜 한 잔</button>
-          <button class="mode-btn" type="button" data-mode="na" aria-pressed="false"><b>🌿</b> 무알콜</button>
+          <button class="mode-btn" type="button" data-mode="na" aria-pressed="false"><b>🌿</b> 논알콜·차·음료</button>
         </div>
 
         <div class="free-box">
@@ -959,8 +960,11 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <!-- 오늘의 일진 × 내 일주 미니 블록 (v4.3) -->
     <div id="c-day" class="day-wrap" aria-label="오늘의 일진과 내 일주"></div>
 
+    <!-- 오늘의 행동 처방 미니 카드 (v4.6) — 일간 × 오늘 일진 관계 × 기분 칩 · 술/음료 추천보다 먼저 -->
+    <div id="c-action-rx" class="srx-wrap" aria-label="오늘의 행동 처방"></div>
+
     <div class="res-hero">
-      <div class="res-kicker">TODAY'S SIGNATURE</div>
+      <div class="res-kicker">오늘 기운에 곁들이는 한 잔 <small>· 술이 아니어도 좋아요</small></div>
       <div id="c-date">—</div>
       <div class="drink-stage">
         <div class="drink-spark" aria-hidden="true"></div>
@@ -1090,22 +1094,23 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.5"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.5"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.5"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.5"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.5"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.5"></script>
-<script src="assets/v4-data-pairing.js?v=4.5"></script>
-<script src="assets/v4-data-knowledge.js?v=4.5"></script>
-<script src="assets/v4-core.js?v=4.5"></script>
-<script src="assets/v4-ui.js?v=4.5"></script>
-<script src="assets/v4-pairing.js?v=4.5"></script>
-<script src="assets/v4-knowledge.js?v=4.5"></script>
-<script src="assets/v4-result.js?v=4.5"></script>
-<script src="assets/v4-data-tarot.js?v=4.5"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.5"></script>
-<script src="assets/v4-tarot.js?v=4.5"></script>
+<script src="assets/v4-data-moods.js?v=4.6"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.6"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.6"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.6"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.6"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.6"></script>
+<script src="assets/v4-data-pairing.js?v=4.6"></script>
+<script src="assets/v4-data-knowledge.js?v=4.6"></script>
+<script src="assets/v4-core.js?v=4.6"></script>
+<script src="assets/v4-ui.js?v=4.6"></script>
+<script src="assets/v4-pairing.js?v=4.6"></script>
+<script src="assets/v4-knowledge.js?v=4.6"></script>
+<script src="assets/v4-result.js?v=4.6"></script>
+<script src="assets/v4-data-tarot.js?v=4.6"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.6"></script>
+<script src="assets/v4-data-action-rx.js?v=4.6"></script>
+<script src="assets/v4-tarot.js?v=4.6"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){

@@ -144,6 +144,14 @@ function renderResult(r){
   if(manseEl) manseEl.innerHTML=manseHTML(r);
   const dayEl=$('#c-day');
   if(dayEl) dayEl.innerHTML=dayHTML(r);
+  /* v4.6 — 오늘의 행동 처방 미니 카드 (일간 × 오늘 일진 관계 × 기분 칩) */
+  const actEl=$('#c-action-rx');
+  if(actEl){
+    if(typeof sajuActionRxHTML==='function'){
+      try{ actEl.innerHTML=sajuActionRxHTML(r); }catch(e){ actEl.innerHTML=''; try{ console.error('[saju rx]', e); }catch(_){} }
+    }
+    actEl.hidden=!actEl.innerHTML;
+  }
   const bars=EK.map(k=>{
     const e=ELEM[k];
     return `<div class="ebar">

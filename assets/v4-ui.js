@@ -258,7 +258,7 @@ let last=null, pending=null;
 function renderChips(){
   const box=$('#axis-grid'); if(!box) return;
   box.innerHTML=CHIPS.map(c=>`
-    <button class="axis-chip" type="button" data-chip="${c.id}" aria-pressed="false">
+    <button class="axis-chip${c.wide?' wide':''}" type="button" data-chip="${c.id}" aria-pressed="false">
       <span class="tick" aria-hidden="true">✓</span>
       <span class="em" aria-hidden="true">${c.em}</span>
       <span class="lb">${c.label}</span>
@@ -290,7 +290,7 @@ function paintMode(){
     b.setAttribute('aria-pressed',on?'true':'false');
   });
   const g=$('#btn-go');
-  if(g) g.textContent=(state.mode==='na')?'무알콜 한 잔 짓기 시작 →':'한 잔 제조 시작 →';
+  if(g) g.textContent=(state.mode==='na')?'논알콜·차 한 잔 짓기 시작 →':'한 잔 제조 시작 →';
 }
 function renderMode(){
   const box=$('#mode-row'); if(!box) return;
@@ -554,7 +554,7 @@ function startMixing(){
   $('#btn-auto').disabled=false;
   $('#mix-sub').textContent='얼음 넣고 닫았습니다. 자, 꾹 눌러서 오늘의 기운을 섞어주세요.';
   const chip=CHIPS.find(c=>c.id===r.chip.id)||r.chip;
-  $('#mix-mood').textContent=`오늘의 기분 · ${chip.label}${r.mode==='na'?' · 무알콜':''} · ${r.drink.name}`;
+  $('#mix-mood').textContent=`오늘의 기분 · ${chip.label}${r.mode==='na'?' · 논알콜·차':''} · ${r.drink.name}`;
   $('#shake-hint').innerHTML='버튼을 꾹 누르거나 빠르게 탭해서<br>셰이커를 흔들어 주세요 · 소리는 위 🔊 버튼';
   $('#mix-particles').innerHTML='';
   setRing(0);
