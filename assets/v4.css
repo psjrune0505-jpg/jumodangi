@@ -637,3 +637,250 @@ html{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   #v-card .day-wrap{animation:none!important}
 }
+
+/* ============================================================
+   v4.4 — 타로 심화 페이지 (5단계 UX 퍼널 · 사주 × 타로)
+   ============================================================ */
+body[data-scene="5"] #bg-stage .bg-img{filter:brightness(.3) blur(2px) saturate(1.06); transform:scale(1.08)}
+body[data-scene="5"] #embers{opacity:.5}
+
+/* ---------- Step 1 · 결과 하단 훅 카드 ---------- */
+.tarot-hook{position:relative;margin-top:20px;padding:20px 16px 18px;border-radius:18px;overflow:hidden;text-align:center;
+  border:1px solid rgba(242,196,109,.4);
+  background:radial-gradient(120% 80% at 50% -10%,rgba(90,211,172,.18),transparent 60%),linear-gradient(168deg,rgba(16,32,28,.95),rgba(5,12,10,.97));
+  box-shadow:0 26px 50px -30px #000, inset 0 1px 0 rgba(242,196,109,.2)}
+.tarot-hook::before{content:'';position:absolute;inset:6px;border:1px solid rgba(242,196,109,.12);border-radius:13px;pointer-events:none}
+.th-glow{position:absolute;left:50%;top:-40px;width:200px;height:120px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(242,196,109,.28),transparent);filter:blur(8px);pointer-events:none}
+.th-cards{position:relative;height:74px;margin:2px auto 8px;width:120px;pointer-events:none}
+.th-mini{position:absolute;left:50%;top:0;width:44px;height:68px;margin-left:-22px;border-radius:7px;border:1px solid rgba(242,196,109,.75);
+  background:linear-gradient(160deg,#16362e,#081512 70%);box-shadow:0 8px 16px -8px #000;transform-origin:50% 120%}
+.th-mini::after{content:'';position:absolute;inset:5px;border:1px solid rgba(242,196,109,.4);border-radius:3px;
+  background:radial-gradient(circle at 50% 50%,rgba(242,196,109,.4) 0 2px,transparent 2.5px)}
+.th-mini.b1{transform:rotate(-18deg) translateY(4px)}
+.th-mini.b2{transform:rotate(0deg) translateY(-2px);z-index:2}
+.th-mini.b3{transform:rotate(18deg) translateY(4px)}
+.th-k{position:relative;font-family:var(--cond);font-size:10.5px;letter-spacing:.26em;color:rgba(242,196,109,.78)}
+.th-copy{position:relative;margin:8px 0 0;font-family:var(--disp);font-size:19px;line-height:1.42;color:#F8EBD2;letter-spacing:-.01em;word-break:keep-all}
+.th-copy b{font-weight:400;color:var(--gold)}
+.th-sub{position:relative;margin:8px 6px 0;font-size:11.5px;line-height:1.65;color:#AEBDB4;word-break:keep-all}
+.th-btn{position:relative;width:100%;margin-top:13px;padding:15px 14px;border:0;border-radius:13px;cursor:pointer;
+  font-family:var(--disp);font-size:15.5px;letter-spacing:.01em;color:#1B1408;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,#FFE0A0 0%,#F2C46D 42%,#D9A44E 100%);
+  box-shadow:0 18px 34px -16px rgba(242,196,109,.75), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.2)}
+.th-btn:active{transform:translateY(1px);filter:brightness(.97)}
+.th-btn span{font-family:var(--sans);font-weight:700}
+
+/* ---------- 장면 헤드 · 진행 표시 ---------- */
+.tarot-head{padding-bottom:10px}
+.tarot-progress{display:flex;align-items:center;gap:5px;font-family:var(--num);font-size:10px;color:var(--txt3);letter-spacing:.08em}
+.tarot-progress i{width:14px;height:3px;border-radius:2px;background:rgba(242,196,109,.2);transition:.3s}
+.tarot-progress i.on{background:var(--gold);box-shadow:0 0 8px rgba(242,196,109,.7)}
+.tarot-progress span{margin-left:4px}
+.tarot-panel{display:none}
+.tarot-panel.on{display:block;animation:v4Rise .5s cubic-bezier(.2,.8,.2,1) both}
+.tstep-k{font-family:var(--cond);font-size:10.5px;letter-spacing:.22em;color:rgba(242,196,109,.76);text-align:center}
+.tstep-k small{font-size:9px;letter-spacing:.18em;color:rgba(132,148,139,.9);margin-left:5px}
+.tstep-h{margin:9px 0 0;text-align:center;font-family:var(--disp);font-weight:400;font-size:20px;line-height:1.42;color:#FBF1DD;letter-spacing:-.01em;word-break:keep-all}
+.tstep-h em{font-style:normal;color:var(--gold)}
+.tstep-sub{margin:7px 4px 0;text-align:center;font-size:11.5px;line-height:1.65;color:#AEBDB4;word-break:keep-all}
+
+/* ---------- Step 2 · 주제 선택 ---------- */
+.tarot-topics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ttopic{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 12px 11px;border-radius:15px;cursor:pointer;
+  border:1px solid rgba(242,196,109,.2);background:linear-gradient(165deg,rgba(20,34,30,.92),rgba(8,16,14,.9));color:var(--txt);
+  font-family:var(--sans);text-align:left;transition:transform .25s,border-color .25s,box-shadow .3s,background .3s;overflow:hidden;
+  -webkit-tap-highlight-color:transparent}
+.ttopic::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(80% 60% at 20% 0%,rgba(242,196,109,.2),transparent 70%)}
+.ttopic .em{position:relative;font-size:20px;line-height:1}
+.ttopic .lb{position:relative;font-size:14px;font-weight:700;color:#F7EDDA;letter-spacing:-.01em}
+.ttopic .sb{position:relative;font-size:10px;color:#8FA096;letter-spacing:-.02em}
+.ttopic .tick{position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#1A1206;font-size:10px;display:grid;place-items:center;font-weight:800;opacity:0;transform:scale(.5);transition:.25s}
+.ttopic:active{transform:scale(.98)}
+.ttopic.sel{border-color:rgba(242,196,109,.78);background:linear-gradient(165deg,rgba(40,34,18,.95),rgba(14,22,18,.92));box-shadow:0 12px 26px -14px rgba(242,196,109,.8), inset 0 0 0 1px rgba(242,196,109,.26)}
+.ttopic.sel::before{opacity:1}
+.ttopic.sel .tick{opacity:1;transform:scale(1)}
+.tarot-qbox{margin-top:14px;border:1px solid rgba(242,196,109,.2);border-radius:15px;background:linear-gradient(170deg,rgba(16,28,24,.92),rgba(8,15,13,.9));padding:12px 13px 10px}
+.tarot-qlabel{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#EBDCBE}
+.tarot-qlabel small{font-weight:500;font-size:9.5px;color:#8B9C92;margin-left:3px}
+.tarot-qlabel em{font-style:normal;font-family:var(--cond);font-size:11px;color:#7C8D83;letter-spacing:.04em}
+#tarot-q{width:100%;margin-top:8px;border:1px solid rgba(242,196,109,.24);border-radius:11px;background:rgba(4,10,8,.6);color:#F6EFE0;
+  font-family:var(--sans);font-size:13.5px;padding:11px 12px;outline:0;letter-spacing:-.01em;transition:border-color .25s,box-shadow .25s}
+#tarot-q::placeholder{color:#6E7F76}
+#tarot-q:focus{border-color:rgba(242,196,109,.6);box-shadow:0 0 0 3px rgba(242,196,109,.1)}
+.tarot-qnote{margin:8px 0 0;font-size:10px;line-height:1.5;color:#6E8078;word-break:keep-all}
+.tarot-next{display:flex;width:100%;margin:16px 0 0}
+.tarot-next[disabled]{opacity:.4;filter:grayscale(.3);cursor:not-allowed}
+#tarot-to-result{margin:0}
+#tarot-to-result[hidden]{display:none}
+
+/* ---------- Step 3 · 3장 드로우 ---------- */
+.tarot-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.ts-slot{display:flex;align-items:center;gap:6px;padding:8px 7px;border-radius:11px;border:1px solid rgba(242,196,109,.14);background:rgba(8,16,14,.6);min-width:0;transition:.25s}
+.ts-slot i{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--num);font-size:11px;color:#1B1408;background:rgba(242,196,109,.28)}
+.ts-slot span{display:flex;flex-direction:column;min-width:0}
+.ts-slot b{font-size:10.5px;font-weight:700;color:#C9B892;white-space:nowrap;letter-spacing:-.02em}
+.ts-slot em{font-style:normal;font-size:9px;color:#7C8D83;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.ts-slot.on{border-color:rgba(242,196,109,.6);background:radial-gradient(100% 100% at 50% 0%,rgba(242,196,109,.16),rgba(8,16,14,.6))}
+.ts-slot.on i{background:linear-gradient(160deg,#F7D79B,#D9A44E)}
+.ts-slot.on b{color:#FBEDD2}
+.ts-slot.on em{color:var(--gold);font-weight:600}
+
+.tarot-table{margin-top:12px;padding:12px 10px;border-radius:18px;border:1px solid rgba(242,196,109,.18);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(242,196,109,.1),transparent 55%),linear-gradient(170deg,rgba(14,28,24,.86),rgba(5,11,9,.92));
+  box-shadow:inset 0 1px 0 rgba(242,196,109,.12), 0 24px 40px -30px #000}
+.tarot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tcard{position:relative;aspect-ratio:2/3;padding:0;border:0;background:transparent;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent;min-width:0}
+.tcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.7,.2,1);border-radius:10px}
+.tcard.flipped .tcard-in{transform:rotateY(180deg)}
+.tcard-face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:block}
+.tcard-back{color:rgba(242,196,109,.85);border:1px solid rgba(242,196,109,.6);
+  background:radial-gradient(circle at 50% 30%,rgba(242,196,109,.18),transparent 62%),linear-gradient(160deg,#153a31 0%,#0a1c18 55%,#06110e 100%);
+  box-shadow:inset 0 0 0 1px rgba(242,196,109,.08), 0 8px 14px -10px #000}
+.tback-svg{position:absolute;inset:0;width:100%;height:100%}
+.tcard-front{transform:rotateY(180deg);border:1px solid rgba(242,196,109,.75);
+  background:radial-gradient(110% 70% at 50% 18%,rgba(242,196,109,.16),transparent 62%),linear-gradient(165deg,#10261f 0%,#091714 55%,#050e0c 100%);
+  box-shadow:inset 0 0 0 2px rgba(242,196,109,.08), 0 10px 16px -10px #000}
+.tcf-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 5px 6px;color:#F8EED9}
+.tcard.flipped .tcf-inner{padding-top:19px}
+.tcf-rom{font-family:var(--num);font-size:13px;line-height:1;color:rgba(242,196,109,.92);letter-spacing:.04em}
+.tcf-ico{flex:1;min-height:0;width:78%;display:flex;align-items:center;justify-content:center;color:var(--el,#F2C46D);margin:3px 0 1px}
+.tcf-svg{width:100%;height:100%;max-height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tcf-kr{font-family:var(--brand);font-weight:400;font-size:12.5px;line-height:1.15;color:#FCEECF;text-align:center;letter-spacing:-.01em;word-break:keep-all;max-width:100%}
+.tcf-en{font-family:var(--cond);font-size:5.6px;letter-spacing:.06em;color:rgba(242,196,109,.72);margin-top:1px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcf-el{font-size:7.5px;font-weight:600;color:var(--el,#F2C46D);margin-top:2px;white-space:nowrap}
+.tcf-role{position:absolute;left:0;right:0;top:0;padding:3px 2px;font-size:8px;font-weight:700;letter-spacing:-.01em;text-align:center;color:#1B1408;
+  background:linear-gradient(180deg,#FFE0A0,#E2B158);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcf-role[hidden]{display:none}
+.tcard.flipped .tcf-kr{font-size:13.5px}
+.tcard.flipped .tcard-front{border-color:rgba(242,196,109,.95);box-shadow:0 0 0 1px rgba(242,196,109,.3), 0 12px 24px -10px rgba(242,196,109,.45)}
+.tcard.dim{opacity:.32;filter:saturate(.7);transition:opacity .4s,filter .4s;pointer-events:none}
+.tcard:not(.flipped):active .tcard-in{transform:translateY(-3px) rotateY(8deg)}
+.tarot-draw-actions{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.tarot-shuffle{padding:11px;border-radius:11px;border:1px dashed rgba(242,196,109,.36);background:rgba(242,196,109,.05);color:#E5C994;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer}
+.tarot-shuffle:active{transform:scale(.99)}
+
+/* ---------- Step 4 · 사주 × 타로 교차 해석 ---------- */
+.tarot-res{padding-bottom:8px}
+.tr-head{text-align:center;padding:4px 0 2px}
+.tr-kicker{font-family:var(--cond);font-size:10px;letter-spacing:.26em;color:rgba(242,196,109,.75)}
+.tr-title{margin:8px 0 0;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.32;color:#FBF1DD;letter-spacing:-.01em}
+.tr-title em{font-style:normal;color:var(--gold)}
+.tr-meta{margin-top:8px;font-size:11px;color:#AEBDB4;letter-spacing:-.01em}
+.tr-q{margin:12px auto 0;max-width:340px;padding:11px 13px;border-radius:13px;border:1px solid rgba(242,196,109,.3);background:rgba(242,196,109,.07);text-align:left}
+.tr-q span{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:rgba(242,196,109,.85);margin-right:6px}
+.tr-q b{font-weight:600;font-size:12.5px;color:#FBEFD6;letter-spacing:-.01em}
+.tr-q small{display:block;margin-top:4px;font-size:9px;color:#7C8D83}
+
+.tr-cards{display:flex;flex-direction:column;gap:11px;margin-top:15px}
+.tr-card{padding:12px 12px 13px;border-radius:16px;border:1px solid rgba(242,196,109,.24);
+  background:linear-gradient(168deg,rgba(14,28,25,.9),rgba(6,13,11,.94));
+  box-shadow:0 20px 40px -30px #000, inset 0 1px 0 rgba(242,196,109,.14)}
+.tr-card.is-act{border-color:rgba(242,196,109,.52);
+  background:radial-gradient(110% 80% at 0% 0%,rgba(242,196,109,.14),transparent 60%),linear-gradient(168deg,rgba(18,32,26,.94),rgba(6,13,11,.96))}
+.trc-role{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.trc-role i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--num);font-size:11px;color:#1B1408;background:linear-gradient(160deg,#F7D79B,#D9A44E)}
+.trc-role span{font-family:var(--disp);font-weight:400;font-size:14px;color:#F8E7C4;letter-spacing:-.01em}
+.trc-role small{font-family:var(--cond);font-size:8.5px;letter-spacing:.18em;color:rgba(242,196,109,.6);margin-left:auto}
+.trc-body{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.trc-art{position:relative;width:100%;aspect-ratio:2/3}
+.trc-art .tcard-front{position:absolute;inset:0;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;border-radius:10px}
+.trc-art .tcf-inner{padding:9px 6px 8px}
+.trc-art .tcf-rom{font-size:15px}
+.trc-art .tcf-kr{font-size:15px}
+.trc-art .tcf-en{font-size:6.4px}
+.trc-art .tcf-el{font-size:8px}
+.trc-main{min-width:0}
+.trc-kw{display:flex;flex-wrap:wrap;gap:4px}
+.trc-kw span{padding:3px 7px;border-radius:999px;font-size:9.5px;font-weight:600;line-height:1.25;color:#E9D7B2;background:rgba(242,196,109,.09);border:1px solid rgba(242,196,109,.24);letter-spacing:-.01em}
+.trc-read{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#EDE5D4;letter-spacing:-.01em;word-break:keep-all}
+.trc-ritual{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(242,196,109,.2)}
+.trc-ritual b{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:rgba(242,196,109,.85)}
+.trc-ritual span{display:block;margin-top:3px;font-size:11px;line-height:1.6;color:#B9C4BB;word-break:keep-all}
+
+.tr-cross{margin-top:15px;padding:15px 14px 14px;border-radius:16px;border:1px solid rgba(242,196,109,.4);
+  background:radial-gradient(110% 80% at 50% 0%,rgba(242,196,109,.12),transparent 62%),linear-gradient(170deg,rgba(18,32,27,.94),rgba(6,13,11,.96));
+  box-shadow:0 22px 44px -30px #000}
+.trc-k{display:flex;align-items:baseline;gap:7px;font-family:var(--disp);font-weight:400;font-size:14.5px;color:#F8E7C4;letter-spacing:-.01em}
+.trc-k small{font-family:var(--cond);font-size:8.5px;letter-spacing:.18em;color:rgba(242,196,109,.65)}
+.trc-line{margin:10px 0 0;font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.72;color:#FBF1DD;word-break:keep-all;letter-spacing:-.01em}
+.trc-why{margin:9px 0 0;font-size:12px;line-height:1.72;color:#C8D0C8;word-break:keep-all}
+.trc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.trc-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:10px;line-height:1.25;border:1px solid rgba(242,196,109,.24);background:rgba(242,196,109,.07);color:#DCC79A;letter-spacing:-.01em}
+.trc-chip b{font-weight:700;color:#FBEFD6}
+.trc-chip.me{border-color:rgba(242,196,109,.46);background:rgba(242,196,109,.14)}
+.trc-chip.day{border-color:rgba(90,211,172,.34);background:rgba(90,211,172,.09);color:#9FE3CD}
+.trc-chip.day b{color:#D8F5EA}
+.trc-chip.el{color:var(--c);border-color:color-mix(in srgb,var(--c) 46%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+.tr-drink{margin-top:14px;padding:13px 13px 14px;border-radius:16px;border:1px solid rgba(242,196,109,.22);background:linear-gradient(168deg,rgba(12,24,21,.9),rgba(5,11,9,.94))}
+.trd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.trd-head span{font-size:12px;font-weight:700;color:#EBDCBE;letter-spacing:-.01em}
+.trd-head small{font-family:var(--cond);font-size:8.5px;letter-spacing:.16em;color:rgba(242,196,109,.6);white-space:nowrap}
+.trd-body{display:flex;align-items:center;gap:12px;margin-top:10px}
+.trd-img{flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;border:1px solid rgba(242,196,109,.65);background:#0b1512;box-shadow:0 0 0 3px rgba(242,196,109,.08)}
+.trd-img img{width:100%;height:100%;object-fit:cover;display:block}
+.trd-tx{min-width:0}
+.trd-name{font-family:var(--brand);font-size:19px;color:#FCEECF;line-height:1.2}
+.trd-en{font-family:var(--num);font-size:9.5px;letter-spacing:.08em;color:rgba(242,196,109,.78);margin-top:2px}
+.trd-tag{margin-top:4px;font-size:11px;line-height:1.55;color:#B9C4BB;word-break:keep-all}
+
+/* ---------- Step 5 · 심화 · 수익화 브릿지 ---------- */
+.tr-deep{margin-top:15px;padding:15px 13px 13px;border-radius:16px;border:1px solid rgba(242,196,109,.34);
+  background:radial-gradient(120% 80% at 50% 0%,rgba(242,196,109,.14),transparent 62%),linear-gradient(170deg,rgba(20,30,24,.95),rgba(7,13,11,.97))}
+.tr-deep-k{display:flex;align-items:baseline;justify-content:center;gap:7px;font-family:var(--disp);font-weight:400;font-size:14.5px;color:#F8E7C4;letter-spacing:-.01em;text-align:center}
+.tr-deep-k small{font-family:var(--cond);font-size:8.5px;letter-spacing:.2em;color:rgba(242,196,109,.65)}
+.tr-actions{display:grid;gap:8px;margin-top:12px}
+.tr-save{padding:15px;border:0;border-radius:13px;cursor:pointer;font-family:var(--disp);font-size:15.5px;color:#1B1408;letter-spacing:.01em;
+  background:linear-gradient(180deg,#FFE0A0,#F2C46D 45%,#D9A44E);box-shadow:0 18px 32px -16px rgba(242,196,109,.7), inset 0 1px 0 rgba(255,255,255,.55)}
+.tr-save:active{transform:translateY(1px)}
+.tr-save[disabled]{opacity:.65;cursor:progress}
+.tr-deepbtn{padding:14px;border-radius:13px;cursor:pointer;border:1px solid rgba(242,196,109,.5);background:rgba(8,16,14,.6);
+  color:#F4D79C;font-family:var(--sans);font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.tr-deepbtn:active{transform:scale(.99)}
+.tr-qopt{display:flex;align-items:center;justify-content:center;gap:7px;padding:3px 0;font-size:11px;color:#C8D0C8;cursor:pointer;text-align:center}
+.tr-qopt input{accent-color:#F2C46D;width:15px;height:15px;margin:0}
+.tr-qopt small{font-size:9.5px;color:#7C8D83;margin-left:3px}
+.tr-foot{margin:11px 0 0;text-align:center;font-size:9.5px;color:#7C8D83;line-height:1.5}
+.tr-again-row{display:flex;gap:7px;margin-top:10px}
+.tr-again{flex:1;padding:10px 6px;border-radius:10px;border:1px dashed rgba(242,196,109,.28);background:transparent;color:#C9B892;font-family:var(--sans);font-size:11.5px;cursor:pointer}
+.tr-again:active{background:rgba(242,196,109,.08)}
+
+/* ---------- 2027 더 깊은 리포트 예고 모달 ---------- */
+.tarot-deep-inner{max-width:356px}
+.deep-card{position:relative;padding:22px 18px 18px;border-radius:20px;text-align:center;overflow:hidden;
+  border:1px solid rgba(242,196,109,.5);background:radial-gradient(120% 80% at 50% 0%,rgba(242,196,109,.2),transparent 60%),linear-gradient(170deg,#12251f,#070f0d 70%);
+  box-shadow:0 30px 60px -30px #000, inset 0 1px 0 rgba(242,196,109,.25)}
+.deep-k{font-family:var(--cond);font-size:10px;letter-spacing:.28em;color:rgba(242,196,109,.8)}
+.deep-sigil{width:54px;height:54px;margin:12px auto 2px;color:var(--gold);filter:drop-shadow(0 0 10px rgba(242,196,109,.35))}
+.deep-sigil svg{width:100%;height:100%}
+.deep-card h3{margin:8px 0 0;font-family:var(--disp);font-weight:400;font-size:21px;color:#FBF1DD;letter-spacing:-.01em}
+.deep-lead{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:#D6D0C2;word-break:keep-all;text-align:left}
+.deep-lead b{color:var(--gold);font-weight:700}
+.deep-list{list-style:none;margin:12px 0 0;padding:11px 12px;border-radius:13px;border:1px solid rgba(242,196,109,.18);background:rgba(4,10,8,.5);text-align:left;display:grid;gap:7px}
+.deep-list li{font-size:11.5px;line-height:1.55;color:#C8D0C8;word-break:keep-all}
+.deep-list li b{color:#F4D79C}
+.deep-note{margin:11px 0 0;font-size:10.5px;line-height:1.6;color:#8B9C92;word-break:keep-all}
+.deep-btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;cursor:pointer;font-family:var(--disp);font-size:14.5px;color:#1B1408;background:linear-gradient(180deg,#FFE0A0,#F2C46D 45%,#D9A44E)}
+
+@media(max-width:360px){
+  .tstep-h{font-size:18px}
+  .tarot-topics{gap:6px}
+  .ttopic{padding:11px 10px 9px}
+  .ttopic .lb{font-size:13px}
+  .tarot-table{padding:10px 8px}
+  .tarot-grid{gap:6px}
+  .tcf-kr{font-size:11.5px}
+  .tcf-rom{font-size:11px}
+  .tcf-en{font-size:5px}
+  .ts-slot b{font-size:10px}
+  .ts-slot em{font-size:8.2px}
+  .trc-body{grid-template-columns:86px minmax(0,1fr);gap:10px}
+  .trc-line{font-size:13.5px}
+  .th-copy{font-size:17.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tcard-in{transition:none!important}
+  .tarot-panel.on{animation:none!important}
+}
