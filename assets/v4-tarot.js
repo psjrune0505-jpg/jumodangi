@@ -1,7 +1,9 @@
 /* ============================================================
-   주모댕이 v4.4 — 타로 심화 페이지 (5단계 UX 퍼널)
-   Step 1 결과 하단 훅(#c-tarot-hook) → Step 2 주제 선택 → Step 3 3장 드로우
+   주모댕이 v4.5 — 타로 심화 페이지 (5단계 UX 퍼널 · 78장 RWS 원화 · 정/역방향)
+   Step 1 결과 하단 훅(#c-tarot-hook) → Step 2 주제 선택 → Step 3 78장 중 9장 드로우
    → Step 4 사주 × 타로 교차 해석 → Step 5 이미지 저장 · 2027 심화 리포트 브릿지
+   ※ 카드 앞면·처방 카드는 1909 Rider-Waite-Smith (Public Domain) 원화 assets/tarot/*.webp 를 그린다.
+   ※ 뽑을 때마다 35% 확률로 역방향을 판정한다(이미지 180° 회전 + 역방향 키워드·해석).
    ※ 질문 원문은 브라우저 메모리 안에만 둔다. GA4·서버·localStorage 어디로도 보내지 않는다.
    ============================================================ */
 
@@ -41,20 +43,20 @@ const TAROT_BACK_SVG = `<svg class="tback-svg" viewBox="0 0 100 150" aria-hidden
   <circle cx="80" cy="75" r="2.4" fill="currentColor" opacity=".65"/>
 </svg>`;
 
+/* 카드 앞면 — 1909 RWS 원화(assets/tarot/*.webp) + 역할 배지 + 역방향 배지 */
 function tarotFrontInner(card, opts){
   const e = ELEM[card.el];
   opts = opts || {};
-  return `<span class="tcf-inner" style="--el:${e.hex}">
-    <span class="tcf-rom">${card.roman}</span>
-    <span class="tcf-ico">${tarotIconSVG(card.icon)}</span>
-    <span class="tcf-kr">${esc(card.kr)}</span>
-    <span class="tcf-en">${esc(card.en)}</span>
-    <span class="tcf-el">${e.han} · ${e.kr}</span>
+  const rev = !!opts.rev;
+  return `<span class="tcf-inner${rev?' is-rev':''}" style="--el:${e.hex}">
+    <span class="tcf-art"><img class="tcf-img" src="${card.img}" alt="${esc(card.kr)} 카드 원화${rev?' (역방향)':''}" loading="lazy" decoding="async" draggable="false"></span>
     <span class="tcf-role"${opts.roleHidden?' hidden':''}></span>
+    <span class="tcf-rev"${rev?'':' hidden'}>역방향</span>
   </span>`;
 }
 
-/* ---------- 랜덤 셔플 ---------- */
+/* ---------- 랜덤 셔플 · 78장 전체 + 정/역방향 ---------- */
+const TAROT_REV_RATE = 35;   /* 역방향 자동 판정 확률(%) */
 function tarotRand(n){
   try{
     if(window.crypto && crypto.getRandomValues){
@@ -65,13 +67,19 @@ function tarotRand(n){
   }catch(e){}
   return Math.floor(Math.random()*n);
 }
+function tarotFullDeck(){
+  return (typeof TAROT_MINOR !== 'undefined') ? TAROT_ARCANA.concat(TAROT_MINOR) : TAROT_ARCANA.slice();
+}
 function tarotShuffledDeck(){
-  const arr = TAROT_ARCANA.slice();
+  const arr = tarotFullDeck().map(card=>({ card, rev: tarotRand(100) < TAROT_REV_RATE }));
   for(let i=arr.length-1;i>0;i--){
     const j = tarotRand(i+1);
     const t = arr[i]; arr[i]=arr[j]; arr[j]=t;
   }
   return arr.slice(0,9);
+}
+function tarotPreload(srcs){
+  (srcs||[]).forEach(src=>{ try{ const im=new Image(); im.src=src; }catch(e){} });
 }
 
 /* ---------- Step 2 · 주제 선택 ---------- */
@@ -123,11 +131,11 @@ function tarotBuildGrid(){
   const grid = $('#tarot-grid'); if(!grid) return;
   TAROT.deck = tarotShuffledDeck();
   TAROT.picked = [];
-  grid.innerHTML = TAROT.deck.map((card, i)=>`
+  grid.innerHTML = TAROT.deck.map((entry, i)=>`
     <button class="tcard" type="button" data-idx="${i}" aria-label="뒤집힌 타로 카드 ${i+1} — 탭해서 뒤집기">
       <span class="tcard-in">
         <span class="tcard-face tcard-back">${TAROT_BACK_SVG}</span>
-        <span class="tcard-face tcard-front">${tarotFrontInner(card)}</span>
+        <span class="tcard-face tcard-front">${tarotFrontInner(entry.card, {rev:entry.rev})}</span>
       </span>
     </button>`).join('');
   $$('.tcard', grid).forEach(b=>b.addEventListener('click', ()=>tarotTapCard(b)));
@@ -136,17 +144,22 @@ function tarotBuildGrid(){
 function tarotTapCard(btn){
   if(TAROT.picked.length>=3 || btn.classList.contains('flipped')) return;
   const idx = +btn.dataset.idx;
-  const card = TAROT.deck[idx];
+  const entry = TAROT.deck[idx];
+  const card = entry && entry.card;
   if(!card) return;
+  const rev = !!entry.rev;
   const slot = TAROT.picked.length;
   const role = TAROT_ROLES[slot];
   const roleEl = btn.querySelector('.tcf-role');
   if(roleEl){ roleEl.textContent = role.label; roleEl.hidden = false; }
   btn.classList.add('flipped');
+  if(rev) btn.classList.add('is-rev');
+  btn.setAttribute('aria-label', `${card.kr} ${rev?'역방향':'정방향'} — ${role.label}`);
   try{ blip(620 + slot*110, .04, .2); safeVibrate([14]); }catch(e){}
-  TAROT.picked.push({ card, idx, slot });
+  TAROT.picked.push({ card, rev, idx, slot });
   tarotPaintSlots();
   if(TAROT.picked.length===3){
+    tarotPreload(TAROT.picked.map(p=>p.card.img));
     tarotTrack('tarot_cards_drawn', { topic: TAROT.topic || 'none' });
     setTimeout(()=>{
       $$('.tcard').forEach(b=>{
@@ -163,7 +176,7 @@ function tarotPaintSlots(){
     const pk = TAROT.picked[i];
     el.classList.toggle('on', !!pk);
     const em = el.querySelector('em');
-    if(em) em.textContent = pk ? pk.card.kr : '아직 뒤집지 않음';
+    if(em) em.textContent = pk ? (pk.card.kr + (pk.rev ? ' · 역방향' : '')) : '아직 뒤집지 않음';
   });
   const sub = $('#tarot-draw-sub');
   if(sub){
@@ -254,20 +267,25 @@ function tarotRitualDrink(cards, r){
   return { drink:pick, axis };
 }
 
-function tarotResultHTML(cards, r, topic, cross, rit){
+function tarotResultHTML(cards, r, topic, cross, rit, revs){
   const d = r.day;
+  revs = revs || [];
+  const revCount = cards.filter((c,i)=>revs[i]).length;
   const cardsHTML = cards.map((c,i)=>{
     const role = TAROT_ROLES[i];
-    const e = ELEM[c.el];
-    return `<article class="tr-card${i===2?' is-act':''}" data-i="${i}">
+    const rev = !!revs[i];
+    const kw = rev ? c.rev.kw : c.kw;
+    const read = rev ? c.rev[topic.code] : c[topic.code];
+    return `<article class="tr-card${i===2?' is-act':''}${rev?' is-rev':''}" data-i="${i}" data-orient="${rev?'rev':'up'}">
       <div class="trc-role"><i>${i+1}</i><span>${role.label}</span><small>${role.en}</small></div>
       <div class="trc-body">
         <div class="trc-art">
-          <div class="tcard-face tcard-front tcard-front--res">${tarotFrontInner(c,{roleHidden:true})}</div>
+          <div class="tcard-face tcard-front tcard-front--res">${tarotFrontInner(c,{rev:rev, roleHidden:true})}</div>
         </div>
         <div class="trc-main">
-          <div class="trc-kw">${c.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
-          <p class="trc-read">${esc(c[topic.code])}</p>
+          <div class="trc-name"><b>${esc(c.kr)}</b><span class="trc-en">${esc(c.en)}</span><span class="trc-orient ${rev?'rev':'up'}">${rev?'역방향':'정방향'}</span></div>
+          <div class="trc-kw">${kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+          <p class="trc-read">${esc(read)}</p>
           <div class="trc-ritual"><b>함께하는 리추얼</b><span>${esc(c.ritual)}</span></div>
         </div>
       </div>
@@ -288,7 +306,7 @@ function tarotResultHTML(cards, r, topic, cross, rit){
     <div class="tr-head">
       <div class="tr-kicker">SAJU × TAROT · TODAY'S CROSS READING</div>
       <h2 class="tr-title">사주 × 타로<br><em>오늘의 세 장</em></h2>
-      <div class="tr-meta">${todayStr(r.dateKey)} · ${topic.em} ${esc(topic.label)} · ${r.mode==='na'?'무알콜':'한 잔'}</div>
+      <div class="tr-meta">${todayStr(r.dateKey)} · ${topic.em} ${esc(topic.label)} · ${r.mode==='na'?'무알콜':'한 잔'}${revCount?` · 역방향 ${revCount}장`:''}</div>
       ${qBlock}
     </div>
 
@@ -327,6 +345,7 @@ function tarotResultHTML(cards, r, topic, cross, rit){
         <button class="tr-deepbtn" id="tarot-deep" type="button">2027 더 깊은 리포트 보기</button>
       </div>
       <p class="tr-foot">오락용 콘텐츠입니다 · 의학적·재무적 조언이 아닙니다 · 만 19세 이상</p>
+      <p class="tr-credit">카드 원화: 1909 Rider-Waite-Smith (Public Domain)</p>
       <div class="tr-again-row">
         <button type="button" class="tr-again" id="tarot-again">카드 다시 뽑기</button>
         <button type="button" class="tr-again" id="tarot-change-topic">다른 주제로 보기</button>
@@ -339,12 +358,13 @@ function tarotShowResult(){
   const r = last;
   if(!r || TAROT.picked.length<3) return;
   const cards = TAROT.picked.map(p=>p.card);
+  const revs = TAROT.picked.map(p=>!!p.rev);
   const topic = TAROT_TOPICS.find(t=>t.code===TAROT.topic) || TAROT_TOPICS[3];
   const cross = tarotCross(cards, r);
   const rit = tarotRitualDrink(cards, r);
-  TAROT.result = { cards, topic, cross, drink:rit.drink };
+  TAROT.result = { cards, revs, topic, cross, drink:rit.drink };
   const box = $('#tarot-result');
-  if(box) box.innerHTML = tarotResultHTML(cards, r, topic, cross, rit);
+  if(box) box.innerHTML = tarotResultHTML(cards, r, topic, cross, rit, revs);
   tarotBindResultEvents();
   tarotGo(4);
   tarotTrack('tarot_result_view', { topic: topic.code });
@@ -395,17 +415,18 @@ function tarotDrawIcon(c, key, cx, cy, size, color){
 }
 async function makeTarotImage(withQ){
   const r = last; if(!r || !TAROT.result) return null;
-  const { cards, topic, cross, drink } = TAROT.result;
+  const { cards, revs, topic, cross, drink } = TAROT.result;
   const ritDrink = drink;
   try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
   const W = 1080, H = 1920;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   const F = (w,s,fam)=>`${w} ${s}px ${fam}`;
-  const [bg, dImg, dogImg] = await Promise.all([
+  const [bg, dImg, dogImg, ...cardImgs] = await Promise.all([
     loadImg('assets/bg-hanok-bar.webp'),
     loadImg('assets/' + ritDrink.img),
-    loadImg('assets/jumodangi-welcome.webp')
+    loadImg('assets/jumodangi-welcome.webp'),
+    ...cards.map(c=>loadImg(c.img))
   ]);
 
   if(bg) drawCover(c, bg, 0, 0, W, H);
@@ -459,49 +480,60 @@ async function makeTarotImage(withQ){
     wrapLines(c, `“${TAROT.question}”`, 820).slice(0, 2).forEach((l, i)=>c.fillText(l, W/2, 378 + i*30));
   }
 
-  /* 세 장 카드 */
-  const cardW = 282, cardH = 458, gap = 27, x0 = 90;
+  /* 세 장 카드 — 1909 RWS 원화 (역방향은 180° 회전) */
+  const cardW = 266, cardH = 460, gap = 30;
+  const x0 = Math.round((W - (cardW*3 + gap*2)) / 2);
   const cardsY = withQuestion ? 466 : 352;
   cards.forEach((card, i)=>{
     const x = x0 + i*(cardW + gap);
     const e = ELEM[card.el];
+    const rev = !!(revs && revs[i]);
+    const img = cardImgs && cardImgs[i];
     c.textAlign = 'center';
     c.fillStyle = 'rgba(242,196,109,.88)'; c.font = F(600, 20, 'Pretendard');
     c.fillText(`${i+1} · ${TAROT_ROLES[i].label}`, x + cardW/2, cardsY - 16);
 
-    tarotRoundRect(c, x, cardsY, cardW, cardH, 18);
-    const cg = c.createLinearGradient(x, cardsY, x + cardW, cardsY + cardH);
-    cg.addColorStop(0, '#10251F'); cg.addColorStop(.55, '#0A1714'); cg.addColorStop(1, '#06100D');
-    c.fillStyle = cg; c.fill();
-    c.strokeStyle = 'rgba(242,196,109,.78)'; c.lineWidth = 2.4; c.stroke();
-    tarotRoundRect(c, x+8, cardsY+8, cardW-16, cardH-16, 12);
-    c.strokeStyle = 'rgba(242,196,109,.2)'; c.lineWidth = 1.2; c.stroke();
+    /* 카드 뒤판 + 원화 */
+    tarotRoundRect(c, x-4, cardsY-4, cardW+8, cardH+8, 14);
+    c.fillStyle = '#0A1714'; c.fill();
+    c.save();
+    tarotRoundRect(c, x, cardsY, cardW, cardH, 10); c.clip();
+    if(img && img.width){
+      if(rev){
+        c.translate(x + cardW/2, cardsY + cardH/2);
+        c.rotate(Math.PI);
+        drawCover(c, img, -cardW/2, -cardH/2, cardW, cardH);
+      }else{
+        drawCover(c, img, x, cardsY, cardW, cardH);
+      }
+    }else{
+      const cg = c.createLinearGradient(x, cardsY, x + cardW, cardsY + cardH);
+      cg.addColorStop(0, '#10251F'); cg.addColorStop(.55, '#0A1714'); cg.addColorStop(1, '#06100D');
+      c.fillStyle = cg; c.fillRect(x, cardsY, cardW, cardH);
+      tarotDrawIcon(c, card.icon, x + cardW/2, cardsY + cardH/2, 150, e.hex);
+    }
+    c.restore();
 
-    c.fillStyle = 'rgba(242,196,109,.9)'; c.font = F(400, 30, '"Bodoni Moda"');
-    c.fillText(card.roman, x + cardW/2, cardsY + 50);
+    tarotRoundRect(c, x, cardsY, cardW, cardH, 10);
+    c.strokeStyle = 'rgba(242,196,109,.85)'; c.lineWidth = 2.6; c.stroke();
+    tarotRoundRect(c, x+5, cardsY+5, cardW-10, cardH-10, 7);
+    c.strokeStyle = 'rgba(242,196,109,.22)'; c.lineWidth = 1.1; c.stroke();
 
-    /* 아이콘 원 + 상징 */
-    c.beginPath(); c.arc(x + cardW/2, cardsY + 170, 86, 0, Math.PI*2);
-    c.fillStyle = 'rgba(255,255,255,.035)'; c.fill();
-    c.strokeStyle = 'rgba(242,196,109,.28)'; c.lineWidth = 1.4; c.stroke();
-    c.beginPath(); c.arc(x + cardW/2, cardsY + 170, 96, 0, Math.PI*2);
-    c.strokeStyle = 'rgba(242,196,109,.14)'; c.lineWidth = 1; c.stroke();
-    tarotDrawIcon(c, card.icon, x + cardW/2, cardsY + 170, 148, e.hex);
+    /* 역방향 배지 */
+    if(rev){
+      const bw = 74, bh = 30;
+      tarotRoundRect(c, x + 12, cardsY + 12, bw, bh, 15);
+      c.fillStyle = 'rgba(8,16,13,.88)'; c.fill();
+      c.strokeStyle = 'rgba(242,196,109,.95)'; c.lineWidth = 1.8; c.stroke();
+      c.fillStyle = '#F4D79C'; c.font = F(700, 17, 'Pretendard'); c.textAlign = 'center';
+      c.fillText('역방향', x + 12 + bw/2, cardsY + 12 + 21);
+    }
 
-    c.fillStyle = '#FCEECF'; c.font = F(400, fitFont(c, card.kr, cardW-40, 36, 'Hanna, "Do Hyeon"'), 'Hanna, "Do Hyeon"');
-    c.fillText(card.kr, x + cardW/2, cardsY + 298);
-
-    c.fillStyle = 'rgba(242,196,109,.88)'; c.font = F(400, fitFont(c, card.en, cardW-36, 18, '"Barlow Condensed"'), '"Barlow Condensed"');
-    c.fillText(card.en, x + cardW/2, cardsY + 330);
-
-    c.fillStyle = e.hex; c.font = F(600, 21, 'Pretendard');
-    c.fillText(`${e.han} · ${e.kr}`, x + cardW/2, cardsY + 382);
-
-    c.strokeStyle = 'rgba(242,196,109,.18)'; c.lineWidth = 1.2;
-    c.beginPath(); c.moveTo(x+44, cardsY+404); c.lineTo(x+cardW-44, cardsY+404); c.stroke();
-
-    c.fillStyle = 'rgba(200,210,200,.88)'; c.font = F(400, fitFont(c, card.kw.join(' · '), cardW-40, 19, 'Pretendard'), 'Pretendard');
-    c.fillText(card.kw.join(' · '), x + cardW/2, cardsY + 434);
+    /* 카드 한글 이름 */
+    c.textAlign = 'center';
+    c.fillStyle = '#FCEECF';
+    c.font = F(400, fitFont(c, card.kr, cardW - 6, 30, 'Hanna, "Do Hyeon"'), 'Hanna, "Do Hyeon"');
+    c.fillText(card.kr, x + cardW/2, cardsY + cardH + 31);
   });
 
   /* 교차 해석 패널 */
@@ -554,13 +586,15 @@ async function makeTarotImage(withQ){
   let rowY = detEnd + 36;
   cards.forEach((card, i)=>{
     if(rowY > rbTop - 30) return;
+    const rev = !!(revs && revs[i]);
+    const kw = rev ? card.rev.kw : card.kw;
     c.textAlign = 'left';
     c.fillStyle = 'rgba(242,196,109,.85)'; c.font = F(600, 19, 'Pretendard');
     c.fillText(`${TAROT_ROLES[i].label}`, 108, rowY);
     c.fillStyle = '#FBEFD6'; c.font = F(600, 21, 'Pretendard');
-    c.fillText(card.kr, 268, rowY);
+    c.fillText(card.kr + (rev ? ' (역)' : ''), 268, rowY);
     c.fillStyle = 'rgba(185,196,187,.86)'; c.font = F(400, 19, 'Pretendard');
-    c.fillText(card.kw.join(' · '), 440, rowY);
+    c.fillText(kw.join(' · '), 440, rowY);
     rowY += 29;
   });
 
@@ -595,6 +629,8 @@ async function makeTarotImage(withQ){
   c.fillText('오락용 콘텐츠입니다 · 지나친 음주는 건강에 해롭습니다', W/2, 1620);
   c.fillStyle = 'rgba(160,172,164,.74)'; c.font = F(400, 18, 'Pretendard');
   c.fillText('만 19세 미만 구매·음주 금지 · 사주는 만세력 기준', W/2, 1648);
+  c.fillStyle = 'rgba(160,172,164,.56)'; c.font = F(400, 14, 'Pretendard');
+  c.fillText('카드 원화: 1909 Rider-Waite-Smith (Public Domain)', W/2, 1673);
 
   if(dogImg){
     c.save(); c.beginPath(); c.arc(W/2, 1728, 46, 0, Math.PI*2); c.clip();

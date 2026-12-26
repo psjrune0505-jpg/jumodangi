@@ -681,8 +681,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.4">
-<body data-scene="1" data-v="4.4">
+<link rel="stylesheet" href="assets/v4.css?v=4.5">
+<body data-scene="1" data-v="4.5">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -984,7 +984,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <button class="btn-ghost" id="btn-redo" type="button">기분을 바꿔 다시 받기</button>
     </div>
 
-    <!-- Step 1 · 타로 심화 퍼널 훅 카드 (v4.4) -->
+    <!-- Step 1 · 타로 심화 퍼널 훅 카드 (v4.5) -->
     <div id="c-tarot-hook" class="tarot-hook" aria-label="타로 심화 보기">
       <div class="th-glow" aria-hidden="true"></div>
       <div class="th-cards" aria-hidden="true">
@@ -1006,7 +1006,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     </div>
   </section>
 
-  <!-- ================= SCENE 5 : 타로 심화 (v4.4 · 5단계 퍼널) ================= -->
+  <!-- ================= SCENE 5 : 타로 심화 (v4.5 · 5단계 퍼널 · 78장 RWS) ================= -->
   <section class="scene-view" id="v-tarot" aria-label="타로 심화 퍼널">
     <div class="scene-head tarot-head">
       <button class="nav-back" id="tarot-back" type="button">← 결과로</button>
@@ -1031,7 +1031,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <div class="tarot-panel" data-step="3" id="tarot-step-3">
       <div class="tstep-k">STEP 2 · 카드 뽑기 <small>DRAW THREE CARDS</small></div>
       <h2 class="tstep-h">한옥 바 테이블 위, <em>세 장</em>을 직접 뒤집어 주세요</h2>
-      <p class="tstep-sub" id="tarot-draw-sub">마음이 끌리는 카드부터 하나씩. 3장을 모두 뒤집으면 해석이 열려요.</p>
+      <p class="tstep-sub" id="tarot-draw-sub">78장(RWS 원화) 중 9장을 펼쳐 두었어요. 마음이 끌리는 카드부터 3장을 뒤집어 보세요.</p>
       <div class="tarot-slots" id="tarot-slots" aria-live="polite">
         <div class="ts-slot" data-slot="0"><i>1</i><span><b>지금 내 흐름</b><em>아직 뒤집지 않음</em></span></div>
         <div class="ts-slot" data-slot="1"><i>2</i><span><b>숨은 변수</b><em>아직 뒤집지 않음</em></span></div>
@@ -1050,6 +1050,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <div class="tarot-panel" data-step="4" id="tarot-step-4">
       <div id="tarot-result"></div>
     </div>
+
+    <p class="tarot-credit">카드 원화: 1909 Rider-Waite-Smith (Public Domain)</p>
   </section>
 
 </main>
@@ -1067,7 +1069,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<!-- 2027 더 깊은 리포트 예고 모달 (v4.4) — 결제 링크·가격 없음 -->
+<!-- 2027 더 깊은 리포트 예고 모달 (v4.5) — 결제 링크·가격 없음 -->
 <div class="modal" id="deep-modal">
   <div class="modal-inner tarot-deep-inner">
     <div class="deep-card">
@@ -1088,21 +1090,22 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.4"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.4"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.4"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.4"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.4"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.4"></script>
-<script src="assets/v4-data-pairing.js?v=4.4"></script>
-<script src="assets/v4-data-knowledge.js?v=4.4"></script>
-<script src="assets/v4-core.js?v=4.4"></script>
-<script src="assets/v4-ui.js?v=4.4"></script>
-<script src="assets/v4-pairing.js?v=4.4"></script>
-<script src="assets/v4-knowledge.js?v=4.4"></script>
-<script src="assets/v4-result.js?v=4.4"></script>
-<script src="assets/v4-data-tarot.js?v=4.4"></script>
-<script src="assets/v4-tarot.js?v=4.4"></script>
+<script src="assets/v4-data-moods.js?v=4.5"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.5"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.5"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.5"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.5"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.5"></script>
+<script src="assets/v4-data-pairing.js?v=4.5"></script>
+<script src="assets/v4-data-knowledge.js?v=4.5"></script>
+<script src="assets/v4-core.js?v=4.5"></script>
+<script src="assets/v4-ui.js?v=4.5"></script>
+<script src="assets/v4-pairing.js?v=4.5"></script>
+<script src="assets/v4-knowledge.js?v=4.5"></script>
+<script src="assets/v4-result.js?v=4.5"></script>
+<script src="assets/v4-data-tarot.js?v=4.5"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.5"></script>
+<script src="assets/v4-tarot.js?v=4.5"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
