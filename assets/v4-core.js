@@ -336,7 +336,7 @@ function seasonEnergy(p){
   const bHan=JI[p.mj], bKr=JI_KR[p.mj];
   return {
     key:s.key, name:s.name, el:s.el, mj:p.mj, branchHan:bHan, branchKr:bKr, delta,
-    line:`월지 ${bHan}(${bKr})는 ${s.name}의 자리 — 계절에서 ${han}(${kr}) 기운이 한 줌 더해집니다.`
+    line:`월지 ${bHan}(${bKr})${josa(bKr,'은/는')} ${s.name}의 자리 — 계절에서 ${han}(${kr}) 기운이 한 줌 더해집니다.`
   };
 }
 
