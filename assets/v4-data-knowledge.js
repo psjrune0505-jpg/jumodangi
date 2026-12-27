@@ -76,7 +76,10 @@ const HOMEBAR = {
   'seoul-night-tonic':['highballglass','iceball','driedorange','jigger','nuts'],
   'igangju-highball':['highballglass','soda','iceball','lemonjuice','jigger'],
   'jeju-misang-tonic':['highballglass','iceball','driedorange','nuts','jigger'],
-  'gosori-fizz':['shaker','jigger','soda','iceball','lemonjuice']
+  'gosori-fizz':['shaker','jigger','soda','iceball','lemonjuice'],
+  /* v4.8.1 추가 2종 */
+  'solsongju-tonic':['highballglass','iceball','driedorange','jigger','nuts'],
+  'mogwa-ginger-toddy':['honey','cinnamon','jigger','driedorange','nuts']
 };
 
 /* ============================================================
