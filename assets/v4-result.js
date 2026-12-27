@@ -441,12 +441,12 @@ function switchDrink(id){
 /* ============================================================
    9:16 공유 카드 (1080×1920)
    ============================================================ */
-function letterSpaced(ctx,text,cx,y,sp){
+function letterSpaced(ctx,text,cx,y,sp,align){
   const chars=[...text];
   let total=0;
   const widths=chars.map(ch=>{const w=ctx.measureText(ch).width;total+=w;return w;});
   total+=sp*Math.max(0,chars.length-1);
-  let x=cx-total/2;
+  let x=align==='right'?cx-total:(cx-total/2);
   ctx.textAlign='left';
   chars.forEach((ch,i)=>{ctx.fillText(ch,x,y);x+=widths[i]+sp;});
   ctx.textAlign='center';

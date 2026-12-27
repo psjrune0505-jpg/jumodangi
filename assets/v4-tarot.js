@@ -578,7 +578,7 @@ async function makeTarotImage(withQ){
     c.fillText(`오늘의 결론 · ${rx.tag}`, 106, cy0);
     c.textAlign = 'right';
     c.fillStyle = 'rgba(160,172,164,.7)'; c.font = F(400, 15, '"Barlow Condensed"');
-    letterSpaced(c, 'TODAY’S ACTION RX', 976, cy0, 3);
+    letterSpaced(c, 'TODAY’S ACTION RX', 974, cy0, 3, 'right');
     cy0 += 32;
 
     c.textAlign = 'center'; c.fillStyle = '#FBF1DD';
@@ -619,7 +619,7 @@ async function makeTarotImage(withQ){
   c.fillText('사주 × 타로 교차 총평', 106, cy0);
   c.textAlign = 'right';
   c.fillStyle = 'rgba(160,172,164,.7)'; c.font = F(400, 15, '"Barlow Condensed"');
-  letterSpaced(c, 'CROSS READING', 976, cy0, 3);
+  letterSpaced(c, 'CROSS READING', 974, cy0, 3, 'right');
   cy0 += 34;
 
   c.textAlign = 'center'; c.fillStyle = '#FBF1DD';
