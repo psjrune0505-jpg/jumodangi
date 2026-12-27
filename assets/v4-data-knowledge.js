@@ -69,7 +69,14 @@ const HOMEBAR = {
   'light-red':['wineopener','vacuump','driedorange','jerky','nuts'],
   'old-fashioned':['iceball','jigger','driedorange','glencairn','jerky'],
   'mizuwari':['highballglass','glencairn','iceball','jigger','driedorange'],
-  'sparkling':['vacuump','driedorange','nuts','jigger','glencairn']
+  'sparkling':['vacuump','driedorange','nuts','jigger','glencairn'],
+  /* v4.8 전통주 기반 칵테일 6종 */
+  'moonbae-sour':['shaker','jigger','iceball','lemonjuice','honey'],
+  'bokbunja-spritz':['soda','iceball','driedorange','highballglass','nuts'],
+  'seoul-night-tonic':['highballglass','iceball','driedorange','jigger','nuts'],
+  'igangju-highball':['highballglass','soda','iceball','lemonjuice','jigger'],
+  'jeju-misang-tonic':['highballglass','iceball','driedorange','nuts','jigger'],
+  'gosori-fizz':['shaker','jigger','soda','iceball','lemonjuice']
 };
 
 /* ============================================================

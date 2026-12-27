@@ -360,7 +360,7 @@ function tarotResultHTML(cards, r, topic, cross, rit, revs, rx){
     </section>
 
     <section class="tr-drink" aria-label="오늘 카드에 곁들이는 리추얼 한 잔">
-      <div class="trd-head"><span>오늘 카드에 곁들이는 리추얼 한 잔</span><small>RITUAL PAIRING · 68 DRINKS</small></div>
+      <div class="trd-head"><span>오늘 카드에 곁들이는 리추얼 한 잔</span><small>RITUAL PAIRING · ${DRINKS.length} DRINKS</small></div>
       <p class="trd-note">술이 아니어도 좋아요 — 따뜻한 차나 탄산수 한 잔으로도 같은 리추얼이 돼요.</p>
       <div class="trd-body">
         <span class="trd-img"><img src="assets/${drink.img}" alt="${esc(drink.name)} 일러스트" loading="lazy"></span>

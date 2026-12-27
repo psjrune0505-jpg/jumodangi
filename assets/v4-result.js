@@ -159,6 +159,78 @@ function dayHTML(r){
   </div>`;
 }
 
+/* ---------- v4.8 — 「오늘의 한 잔 준비」 : 잔 추천 + 전통주 베이스 처방일 때만 전통주 구매 카드 ---------- */
+function prepShopHTML(drink){
+  if(!drink) return '';
+  const glassKey=drink.glass||'';
+  const glist=(typeof GLASS_SHOP!=='undefined' && GLASS_SHOP[glassKey]) ? GLASS_SHOP[glassKey] : [];
+  const glassKr=(typeof GLASS_KR!=='undefined' && GLASS_KR[glassKey]) || glassKey || '잔';
+  /* 전통주 베이스 처방(cat:'전통주')일 때만 전통주 구매 카드를 얹는다 — 일반 위스키·칵테일이면 잔 추천만 */
+  const isTL=drink.cat==='전통주';
+  const tl=(isTL && typeof TL_SHOP!=='undefined') ? TL_SHOP[drink.id] : null;
+
+  const glassRows=glist.map((e,idx)=>{
+    let nm='', why='', cp='', nv='', p='', u='', kk='', verified=false;
+    if(e.item && typeof ITEMS!=='undefined' && ITEMS[e.item]){
+      const it=ITEMS[e.item];
+      const meta=(typeof ITEM_META!=='undefined' && ITEM_META[e.item])||{};
+      nm=it.nm; why=it.why; cp=it.cp||''; nv=it.nv||''; p=meta.p||''; u=meta.u||'';
+      kk=e.item; verified=true;
+    }else if(e.kw && typeof shopCoupangSearchUrl==='function'){
+      nm=e.nm; why=e.why; p=e.p||''; u=e.u||'';
+      cp=shopCoupangSearchUrl(e.kw);
+      nv=(typeof shopNaverSearchUrl==='function') ? shopNaverSearchUrl(e.kw) : '';
+      kk=e.k||('kw'+idx);
+    }
+    if(!cp) return '';
+    const subid=`jumodangi_${drink.id}_glass_${kk}`;
+    const partner=(typeof SHOP_COUPANG_PARTNER!=='undefined')?SHOP_COUPANG_PARTNER:'AF4622493';
+    const space=(typeof SHOP_NAVER_SPACE!=='undefined')?SHOP_NAVER_SPACE:'1028269244543648';
+    return `<div class="hb-item prep-item">
+      <div class="hb-ix">
+        <div class="hb-nm">${esc(nm)}</div>
+        <div class="hb-why">${esc(why)}</div>
+        <div class="hb-tags">${p?`<span class="hb-tag p">${esc(p)}</span>`:''}${u?`<span class="hb-tag u">${esc(u)}</span>`:''}</div>
+      </div>
+      <div class="hb-cta">
+        <a class="buy-xl prep-link" href="${cp}" target="_blank" rel="noopener noreferrer sponsored" data-partner="${partner}" data-subid="${subid}" data-prep="glass" data-glass="${esc(glassKey)}" data-verified="${verified?'1':'0'}">${verified?'쿠팡에서 보기':'쿠팡에서 찾기'}<span aria-hidden="true">→</span></a>
+        ${nv?`<a class="buy-s nv prep-link" href="${nv}" target="_blank" rel="noopener noreferrer sponsored" data-space="${space}" data-subid="${subid}" data-prep="glass" data-glass="${esc(glassKey)}" data-verified="${verified?'1':'0'}">${verified?'네이버':'네이버에서 찾기'}</a>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const tlHTML=tl?`
+    <div class="prep-sec prep-tl" id="prep-tl-card">
+      <div class="hb-sh"><span class="hb-sh-n">전통주</span><span class="hb-sh-t">오늘의 전통주 한 병</span><span class="hb-sh-e">KOREAN SPIRITS · 19+</span></div>
+      <div class="hb-item prep-tl-item">
+        <div class="hb-ix">
+          <div class="hb-nm">${esc(tl.nm)}</div>
+          <div class="hb-why">${esc(tl.why)}</div>
+          <div class="hb-tags">${tl.meta?`<span class="hb-tag u">${esc(tl.meta)}</span>`:''}${tl.price?`<span class="hb-tag p">${esc(tl.price)}</span>`:''}${tl.mall?`<span class="hb-tag u">${esc(tl.mall)}</span>`:''}</div>
+        </div>
+        <div class="hb-cta">
+          <a class="buy-xl prep-link prep-tl-link" href="${tl.url}" target="_blank" rel="noopener noreferrer" data-subid="jumodangi_${drink.id}_tl" data-prep="tl" data-drink="${esc(drink.id)}">${esc(tl.mall||'판매처')}에서 보기<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="prep-tl-note">전통주는 온라인 판매가 허용된 주류입니다. 만 19세 이상만 구매할 수 있고, 가격·재고·품절 여부는 판매처 기준입니다.<br>※ 이 레시피는 시음 후기가 아닌 원재료·제조 방식 정보로 구성했습니다. 병 라벨의 원재료·도수·유통기한을 꼭 확인하세요.</p>
+    </div>`:'';
+
+  return `<section class="prep-hub" id="prep-hub" aria-label="오늘의 한 잔 준비 — 잔 추천${tl?'·전통주 구매':''}">
+    <div class="hb-ribbon">TODAY'S GLASS · 오늘의 한 잔 준비</div>
+    <h3 class="hb-title">오늘 처방 <em>${esc(drink.name)}</em>, 이 잔에 담아 보세요</h3>
+    <p class="hb-lead">처방에 나온 <b>${esc(glassKr)}</b> 기준으로 실제로 살 수 있는 잔만 골랐습니다. 1~3만원대·선물용까지.</p>
+    ${tlHTML}
+    <div class="prep-sec prep-glass" id="prep-glass-card">
+      <div class="hb-sh"><span class="hb-sh-n">잔</span><span class="hb-sh-t">${esc(glassKr)} 추천</span><span class="hb-sh-e">GLASS · ${esc(String(glassKey).toUpperCase())}</span></div>
+      <div class="hb-list">${glassRows||'<p class="prep-empty">이 잔에 맞는 추천 상품을 준비 중입니다.</p>'}</div>
+    </div>
+    <div class="partner-note hb-note">
+      <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
+      가격대는 검색 시점·판매처에 따라 달라질 수 있어요. 오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다.
+    </div>
+  </section>`;
+}
+
 /* ---------- 결과 렌더 ---------- */
 function renderResult(r){
   const {p,bp,tp,drink,chip,detail,inp}=r;
@@ -443,10 +515,15 @@ function renderResult(r){
     <div class="sign-row"><span class="sign-cap">위와 같이 처방합니다</span><div class="seal">주모<br>댕이</div></div>
   </div>`;
 
+  /* v4.8 — 오늘의 한 잔 준비 (기존 재료표·홈바 허브는 그대로 두고 애드) */
+  const prepHTML=(typeof prepShopHTML==='function') ? prepShopHTML(drink) : '';
+
   $('#c-recipe-body').innerHTML=`
   ${buildHTML}
 
   ${ingHTML}
+
+  ${prepHTML}
 
   ${shopHubHTML}
 
@@ -478,6 +555,9 @@ function renderResult(r){
     const sub=a.dataset.subid||'unknown';
     MET.inc('ingredient_click',sub);
     blip(660,.025,.12);
+    /* v4.8 — 잔 추천·전통주 링크 클릭은 주종·글래스 코드만 익명 전송 (생년·질문 없음) */
+    if(a.dataset.prep==='glass') resultTrack('glass_rec_click',{ glass:String(a.dataset.glass||'').slice(0,20), verified:a.dataset.verified==='1' ? 'item' : 'search' });
+    if(a.dataset.prep==='tl') resultTrack('tl_shop_click',{ drink_code:String(a.dataset.drink||'').slice(0,40) });
   }));
 
   /* v4.7 — 대표 주종 공식 정보 링크 (탭 2 상단 헤더) */
