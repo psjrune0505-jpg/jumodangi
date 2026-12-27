@@ -110,6 +110,7 @@ function tarotPickTopic(code){
     TAROT.lastTopicEvent = code;
   }
   tarotPaintTopicNext();
+  tarotPaintDrawSub();
 }
 function tarotPaintTopicNext(){
   const btn = $('#tarot-topic-next');
@@ -166,10 +167,31 @@ function tarotTapCard(btn){
         if(!b.classList.contains('flipped')) b.classList.add('dim');
       });
       const toBtn = $('#tarot-to-result');
-      if(toBtn){ toBtn.hidden = false; try{ toBtn.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+      if(toBtn && !toBtn.disabled){ try{ toBtn.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+      else{ const tp = $('#tarot-topics'); if(tp){ try{ tp.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} } }
     }, 380);
     try{ chimeComplete(); }catch(e){}
   }
+}
+/* v4.7 — 3장 뒤집기 + 주제 선택이 모두 끝나야 교차 처방 버튼 활성화 */
+function tarotSyncDrawCta(){
+  const btn = $('#tarot-to-result'); if(!btn) return;
+  const ready = TAROT.picked.length>=3 && !!TAROT.topic;
+  btn.disabled = !ready;
+  btn.hidden = false;
+  btn.classList.toggle('ready', ready);
+  btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  const box = $('#tarot-topics');
+  if(box) box.classList.toggle('nudge', TAROT.picked.length>=3 && !TAROT.topic);
+}
+function tarotPaintDrawSub(){
+  const sub = $('#tarot-draw-sub'); if(!sub) return;
+  const n = TAROT.picked.length;
+  if(!TAROT.deck.length) sub.textContent = '주제를 고르고 9장 중 3장을 뒤집으면 — 사주와 교차해 처방해요.';
+  else if(n>=3) sub.textContent = TAROT.topic ? '세 장이 모두 열렸어요. 이제 오늘의 교차 해석을 확인해 보세요.' : '세 장이 열렸어요. 위에서 고민 주제를 하나 골라 주세요.';
+  else if(n===0) sub.textContent = TAROT.topic ? '9장 중 마음이 끌리는 카드부터 3장을 뒤집어 보세요.' : '주제를 고르고 9장 중 3장을 뒤집으면 — 사주와 교차해 처방해요.';
+  else sub.textContent = `마음이 끌리는 카드부터 하나씩. ${n}장 뒤집었어요 — ${3-n}장 남았어요.`;
+  tarotSyncDrawCta();
 }
 function tarotPaintSlots(){
   $$('#tarot-slots .ts-slot').forEach((el, i)=>{
@@ -178,13 +200,7 @@ function tarotPaintSlots(){
     const em = el.querySelector('em');
     if(em) em.textContent = pk ? (pk.card.kr + (pk.rev ? ' · 역방향' : '')) : '아직 뒤집지 않음';
   });
-  const sub = $('#tarot-draw-sub');
-  if(sub){
-    if(TAROT.picked.length>=3) sub.textContent = '세 장이 모두 열렸어요. 이제 오늘의 교차 해석을 확인해 보세요.';
-    else sub.textContent = `마음이 끌리는 카드부터 하나씩. ${TAROT.picked.length}장 뒤집었어요 — ${3-TAROT.picked.length}장 남았어요.`;
-  }
-  const toBtn = $('#tarot-to-result');
-  if(toBtn && TAROT.picked.length<3) toBtn.hidden = true;
+  tarotPaintDrawSub();
 }
 
 /* ============================================================
@@ -407,7 +423,7 @@ function tarotBindResultEvents(){
   const again = $('#tarot-again');
   if(again) again.addEventListener('click', ()=>{
     tarotBuildGrid();
-    tarotGo(3);
+    tarotGo(2);
   });
   const chg = $('#tarot-change-topic');
   if(chg) chg.addEventListener('click', ()=>{
@@ -722,21 +738,36 @@ async function tarotSaveClick(btn){
 /* ============================================================
    단계 전환 · 초기화 · 이벤트
    ============================================================ */
-function tarotGo(step){
+/* v4.7 — 타로는 결과 화면의 3번째 탭(#rtab-tarot) 안에서 2단계로 동작한다 */
+function tarotApplyStep(step){
+  if(step===3) step = 2;
+  if(step===4 && !TAROT.result) step = 2;
   TAROT.step = step;
-  $$('#v-tarot .tarot-panel').forEach(p=>p.classList.toggle('on', +p.dataset.step===step));
-  $$('#v-tarot .tarot-progress i').forEach((el, i)=>el.classList.toggle('on', i<=step-2));
-  const lbl = $('#tarot-progress-label');
-  if(lbl) lbl.textContent = `0${step-1} / 03`;
+  $$('#rtab-tarot .tarot-panel').forEach(p=>p.classList.toggle('on', +p.dataset.step===step));
+  const prog = $('#rtab-tarot .tarot-progress');
+  if(prog){
+    $$('i', prog).forEach((el, i)=>el.classList.toggle('on', step===4 ? true : i===0));
+    const lbl = $('#tarot-progress-label');
+    if(lbl) lbl.textContent = step===4 ? '02 / 02' : '01 / 02';
+  }
   const back = $('#tarot-back');
-  if(back) back.textContent = step===4 ? '← 카드 다시 보기' : (step===3 ? '← 주제 다시 고르기' : '← 결과로');
-  show('v-tarot');
-  window.scrollTo({ top:0, behavior:'auto' });
+  if(back){ back.hidden = step!==4; back.textContent = '← 카드 다시 보기'; }
+  tarotPaintDrawSub();
+}
+function tarotGo(step){
+  tarotApplyStep(step);
+  if(typeof resultTab==='function') resultTab('tarot', { silent:true });
+  else window.scrollTo({ top:0, behavior:'auto' });
+}
+/* 탭 3을 처음 열 때 9장 그리드를 준비한다 (이미 뽑은 카드는 유지) */
+function tarotEnsureReady(){
+  if(!last) return;
+  if(!TAROT.deck.length){ tarotBuildGrid(); }
+  tarotApplyStep(TAROT.result ? (TAROT.step===4 ? 4 : 2) : 2);
 }
 function tarotReturn(){
+  if(typeof resultTab==='function'){ resultTab('rx', { silent:true }); return; }
   show('v-card');
-  const y = TAROT.returnY || 0;
-  requestAnimationFrame(()=>{ setTimeout(()=>window.scrollTo(0, y), 0); });
 }
 function tarotReset(){
   TAROT.topic = null;
@@ -750,24 +781,33 @@ function tarotReset(){
   tarotRenderTopics();
   const grid = $('#tarot-grid'); if(grid) grid.innerHTML = '';
   const res = $('#tarot-result'); if(res) res.innerHTML = '';
-  tarotPaintSlots();
+  tarotPaintDrawSub();
+}
+/* 새 처방이 렌더될 때마다 타로 상태를 초기화 (탭 3은 탭 1 탭바와 같은 화면 안에 있다) */
+function tarotResetForNewResult(){
+  tarotReset();
+  TAROT.step = 2;
+  tarotApplyStep(2);
 }
 function tarotOpen(){
   if(!last) return;
   tarotTrack('tarot_cta_click');
   TAROT.returnY = window.scrollY || 0;
-  tarotReset();
-  tarotGo(2);
+  if(typeof resultTab==='function') resultTab('tarot');
+  else { tarotReset(); tarotGo(2); }
 }
 function tarotBack(){
-  if(TAROT.step===4){ tarotGo(3); return; }
-  if(TAROT.step===3){ tarotGo(2); return; }
+  if(TAROT.step===4){ tarotGo(2); return; }
   tarotReturn();
 }
 
 function tarotInit(){
   const hook = $('#btn-tarot-open');
   if(hook) hook.addEventListener('click', tarotOpen);
+  const toResCheck = $('#tarot-to-result');
+  if(toResCheck) toResCheck.addEventListener('click', ()=>{
+    if(!TAROT.topic || TAROT.picked.length<3) return;
+  });
   const back = $('#tarot-back');
   if(back) back.addEventListener('click', tarotBack);
   tarotRenderTopics();

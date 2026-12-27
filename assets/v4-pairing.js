@@ -162,12 +162,6 @@ function pairingHTML(r){
       <div class="pc-legal">오락용 콘텐츠 · 만 19세 이상 · 지나친 음주는 건강에 해롭습니다</div>
     </div>
   </section>
-  <!-- v4.6.3 — 타로 상향 배치 : '이 카드 이미지로 저장' 바로 위 컴팩트 1줄 훅 배너 -->
-  <button type="button" class="tarot-mid-hook" id="btn-tarot-open-mid" aria-label="오늘 고민, 타로 3장으로 더 풀어보기">
-    <span class="tmh-ico" aria-hidden="true">✦</span>
-    <span class="tmh-tx">오늘 고민, 타로 3장으로 더 풀어보기</span>
-    <span class="tmh-arr" aria-hidden="true">→</span>
-  </button>
   <div class="pc-save-row">
     <button type="button" class="pc-save-btn" id="btn-pairing-save">이 카드 이미지로 저장</button>
     <div class="pc-save-hint">화면을 그대로 캡처해도 예쁘게 담기지만, 버튼을 누르면 깔끔한 카드 한 장으로 저장돼요.</div>

@@ -62,7 +62,7 @@ body{margin:0;padding:0;background:transparent}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   font-family:var(--sans); font-size:15px; line-height:1.6; color:var(--txt);
-  overflow-x:hidden; min-height:100vh;
+  overflow-x:clip; min-height:100vh;   /* v4.7 — clip : sticky 탭 바 유지 + 가로 넘침 차단 */
 }
 ::selection{background:rgba(242,196,109,.35);color:#fff}
 
@@ -682,8 +682,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.6.3">
-<body data-scene="1" data-v="4.6.3">
+<link rel="stylesheet" href="assets/v4.css?v=4.7">
+<body data-scene="1" data-v="4.7">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -947,123 +947,153 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     </div>
   </section>
 
-  <!-- ================= SCENE 4 : 처방 ================= -->
-  <section class="scene-view" id="v-card">
-    <div class="scene-head">
-      <button class="nav-back" id="btn-back" type="button">← 기분 다시 고르기</button>
-      <div class="scene-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span>04 / 04</span></div>
-    </div>
+  <!-- ================= SCENE 4 : 처방 (v4.7 · 3탭 UX 구조) ================= -->
+  <section class="scene-view" id="v-card" aria-label="오늘의 처방 결과">
 
-    <!-- 사주팔자 만세력 4주 (결과 상단 · v4.2) -->
-    <div id="c-manse" class="manse-wrap" aria-label="사주팔자 만세력"></div>
-
-    <!-- 오늘의 일진 × 내 일주 미니 블록 (v4.3) -->
-    <div id="c-day" class="day-wrap" aria-label="오늘의 일진과 내 일주"></div>
-
-    <!-- 오늘의 행동 처방 미니 카드 (v4.6) — 일간 × 오늘 일진 관계 × 기분 칩 · 술/음료 추천보다 먼저 -->
-    <div id="c-action-rx" class="srx-wrap" aria-label="오늘의 행동 처방"></div>
-
-    <div class="res-hero">
-      <div class="res-kicker">오늘 기운에 곁들이는 한 잔 <small>· 술이 아니어도 좋아요</small></div>
-      <div id="c-date">—</div>
-      <div class="drink-stage">
-        <div class="drink-spark" aria-hidden="true"></div>
-        <div class="drink-arch"><img id="c-drink-img" alt="오늘의 시그니처 칵테일" width="560" height="560"></div>
-      </div>
-      <h2 id="c-name">—</h2>
-      <div id="c-en">—</div>
-      <p id="c-tag"></p>
-      <div class="rel-chips" id="c-rel"></div>
-      <dl class="rx-meta" id="c-meta"></dl>
-    </div>
-
-    <!-- v4.6.3 — 점프 버튼 2열 : GLASS/ABV/SERVE 스펙 바로 아래, 종이 처방전 위 -->
-    <div class="jump-bar" id="jump-bar" role="group" aria-label="빠른 이동">
-      <button class="jump-btn primary" id="jump-recipe" type="button">레시피·재료 바로 보기 <span aria-hidden="true">↓</span></button>
-      <button class="jump-btn" id="jump-tarot-top" type="button">타로로 더 깊이 보기 <span aria-hidden="true">→</span></button>
-    </div>
-
-    <div id="c-body"></div>
-
-    <div class="actions">
-      <button class="btn-share" id="btn-share" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        결과 카드 저장 · 공유
+    <!-- v4.7 · 상단 스티키 3탭 바 : 오늘의 처방 / 레시피·재료 / 타로 심화 -->
+    <nav class="rtabs" id="rtabs" role="tablist" aria-label="결과 화면 탭">
+      <button class="rtab on" id="rtab-btn-rx" type="button" role="tab" aria-selected="true" aria-controls="rtab-rx" data-tab="rx">
+        <b>오늘의 처방</b><small>TODAY'S RX</small>
       </button>
-      <button class="btn-ghost" id="btn-pairing-save-bottom" type="button">사주 × 한 잔 페어링 카드 저장</button>
-      <button class="btn-ghost" id="btn-redo" type="button">기분을 바꿔 다시 받기</button>
-    </div>
+      <button class="rtab" id="rtab-btn-recipe" type="button" role="tab" aria-selected="false" aria-controls="rtab-recipe" data-tab="recipe" tabindex="-1">
+        <b>레시피·재료</b><small>RECIPE · ITEMS</small>
+      </button>
+      <button class="rtab" id="rtab-btn-tarot" type="button" role="tab" aria-selected="false" aria-controls="rtab-tarot" data-tab="tarot" tabindex="-1">
+        <b>타로 심화</b><small>TAROT DEEP</small>
+      </button>
+    </nav>
 
-    <!-- Step 1 · 타로 심화 퍼널 훅 카드 (v4.5) -->
-    <div id="c-tarot-hook" class="tarot-hook" aria-label="타로 심화 보기">
-      <div class="th-glow" aria-hidden="true"></div>
-      <div class="th-cards" aria-hidden="true">
-        <span class="th-mini b1"></span>
-        <span class="th-mini b2"></span>
-        <span class="th-mini b3"></span>
+    <!-- ══════════ TAB 1 : 오늘의 처방 ══════════ -->
+    <div class="rtab-panel on" id="rtab-rx" role="tabpanel" aria-labelledby="rtab-btn-rx" data-tab="rx">
+
+      <div class="res-hero">
+        <div class="res-kicker">오늘 기운에 곁들이는 한 잔 <small>· 술이 아니어도 좋아요</small></div>
+        <div id="c-date">—</div>
+        <div class="drink-stage">
+          <div class="drink-spark" aria-hidden="true"></div>
+          <div class="drink-arch"><img id="c-drink-img" alt="오늘의 시그니처 칵테일" width="560" height="560"></div>
+        </div>
+        <h2 id="c-name">—</h2>
+        <div id="c-en">—</div>
+        <p id="c-tag"></p>
+        <div class="rel-chips" id="c-rel"></div>
+        <dl class="rx-meta" id="c-meta"></dl>
       </div>
-      <div class="th-k">SAJU × TAROT · 심화</div>
-      <p class="th-copy">사주가 오늘의 날씨라면,<br><b>지금 마음속 답은 타로가 뽑아줘요.</b></p>
-      <p class="th-sub">고민 하나 고르고 카드 세 장을 직접 뒤집어 보세요. 오늘 일진과 내 사주에 비춰 읽어드립니다.</p>
-      <button class="th-btn ghost" id="btn-tarot-open" type="button">타로로 더 깊게 보기 <span aria-hidden="true">→</span></button>
+
+      <!-- 사주팔자 만세력 4주 (v4.2) -->
+      <div id="c-manse" class="manse-wrap" aria-label="사주팔자 만세력"></div>
+
+      <!-- 오늘의 일진 × 내 일주 미니 블록 (v4.3) -->
+      <div id="c-day" class="day-wrap" aria-label="오늘의 일진과 내 일주"></div>
+
+      <!-- 오늘의 행동 처방 (v4.6) — 결론 · DO 2 · WATCH 1 · RHYTHM -->
+      <div id="c-action-rx" class="srx-wrap" aria-label="오늘의 행동 처방"></div>
+
+      <!-- 오늘의 추천 한 잔 미니 카드 (v4.7) — 누르면 레시피·재료 탭으로 즉시 이동 -->
+      <button class="rx-mini" id="rx-mini-card" type="button" aria-label="오늘의 추천 한 잔 — 레시피·재료 탭으로 이동">
+        <span class="rm-th"><img id="rx-mini-img" alt="" width="68" height="68"></span>
+        <span class="rm-tx">
+          <span class="rm-k">오늘의 추천 한 잔 <small>RECOMMENDED POUR</small></span>
+          <span class="rm-nm" id="rx-mini-name">—</span>
+          <span class="rm-mt" id="rx-mini-mt">—</span>
+        </span>
+        <span class="rm-go">레시피 <b aria-hidden="true">→</b></span>
+      </button>
+
+      <!-- 1080×1920 처방 카드 저장 · 공유 -->
+      <div class="actions actions-rx">
+        <button class="btn-share" id="btn-share" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          오늘의 처방 카드 저장 · 공유
+        </button>
+        <p class="share-dim">1080 × 1920 처방 카드 · 저장해서 스토리·피드에 올려 보세요</p>
+        <button class="btn-ghost" id="btn-redo" type="button">기분을 바꿔 다시 받기</button>
+      </div>
+
+      <!-- 더 깊이 — 세 겹 해설 · 오행 지도 (접힘 · 기존 종이 처방전 그대로 보존) -->
+      <details class="rx-deep" id="rx-deep">
+        <summary>
+          <span class="rd-t">더 깊이 — 왜 오늘 이 처방인가</span>
+          <small>THREE LAYERS · FIVE ELEMENTS</small>
+          <i class="rd-chev" aria-hidden="true">▾</i>
+        </summary>
+        <div id="c-rx-deep"></div>
+      </details>
+
+      <div class="foot">
+        <div class="brand">주모댕이</div>
+        <div class="tag">SIMYA HANOK BAR · @issue_puppy</div>
+        <a class="ask-link" href="prompt:주모댕이 처방전에서 내 사주 오행이 왜 그렇게 나왔는지 다시 설명해줘">주모댕이에게 사주 설명 더 듣기</a>
+        <p class="legal">본 처방은 생년월일시로 세운 사주와 오늘의 기분을 조합한 오락용 콘텐츠입니다.<br>음주는 만 19세 이상. 임신 중이거나 약을 복용 중이라면 반드시 의사와 상의하세요.</p>
+      </div>
     </div>
 
-    <div class="foot">
-      <div class="brand">주모댕이</div>
-      <div class="tag">SIMYA HANOK BAR · @issue_puppy</div>
-      <a class="ask-link" href="prompt:주모댕이 처방전에서 내 사주 오행이 왜 그렇게 나왔는지 다시 설명해줘">주모댕이에게 사주 설명 더 듣기</a>
-      <p class="legal">본 처방은 생년월일시로 세운 사주와 오늘의 기분을 조합한 오락용 콘텐츠입니다.<br>음주는 만 19세 이상. 임신 중이거나 약을 복용 중이라면 반드시 의사와 상의하세요.</p>
+    <!-- ══════════ TAB 2 : 레시피·재료 ══════════ -->
+    <div class="rtab-panel" id="rtab-recipe" role="tabpanel" aria-labelledby="rtab-btn-recipe" data-tab="recipe">
+
+      <!-- 추천 한 잔 상세 헤더 + 공식 협회·브랜드 정보 링크 (52/68) -->
+      <div class="rhead" id="r-recipe-head">
+        <div class="rh-th"><img id="r-recipe-img" alt="" width="56" height="56"></div>
+        <div class="rh-tx">
+          <div class="rh-en" id="r-recipe-en">—</div>
+          <div class="rh-nm" id="r-recipe-nm">—</div>
+          <div class="rh-mt" id="r-recipe-mt">—</div>
+        </div>
+        <a class="rh-ref" id="recipe-official-ref" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="rh-ref-t">공식 협회·브랜드 정보 <i aria-hidden="true">↗</i></span>
+          <span class="rh-ref-s" id="r-recipe-ref-s"></span>
+        </a>
+      </div>
+
+      <div id="c-recipe-body"></div>
+
+      <div class="foot">
+        <div class="brand">주모댕이</div>
+        <div class="tag">SIMYA HANOK BAR · @issue_puppy</div>
+        <p class="legal">대표 주종은 협회·브랜드 공식 정보로만 안내해요 · 오락용 콘텐츠 · 만 19세 이상<br>제휴 링크를 통한 구매 시 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TAB 3 : 타로 심화 ══════════ -->
+    <div class="rtab-panel" id="rtab-tarot" role="tabpanel" aria-labelledby="rtab-btn-tarot" data-tab="tarot">
+      <div class="tarot-head tarot-head-tab">
+        <button class="nav-back" id="tarot-back" type="button" hidden>← 카드 다시 보기</button>
+        <div class="tarot-progress" aria-hidden="true"><i class="on"></i><i></i><span id="tarot-progress-label">01 / 02</span></div>
+      </div>
+
+      <!-- Step 2+3 통합 · 고민 주제 4칩 + 선택 질문 + 9장 중 3장 3D 플립 -->
+      <div class="tarot-panel on" data-step="2" id="tarot-step-2">
+        <div class="tstep-k">SAJU × TAROT · TODAY'S CROSS READING</div>
+        <h2 class="tstep-h">오늘 고민, <em>타로 세 장</em>으로</h2>
+        <p class="tstep-sub" id="tarot-draw-sub">주제를 고르고 9장 중 3장을 뒤집으면 — 사주와 교차해 처방해요.</p>
+        <div class="tarot-topics" id="tarot-topics" role="group" aria-label="고민 주제 선택"></div>
+        <div class="tarot-qbox tarot-qbox-compact">
+          <label class="tarot-qlabel" for="tarot-q"><span>한 줄 질문 <small>선택</small></span><em id="tarot-q-count">0/60</em></label>
+          <input id="tarot-q" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="예: 요즘 가장 신경 쓰이는 일이 있나요?">
+          <p class="tarot-qnote">🔒 적어주신 질문은 이 화면에서만 보여드려요. 저장하거나 어디로도 보내지 않아요.</p>
+        </div>
+        <div class="tarot-table">
+          <div class="tarot-grid" id="tarot-grid" role="group" aria-label="뒤집힌 타로 카드 9장"></div>
+        </div>
+        <div class="tarot-draw-actions">
+          <button class="tarot-shuffle" id="tarot-shuffle" type="button">↺ 다시 섞기</button>
+          <button class="btn-primary tarot-next" id="tarot-to-result" type="button" disabled>사주 × 타로 교차 처방 보기 <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="tarot-credit">카드 원화: 1909 Rider-Waite-Smith (Public Domain) · 타로는 오락용 콘텐츠예요</p>
+      </div>
+
+      <!-- Step 4 · 사주 × 타로 교차 해석 : 맞춤 3단 멘트 + 복붙 스크립트 + 1080×1920 처방 카드 -->
+      <div class="tarot-panel" data-step="4" id="tarot-step-4">
+        <div id="tarot-result"></div>
+      </div>
+
+      <div class="foot">
+        <div class="brand">주모댕이</div>
+        <div class="tag">SIMYA HANOK BAR · @issue_puppy</div>
+        <p class="legal">타로는 오락용 콘텐츠입니다 · 의학적·재무적 조언이 아닙니다 · 만 19세 이상<br>카드 원화: 1909 Rider-Waite-Smith (Public Domain)</p>
+      </div>
     </div>
   </section>
-
-  <!-- ================= SCENE 5 : 타로 심화 (v4.5 · 5단계 퍼널 · 78장 RWS) ================= -->
-  <section class="scene-view" id="v-tarot" aria-label="타로 심화 퍼널">
-    <div class="scene-head tarot-head">
-      <button class="nav-back" id="tarot-back" type="button">← 결과로</button>
-      <div class="tarot-progress" aria-hidden="true"><i></i><i></i><i></i><span id="tarot-progress-label">01 / 03</span></div>
-    </div>
-
-    <!-- Step 2 · 고민 주제 선택 -->
-    <div class="tarot-panel on" data-step="2" id="tarot-step-2">
-      <div class="tstep-k">STEP 1 · 고민 고르기 <small>CHOOSE YOUR QUESTION</small></div>
-      <h2 class="tstep-h">오늘 타로에 물어볼 <em>고민 하나</em>를 골라주세요</h2>
-      <p class="tstep-sub">고른 주제에 맞춰 세 장을 읽어드려요. 질문은 비워두셔도 괜찮아요.</p>
-      <div class="tarot-topics" id="tarot-topics" role="group" aria-label="고민 주제 선택"></div>
-      <div class="tarot-qbox">
-        <label class="tarot-qlabel" for="tarot-q"><span>한 줄 질문 <small>선택</small></span><em id="tarot-q-count">0/60</em></label>
-        <input id="tarot-q" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="예: 요즘 가장 신경 쓰이는 일이 있나요?">
-        <p class="tarot-qnote">🔒 적어주신 질문은 이 화면에서만 보여드려요. 저장하거나 어디로도 보내지 않아요.</p>
-      </div>
-      <button class="btn-primary tarot-next" id="tarot-topic-next" type="button" disabled>카드 펼치러 가기 →</button>
-    </div>
-
-    <!-- Step 3 · 인터랙티브 3장 드로우 -->
-    <div class="tarot-panel" data-step="3" id="tarot-step-3">
-      <div class="tstep-k">STEP 2 · 카드 뽑기 <small>DRAW THREE CARDS</small></div>
-      <h2 class="tstep-h">한옥 바 테이블 위, <em>세 장</em>을 직접 뒤집어 주세요</h2>
-      <p class="tstep-sub" id="tarot-draw-sub">78장(RWS 원화) 중 9장을 펼쳐 두었어요. 마음이 끌리는 카드부터 3장을 뒤집어 보세요.</p>
-      <div class="tarot-slots" id="tarot-slots" aria-live="polite">
-        <div class="ts-slot" data-slot="0"><i>1</i><span><b>지금 내 흐름</b><em>아직 뒤집지 않음</em></span></div>
-        <div class="ts-slot" data-slot="1"><i>2</i><span><b>숨은 변수</b><em>아직 뒤집지 않음</em></span></div>
-        <div class="ts-slot" data-slot="2"><i>3</i><span><b>오늘의 한 수</b><em>아직 뒤집지 않음</em></span></div>
-      </div>
-      <div class="tarot-table">
-        <div class="tarot-grid" id="tarot-grid" role="group" aria-label="뒤집힌 타로 카드 9장"></div>
-      </div>
-      <div class="tarot-draw-actions">
-        <button class="tarot-shuffle" id="tarot-shuffle" type="button">↺ 다시 섞기</button>
-        <button class="btn-primary tarot-next" id="tarot-to-result" type="button" hidden>오늘의 교차 해석 보기 →</button>
-      </div>
-    </div>
-
-    <!-- Step 4 · 사주 × 타로 교차 해석 (무료 요약) -->
-    <div class="tarot-panel" data-step="4" id="tarot-step-4">
-      <div id="tarot-result"></div>
-    </div>
-
-    <p class="tarot-credit">카드 원화: 1909 Rider-Waite-Smith (Public Domain)</p>
-  </section>
-
 </main>
 
 <!-- 공유 모달 -->
@@ -1100,24 +1130,24 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.6"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.6"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.6"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.6"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.6"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.6"></script>
-<script src="assets/v4-data-pairing.js?v=4.6"></script>
-<script src="assets/v4-data-knowledge.js?v=4.6"></script>
-<script src="assets/v4-core.js?v=4.6"></script>
-<script src="assets/v4-ui.js?v=4.6"></script>
-<script src="assets/v4-pairing.js?v=4.6.3"></script>
-<script src="assets/v4-knowledge.js?v=4.6"></script>
-<script src="assets/v4-data-official-refs.js?v=4.6.3"></script>
-<script src="assets/v4-result.js?v=4.6.3"></script>
-<script src="assets/v4-data-tarot.js?v=4.6"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.6"></script>
-<script src="assets/v4-data-action-rx.js?v=4.6"></script>
-<script src="assets/v4-tarot.js?v=4.6.3"></script>
+<script src="assets/v4-data-moods.js?v=4.7"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.7"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.7"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.7"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.7"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.7"></script>
+<script src="assets/v4-data-pairing.js?v=4.7"></script>
+<script src="assets/v4-data-knowledge.js?v=4.7"></script>
+<script src="assets/v4-core.js?v=4.7"></script>
+<script src="assets/v4-ui.js?v=4.7"></script>
+<script src="assets/v4-pairing.js?v=4.7"></script>
+<script src="assets/v4-knowledge.js?v=4.7"></script>
+<script src="assets/v4-data-official-refs.js?v=4.7"></script>
+<script src="assets/v4-result.js?v=4.7"></script>
+<script src="assets/v4-data-tarot.js?v=4.7"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.7"></script>
+<script src="assets/v4-data-action-rx.js?v=4.7"></script>
+<script src="assets/v4-tarot.js?v=4.7"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){

@@ -45,6 +45,43 @@ function resultTrack(name, params){
   try{ if(typeof gtag==='function') gtag('event', String(name), params||{}); }catch(e){}
 }
 
+/* ---------- v4.7 — 결과 3탭 (오늘의 처방 / 레시피·재료 / 타로 심화) ---------- */
+const RESULT_TABS=['rx','recipe','tarot'];
+let currentResultTab='rx';
+function resultTab(name, opts){
+  opts=opts||{};
+  if(RESULT_TABS.indexOf(name)<0) name='rx';
+  const changed=currentResultTab!==name;
+  currentResultTab=name;
+  $$('#rtabs .rtab').forEach(b=>{
+    const on=b.dataset.tab===name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on?'true':'false');
+    b.setAttribute('tabindex', on?'0':'-1');
+  });
+  $$('#v-card .rtab-panel').forEach(p=>p.classList.toggle('on', p.dataset.tab===name));
+  if(name==='tarot' && typeof tarotEnsureReady==='function'){ try{ tarotEnsureReady(); }catch(e){ console.error('[tarot ensure]', e); } }
+  if(changed && !opts.silent){
+    resultTrack('result_tab_switch', { tab_name: name });
+    try{ blip(520+RESULT_TABS.indexOf(name)*70, .03, .14); }catch(e){}
+  }
+  if(opts.scroll!==false){
+    requestAnimationFrame(()=>{
+      const nav=$('#rtabs'), panel=$('#v-card .rtab-panel.on');
+      if(!nav||!panel) return;
+      const navH=nav.getBoundingClientRect().height||56;
+      const tb=$('.topbar');
+      const topH=(tb?tb.getBoundingClientRect().height:52)+8;
+      let docTop;
+      const par=panel.offsetParent;
+      if(par){ docTop=par.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0)+panel.offsetTop; }
+      else{ docTop=panel.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0); }
+      const y=Math.max(0, docTop-topH-navH-8);
+      try{ window.scrollTo({top:y, behavior:opts.instant?'instant':'smooth'}); }catch(e){ window.scrollTo(0,y); }
+    });
+  }
+}
+
 /* ---------- 만세력 4주 카드 (결과 상단 · v4.2) ---------- */
 function manseHTML(r){
   const p=r.p;
@@ -186,6 +223,34 @@ function renderResult(r){
     <div><dt>ABV</dt><dd>${esc(drink.abv)}</dd></div>
     <div><dt>SERVE</dt><dd>${esc(drink.temp)}</dd></div>`;
 
+  /* v4.7 — 탭 1 미니 카드 · 탭 2 헤더 · 공식 협회·브랜드 정보 링크 (52/68) */
+  const rminiImg=$('#rx-mini-img'); if(rminiImg){ rminiImg.src='assets/'+drink.img; rminiImg.alt=drink.name+' 일러스트'; }
+  const rminiName=$('#rx-mini-name'); if(rminiName) rminiName.textContent=drink.name;
+  const rminiMt=$('#rx-mini-mt'); if(rminiMt) rminiMt.textContent=`${drink.cat} · ${drink.abv} · ${drink.temp}`;
+  const rhImg=$('#r-recipe-img'); if(rhImg){ rhImg.src='assets/'+drink.img; rhImg.alt=drink.name+' 일러스트'; }
+  const rhEn=$('#r-recipe-en'); if(rhEn) rhEn.textContent=drink.en;
+  const rhNm=$('#r-recipe-nm'); if(rhNm) rhNm.textContent=drink.name;
+  const rhMt=$('#r-recipe-mt'); if(rhMt) rhMt.textContent=`${drink.cat} · ${drink.abv} · ${drink.temp}`;
+  const oref=(typeof officialRefFor==='function')?officialRefFor(drink):null;
+  const refLink=$('#recipe-official-ref');
+  if(refLink){
+    const rs=$('#r-recipe-ref-s');
+    if(oref){
+      refLink.hidden=false;
+      refLink.href=oref.url;
+      refLink.dataset.ref=drink.id;
+      refLink.dataset.refLabel=oref.label;
+      refLink.title=oref.label;
+      refLink.setAttribute('aria-label','대표 주종 공식 정보 — '+oref.label+' (새 창)');
+      if(rs) rs.textContent=oref.label;
+    }else{
+      refLink.hidden=true; refLink.removeAttribute('href');
+      refLink.dataset.ref=''; refLink.dataset.refLabel=''; refLink.removeAttribute('title');
+      refLink.setAttribute('aria-label','대표 주종 공식 정보');
+      if(rs) rs.textContent='';
+    }
+  }
+
   /* --- 진단 3층 --- */
   const layerHTML=r.layers.map(L=>`
     <div class="layer">
@@ -249,25 +314,19 @@ function renderResult(r){
   }).join('');
 
   const ingHTML=`
-    <div class="partner-note">
-      <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
-      오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다.
-    </div>
     <div class="ing-head" id="recipe-jump">
       <div class="ih-t">오늘의 재료 <span>${drink.ing.length}가지</span></div>
       <div class="ih-e">INGREDIENTS · CHECK LIST</div>
     </div>
-    <div class="ing-table">${ingRows}</div>`;
+    <div class="ing-table">${ingRows}</div>
+    <div class="partner-note">
+      <b>이 영역은 제휴 활동입니다.</b> 링크를 통해 구매하시면 주모댕이가 일정액의 수수료를 받을 수 있으며, 구매 가격은 동일합니다.
+      오락용 콘텐츠 · 만 19세 미만은 구매·음주할 수 없습니다.
+    </div>`;
 
   /* --- 3층 레시피 --- */
   const stepList=(arr)=>arr.map((s,i)=>`<div class="stepx"><span class="n">${i+1}</span><div class="tx">${esc(s.s)}<span class="w">${esc(s.w||'')}</span></div></div>`).join('');
-  /* v4.6.3 — 대표 주종 공식 정보·브랜드 참고 링크 (확인된 공식 URL만 · 구매 링크 아님) */
-  const oref=(typeof officialRefFor==='function')?officialRefFor(drink):null;
-  const refHTML=oref?`
-      <div class="build-ref">
-        <span class="br-k">대표 주종 · 공식 정보</span>
-        <a class="br-link" id="recipe-official-ref" href="${esc(oref.url)}" target="_blank" rel="noopener noreferrer" data-ref="${esc(drink.id)}" data-ref-label="${esc(oref.label)}">${esc(oref.label)} <i aria-hidden="true">↗</i></a>
-      </div>`:'';
+  /* v4.7 — 대표 주종 공식 정보 링크는 탭 2 상단 헤더(#recipe-official-ref)로 이동 */
   const buildHTML=`
     <div class="build-card">
       <div class="build-head"><span class="l">HOW TO BUILD · 3 WAYS</span><span class="r">${esc(drink.en)}</span></div>
@@ -281,7 +340,6 @@ function renderResult(r){
       <div class="tabp" data-panel="1">${stepList(drink.home)}</div>
       <div class="tabp" data-panel="2">${stepList(drink.quick)}</div>
       <div class="build-foot"><b>한마디</b> ${esc(drink.sip)}</div>
-      ${refHTML}
     </div>`;
 
   /* --- 「집에서 바로 즐기기」 홈바 추천 (v4.1) --- */
@@ -345,8 +403,8 @@ function renderResult(r){
       <div class="rx-sip" style="margin-top:10px;color:#C9BFAE">${drink.day}</div>
     </div>`;
 
-  /* --- 조립 --- */
-  $('#c-body').innerHTML=`
+  /* --- 조립 (v4.7 — 탭별 분배) --- */
+  $('#c-rx-deep').innerHTML=`
   <div class="paper">
     <div class="k2">사주 명식 · 四柱命式</div>
     <div class="verdict">
@@ -383,25 +441,27 @@ function renderResult(r){
     </div>
 
     <div class="sign-row"><span class="sign-cap">위와 같이 처방합니다</span><div class="seal">주모<br>댕이</div></div>
-  </div>
+  </div>`;
 
-  ${typeof pairingHTML==='function'?pairingHTML(r):''}
-  ${typeof knowledgeHTML==='function'?knowledgeHTML(r):''}
-
-  ${altHTML}
+  $('#c-recipe-body').innerHTML=`
+  ${buildHTML}
 
   ${ingHTML}
 
-  ${buildHTML}
-
   ${shopHubHTML}
 
+  ${altHTML}
+
+  ${typeof knowledgeHTML==='function'?knowledgeHTML(r):''}
+
   ${todoHTML}
+
+  ${typeof pairingHTML==='function'?pairingHTML(r):''}
   `;
 
   /* 숙제 체크 */
   const todayKey=r.dateKey||kstDateKey();
-  $$('.todo',$('#c-body')).forEach(el=>{
+  $$('.todo',$('#c-recipe-body')).forEach(el=>{
     const key=`todo.${todayKey}.${drink.id}.${el.dataset.i}`;
     if(store.get(key)==='1') el.classList.add('done');
     el.addEventListener('click',()=>{
@@ -412,31 +472,39 @@ function renderResult(r){
   });
 
   /* 대안 카드 · 탭 · 구매 클릭 */
-  $$('.alt-card',$('#c-body')).forEach(b=>b.addEventListener('click',()=>switchDrink(b.dataset.alt)));
-  $$('.tab',$('#c-body')).forEach(t=>t.addEventListener('click',()=>selectTab(parseInt(t.dataset.tab,10))));
-  $$('.buy,.buy-xl,.buy-s',$('#c-body')).forEach(a=>a.addEventListener('click',()=>{
+  $$('.alt-card',$('#c-recipe-body')).forEach(b=>b.addEventListener('click',()=>switchDrink(b.dataset.alt)));
+  $$('.tab',$('#c-recipe-body')).forEach(t=>t.addEventListener('click',()=>selectTab(parseInt(t.dataset.tab,10))));
+  $$('.buy,.buy-xl,.buy-s',$('#c-recipe-body')).forEach(a=>a.addEventListener('click',()=>{
     const sub=a.dataset.subid||'unknown';
     MET.inc('ingredient_click',sub);
     blip(660,.025,.12);
   }));
 
-  /* v4.6.3 — 중단 타로 훅 배너 · 대표 주종 공식 정보 링크 */
-  const midHook=$('#btn-tarot-open-mid',$('#c-body'));
-  if(midHook){
-    midHook.addEventListener('click',()=>{
-      resultTrack('cta_jump_tarot_mid');
-      if(typeof tarotOpen==='function') tarotOpen();
-    });
-  }
-  const refLink=$('#recipe-official-ref',$('#c-body'));
-  if(refLink){
+  /* v4.7 — 대표 주종 공식 정보 링크 (탭 2 상단 헤더) */
+  if(refLink && !refLink.dataset.bound){
+    refLink.dataset.bound='1';
     refLink.addEventListener('click',()=>{
       resultTrack('recipe_official_ref_click', { drink_code:String(refLink.dataset.ref||'').slice(0,40) });
       try{ blip(660,.025,.12); }catch(e){}
     });
   }
 
-  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-body')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
+  /* v4.7 — 새 처방이 렌더되면 탭 1부터 · 타로는 새로 뽑도록 초기화 */
+  if(typeof tarotResetForNewResult==='function'){ try{ tarotResetForNewResult(); }catch(e){} }
+  resultTab('rx', { silent:true, scroll:false });
+
+  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
+
+  /* v4.7 — '더 깊이' 접힘을 열 때 오행 막대가 다시 차오르게 */
+  const deepEl=$('#rx-deep');
+  if(deepEl && !deepEl.dataset.bound){
+    deepEl.dataset.bound='1';
+    deepEl.addEventListener('toggle',()=>{
+      if(!deepEl.open) return;
+      $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width='0%'; });
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width=f.dataset.w+'%'; }); }));
+    });
+  }
 
   /* 공유 카드용 이미지 미리 로드 — 저장 버튼이 늦게 뜨지 않게 */
   ['assets/bg-hanok-bar.webp','assets/'+drink.img,'assets/jumodangi-welcome.webp'].forEach(src=>{
@@ -464,7 +532,7 @@ function switchDrink(id){
   buildNarrative(r);
   renderResult(r);
   MET.inc('alt_switch');
-  window.scrollTo({top:0,behavior:'smooth'});
+  resultTab('recipe', { silent:true });
 }
 
 /* ============================================================
@@ -747,23 +815,28 @@ $('#btn-auto').addEventListener('click',()=>{
 $('#btn-mix-back').addEventListener('click',goReMood);
 
 /* SCENE 4 */
-$('#btn-back').addEventListener('click',goReMood);
+const backBtn=$('#btn-back'); if(backBtn) backBtn.addEventListener('click',goReMood);
 $('#btn-redo').addEventListener('click',goReMood);
 
-/* v4.6.3 — 상단 점프 버튼 2종 (GLASS/ABV/SERVE 스펙 바로 아래) */
-function jumpToRecipe(){
-  const zone=$('#recipe-jump'); if(!zone) return;
-  const y=zone.getBoundingClientRect().top + (window.scrollY||window.pageYOffset||0) - 66;
-  window.scrollTo({top:Math.max(0,y), behavior:'smooth'});
+/* v4.7 — 3탭 전환 (기존 v4.6.3 점프 바·중단 타로 훅 배너는 탭 버튼으로 통합) */
+$$('#rtabs .rtab').forEach(b=>b.addEventListener('click',()=>resultTab(b.dataset.tab)));
+const rtabsEl=$('#rtabs');
+if(rtabsEl){
+  rtabsEl.addEventListener('keydown', e=>{
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight' && e.key!=='Home' && e.key!=='End') return;
+    e.preventDefault();
+    const cur=RESULT_TABS.indexOf(currentResultTab);
+    let nx=cur;
+    if(e.key==='ArrowLeft') nx=(cur+RESULT_TABS.length-1)%RESULT_TABS.length;
+    if(e.key==='ArrowRight') nx=(cur+1)%RESULT_TABS.length;
+    if(e.key==='Home') nx=0;
+    if(e.key==='End') nx=RESULT_TABS.length-1;
+    resultTab(RESULT_TABS[nx]);
+    const btn=$('#rtab-btn-'+RESULT_TABS[nx]); if(btn) btn.focus();
+  });
 }
-$('#jump-recipe').addEventListener('click',()=>{
-  resultTrack('cta_jump_recipe');
-  jumpToRecipe();
-});
-$('#jump-tarot-top').addEventListener('click',()=>{
-  resultTrack('cta_jump_tarot_top');
-  if(typeof tarotOpen==='function') tarotOpen();
-});
+const rxMini=$('#rx-mini-card');
+if(rxMini) rxMini.addEventListener('click',()=>resultTab('recipe'));
 let shareFile=null;
 const DEFAULT_MODAL_HINT='이미지를 길게 눌러 저장할 수도 있어요.<br>스토리에 올리고 친구의 오늘 한 잔도 물어봐 주세요.';
 async function showImageModal(cv,filename,hintHTML){

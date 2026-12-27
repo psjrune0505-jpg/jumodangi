@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ---------- 가로 넘침 방지 ---------- */
-html{overflow-x:hidden}
+html{overflow-x:clip}   /* v4.7 — hidden 은 sticky 를 깨뜨려 clip 으로 변경 */
 #v-intro{overflow-x:clip}
 
 /* ---------- 공통 모션 ---------- */
@@ -1129,3 +1129,150 @@ body[data-scene="5"] #embers{opacity:.5}
   box-shadow:inset 0 1px 0 rgba(242,196,109,.14);font-size:14px}
 .th-btn.ghost span{color:var(--gold)}
 .th-btn.ghost:active{filter:none;background:rgba(242,196,109,.14)}
+
+/* ============================================================
+   v4.7 — 결과 3탭 UX 구조 (오늘의 처방 / 레시피·재료 / 타로 심화)
+   상단 스티키 탭 바 · 탭 1 미니 추천 카드 · 탭 2 레시피 헤더 · 탭 3 통합 타로
+   ============================================================ */
+.rtabs{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:35;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 -2px 14px;padding:4px;border-radius:20px;
+  border:1px solid rgba(242,196,109,.34);
+  background:linear-gradient(180deg,rgba(10,20,17,.96),rgba(5,11,9,.97));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 16px 30px -22px #000, inset 0 1px 0 rgba(242,196,109,.14)}
+.rtab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:48px;padding:7px 2px 6px;border:0;border-radius:15px;background:transparent;color:#D3C4A2;
+  font-family:inherit;cursor:pointer;letter-spacing:-.02em;
+  transition:color .25s,background .3s,box-shadow .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+.rtab b{font-size:13.5px;font-weight:800;line-height:1.15;white-space:nowrap;color:inherit}
+.rtab small{font-family:var(--cond);font-size:8px;letter-spacing:.16em;opacity:.68;white-space:nowrap}
+.rtab:active{transform:scale(.98)}
+.rtab.on{color:#1B1408;background:linear-gradient(180deg,#FFE3A6 0%,#F2C46D 45%,#D9A44E 100%);
+  box-shadow:0 10px 22px -12px rgba(242,196,109,.8), inset 0 1px 0 rgba(255,255,255,.55)}
+.rtab.on small{opacity:.78}
+.rtab:focus-visible{outline:2px solid rgba(242,196,109,.8);outline-offset:2px}
+
+.rtab-panel{display:none}
+.rtab-panel.on{display:block;animation:v4Fade .32s ease both}
+
+/* 탭 1 — 히어로 아래 만세력 간격 */
+#rtab-rx .manse-wrap{margin-top:18px}
+#rtab-rx .res-hero{padding-top:2px}
+
+/* 탭 1 — 오늘의 추천 한 잔 미니 카드 (클릭 → 레시피·재료 탭) */
+.rx-mini{width:100%;display:flex;align-items:center;gap:11px;margin-top:4px;padding:11px 12px;border-radius:16px;
+  cursor:pointer;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent;
+  border:1px solid rgba(242,196,109,.42);
+  background:radial-gradient(110% 140% at 0% 0%,rgba(242,196,109,.14),transparent 58%),linear-gradient(168deg,rgba(18,32,27,.94),rgba(6,13,11,.96));
+  box-shadow:0 20px 36px -26px #000, inset 0 1px 0 rgba(242,196,109,.18);
+  transition:transform .2s,border-color .25s}
+.rx-mini:active{transform:scale(.985);border-color:rgba(242,196,109,.74)}
+.rm-th{flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(242,196,109,.62);
+  background:#0b1411;box-shadow:0 0 18px -6px rgba(255,180,90,.6)}
+.rm-th img{width:100%;height:100%;object-fit:cover;display:block}
+.rm-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rm-k{font-size:10px;font-weight:700;color:rgba(242,196,109,.88);letter-spacing:.01em;white-space:nowrap}
+.rm-k small{font-family:var(--cond);font-size:8px;letter-spacing:.16em;color:rgba(242,196,109,.55);margin-left:4px}
+.rm-nm{font-family:var(--round);font-size:19px;line-height:1.22;color:#FCEECF;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-mt{font-size:10.5px;color:#A9B8AE;font-family:var(--cond);letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-go{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:#1B1408;
+  background:linear-gradient(180deg,#FFE0A0,#E2B158);border-radius:999px;padding:7px 10px;white-space:nowrap;
+  box-shadow:0 10px 18px -12px rgba(242,196,109,.9), inset 0 1px 0 rgba(255,255,255,.5)}
+.rm-go b{font-family:var(--sans);font-weight:800}
+
+/* 탭 1 — 처방 카드 저장 안내 */
+.share-dim{margin:-3px 0 2px;text-align:center;font-size:9.5px;line-height:1.45;color:#8A9C92;letter-spacing:-.01em}
+.actions-rx{margin-top:18px}
+
+/* 탭 1 — 더 깊이 (접힘) : 기존 종이 처방전 그대로 */
+.rx-deep{margin-top:18px;border-radius:16px;border:1px solid rgba(242,196,109,.22);overflow:hidden;
+  background:linear-gradient(170deg,rgba(14,26,23,.86),rgba(6,12,10,.92))}
+.rx-deep>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 15px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.rx-deep>summary::-webkit-details-marker{display:none}
+.rx-deep .rd-t{font-size:13px;font-weight:700;color:#EBDCBE;letter-spacing:-.01em;white-space:nowrap}
+.rx-deep summary small{font-family:var(--cond);font-size:8.5px;letter-spacing:.14em;color:rgba(242,196,109,.62);
+  margin-left:auto;white-space:nowrap}
+.rx-deep .rd-chev{font-style:normal;color:var(--gold);font-size:12px;transition:transform .25s;flex:none}
+.rx-deep[open] .rd-chev{transform:rotate(180deg)}
+.rx-deep .paper{margin:2px 8px 12px;border-radius:10px}
+.rx-deep .paper .verdict h3{font-size:22px}
+
+/* 탭 2 — 레시피 헤더 + 공식 협회·브랜드 정보 링크 */
+.rhead{display:flex;align-items:center;gap:11px;margin:2px 0 10px;padding:2px 0}
+.rh-th{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(242,196,109,.62);
+  background:#0b1411;box-shadow:0 0 20px -8px rgba(255,180,90,.7)}
+.rh-th img{width:100%;height:100%;object-fit:cover;display:block}
+.rh-tx{flex:1;min-width:0}
+.rh-en{font-family:var(--cond);font-size:9px;letter-spacing:.2em;color:rgba(242,196,109,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-nm{font-family:var(--round);font-size:22px;line-height:1.18;color:#FCEECF;letter-spacing:.01em;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.rh-mt{font-size:10.5px;color:#A9B8AE;margin-top:2px;font-family:var(--cond);letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-ref{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;max-width:136px;
+  padding:7px 10px;border-radius:14px;text-decoration:none;border:1px solid rgba(242,196,109,.46);
+  background:rgba(242,196,109,.09);color:#F5DBA6;transition:background .2s,border-color .2s}
+.rh-ref[hidden]{display:none}
+.rh-ref:active{background:rgba(242,196,109,.2);border-color:rgba(242,196,109,.7)}
+.rh-ref-t{font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.rh-ref-t i{font-style:normal;color:var(--gold);font-family:var(--sans)}
+.rh-ref-s{font-size:8.5px;line-height:1.25;color:rgba(242,196,109,.74);max-width:118px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rtab-recipe .build-card{margin-top:0}
+#rtab-recipe .partner-note{margin:10px 0 0}
+#rtab-recipe .actions{margin-top:18px}
+
+/* 탭 3 — 통합 타로 : 주제 4칩 한 줄 · 질문 · 9장 그리드 · 하단 2버튼 */
+.tarot-head-tab{display:flex;align-items:center;justify-content:space-between;padding:0 0 10px}
+.tarot-head-tab .tarot-progress{margin-left:auto}
+#tarot-back[hidden]{display:none}
+#rtab-tarot .tarot-topics{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}
+#rtab-tarot .ttopic{align-items:center;gap:4px;padding:9px 1px 8px;border-radius:13px;text-align:center}
+#rtab-tarot .ttopic .em{font-size:18px}
+#rtab-tarot .ttopic .lb{font-size:11.5px;white-space:nowrap;letter-spacing:-.035em}
+#rtab-tarot .ttopic .sb{display:none}
+#rtab-tarot .ttopic .tick{top:4px;right:4px;width:13px;height:13px;font-size:8px}
+#rtab-tarot .ttopic.sel{background:linear-gradient(180deg,#FFE3A6 0%,#F2C46D 45%,#D9A44E 100%);
+  border-color:rgba(255,230,170,.9);box-shadow:0 10px 22px -12px rgba(242,196,109,.85)}
+#rtab-tarot .ttopic.sel::before{opacity:0}
+#rtab-tarot .ttopic.sel .lb{color:#1B1408}
+#rtab-tarot .ttopic.sel .tick{color:#1B1408;background:rgba(255,255,255,.62)}
+#rtab-tarot .tarot-topics.nudge .ttopic:not(.sel){animation:rtabNudge 1.1s ease-in-out infinite}
+@keyframes rtabNudge{0%,100%{box-shadow:0 0 0 0 rgba(242,196,109,0)}50%{box-shadow:0 0 0 3px rgba(242,196,109,.42)}}
+#rtab-tarot .tarot-qbox{margin-top:10px;padding:10px 12px 8px}
+#rtab-tarot .tarot-qbox-compact .tarot-qnote{margin-top:5px;font-size:9px}
+#rtab-tarot #tarot-q{margin-top:6px;padding:9px 11px;font-size:13px}
+#rtab-tarot .tarot-table{margin-top:11px}
+#rtab-tarot .tarot-draw-actions{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:stretch;margin-top:12px}
+#rtab-tarot .tarot-shuffle{padding:11px 12px;font-size:12px;white-space:nowrap}
+#tarot-to-result{margin:0;font-size:14.5px;padding:14px 10px;white-space:nowrap;letter-spacing:-.01em;gap:5px}
+#tarot-to-result[disabled]{opacity:.42}
+#tarot-to-result:not([disabled]){animation:v4PulseGold 2.4s ease-in-out infinite}
+#rtab-tarot .tarot-credit{margin:14px 0 4px}
+
+@media(max-width:370px){
+  .rtab b{font-size:12.5px}
+  .rtab small{font-size:7.5px;letter-spacing:.12em}
+  .rx-deep .rd-t{font-size:12px}
+  .rx-deep summary small{font-size:7.5px}
+  .rh-nm{font-size:20px}
+  .rh-ref{max-width:108px;padding:6px 8px}
+  .rh-ref-t{font-size:9.5px}
+  .rh-ref-s{font-size:8px;max-width:94px}
+  #rtab-tarot .ttopic .lb{font-size:10.8px}
+  #tarot-to-result{font-size:13.5px;padding:13px 8px}
+  #rtab-tarot .tarot-shuffle{padding:10px 9px;font-size:11.5px}
+  .rm-go{font-size:10.5px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rtab-panel.on,#rtab-tarot .tarot-topics.nudge .ttopic:not(.sel),#tarot-to-result:not([disabled]){animation:none!important}
+}
+
+/* v4.7 — sticky 탭 바가 동작하도록 결과 씬의 sceneIn 이 끝나면 transform 기준 상자를 남기지 않는다 */
+#v-card.on{animation-fill-mode:backwards}
+
+/* v4.7 — 재료 수량 줄바꿈 방지 */
+#rtab-recipe .ing-row .q{white-space:nowrap}

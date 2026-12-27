@@ -1,7 +1,7 @@
 /* ============================================================
    주모댕이 v4.0 — UI: 무대 · 사운드 · 사주 입력 · 기분 8칩 + 주관식 · 셰이킹
    ============================================================ */
-const SCENES=['v-intro','v-input','v-mix','v-card','v-tarot'];
+const SCENES=['v-intro','v-input','v-mix','v-card'];   /* v4.7 — 타로 심화는 결과 화면의 3번째 탭 */
 function show(id){
   $$('.scene-view').forEach(v=>v.classList.toggle('on', v.id===id));
   const idx=SCENES.indexOf(id)+1;
