@@ -682,8 +682,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.6">
-<body data-scene="1" data-v="4.6">
+<link rel="stylesheet" href="assets/v4.css?v=4.6.3">
+<body data-scene="1" data-v="4.6.3">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -977,6 +977,12 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <dl class="rx-meta" id="c-meta"></dl>
     </div>
 
+    <!-- v4.6.3 — 점프 버튼 2열 : GLASS/ABV/SERVE 스펙 바로 아래, 종이 처방전 위 -->
+    <div class="jump-bar" id="jump-bar" role="group" aria-label="빠른 이동">
+      <button class="jump-btn primary" id="jump-recipe" type="button">레시피·재료 바로 보기 <span aria-hidden="true">↓</span></button>
+      <button class="jump-btn" id="jump-tarot-top" type="button">타로로 더 깊이 보기 <span aria-hidden="true">→</span></button>
+    </div>
+
     <div id="c-body"></div>
 
     <div class="actions">
@@ -999,7 +1005,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <div class="th-k">SAJU × TAROT · 심화</div>
       <p class="th-copy">사주가 오늘의 날씨라면,<br><b>지금 마음속 답은 타로가 뽑아줘요.</b></p>
       <p class="th-sub">고민 하나 고르고 카드 세 장을 직접 뒤집어 보세요. 오늘 일진과 내 사주에 비춰 읽어드립니다.</p>
-      <button class="th-btn" id="btn-tarot-open" type="button">타로로 더 깊게 보기 <span aria-hidden="true">→</span></button>
+      <button class="th-btn ghost" id="btn-tarot-open" type="button">타로로 더 깊게 보기 <span aria-hidden="true">→</span></button>
     </div>
 
     <div class="foot">
@@ -1104,13 +1110,14 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 <script src="assets/v4-data-knowledge.js?v=4.6"></script>
 <script src="assets/v4-core.js?v=4.6"></script>
 <script src="assets/v4-ui.js?v=4.6"></script>
-<script src="assets/v4-pairing.js?v=4.6"></script>
+<script src="assets/v4-pairing.js?v=4.6.3"></script>
 <script src="assets/v4-knowledge.js?v=4.6"></script>
-<script src="assets/v4-result.js?v=4.6"></script>
+<script src="assets/v4-data-official-refs.js?v=4.6.3"></script>
+<script src="assets/v4-result.js?v=4.6.3"></script>
 <script src="assets/v4-data-tarot.js?v=4.6"></script>
 <script src="assets/v4-data-tarot-minor.js?v=4.6"></script>
 <script src="assets/v4-data-action-rx.js?v=4.6"></script>
-<script src="assets/v4-tarot.js?v=4.6"></script>
+<script src="assets/v4-tarot.js?v=4.6.3"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
