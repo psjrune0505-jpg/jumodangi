@@ -787,9 +787,35 @@ $('#btn-go').addEventListener('click',()=>{
   startMixing();
 });
 $('#btn-again').addEventListener('click',resumeFlow);
-['in-y','in-m','in-d'].forEach(id=>{
-  const el=$('#'+id);
-  el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
+/* v4.7.2 — 생년월일 3칸 : 숫자만 입력 · 자동 포커스 이동 · 빈 칸 Backspace 역이동 */
+[
+  { id:'in-y', next:'in-m', prev:null, len:4 },
+  { id:'in-m', next:'in-d', prev:'in-y', len:2 },
+  { id:'in-d', next:null, prev:'in-m', len:2 }
+].forEach(cfg=>{
+  const el=$('#'+cfg.id);
+  let prevLen=el.value.length;
+  el.addEventListener('focus',()=>{ prevLen=el.value.length; });
+  el.addEventListener('input',()=>{
+    const clean=el.value.replace(/\D/g,'').slice(0,cfg.len);
+    if(clean!==el.value) el.value=clean;
+    const newLen=clean.length;
+    const grew=newLen>prevLen;
+    prevLen=newLen;
+    if(!cfg.next||!grew||newLen<cfg.len) return;
+    const nx=$('#'+cfg.next);
+    if(!nx) return;
+    nx.focus();
+    try{ nx.select(); }catch(e){}
+  });
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ e.preventDefault(); submitBirth(); return; }
+    if((e.key==='Backspace'||e.keyCode===8)&&cfg.prev&&el.value===''){
+      e.preventDefault();
+      const pv=$('#'+cfg.prev);
+      if(pv){ pv.focus(); try{ const n=pv.value.length; pv.setSelectionRange(n,n); }catch(e){} }
+    }
+  });
 });
 $('#in-h').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitBirth(); } });
 
