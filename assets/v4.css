@@ -1276,3 +1276,31 @@ body[data-scene="5"] #embers{opacity:.5}
 
 /* v4.7 — 재료 수량 줄바꿈 방지 */
 #rtab-recipe .ing-row .q{white-space:nowrap}
+
+/* ============================================================
+   v4.7.1 — 세부 사주분석(더 깊이) 기본 펼침 · 바로 위 2열 CTA 바
+   (한옥 바 골드·딥그린 톤 · 모바일 360/390 2열 고정 · 텍스트 잘림 없음)
+   ============================================================ */
+.rx-cta-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.rx-cta-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:0;min-height:58px;padding:11px 8px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:center;
+  color:#F6E7C8;border:1px solid rgba(242,196,109,.46);
+  background:radial-gradient(120% 150% at 0% 0%,rgba(242,196,109,.16),transparent 60%),linear-gradient(168deg,rgba(22,38,33,.94),rgba(6,13,11,.96));
+  box-shadow:0 16px 30px -22px #000, inset 0 1px 0 rgba(242,196,109,.16);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s;
+  -webkit-tap-highlight-color:transparent}
+.rx-cta-btn.tarot{background:radial-gradient(120% 150% at 0% 0%,rgba(90,211,172,.15),transparent 60%),linear-gradient(168deg,rgba(22,38,33,.94),rgba(6,13,11,.96))}
+.rx-cta-btn .rcb-k{font-family:var(--cond);font-size:8.5px;letter-spacing:.16em;color:rgba(242,196,109,.72);line-height:1;white-space:nowrap}
+.rx-cta-btn .rcb-t{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.32;
+  color:#F9EBCF;word-break:keep-all}
+.rx-cta-btn .rcb-t i{font-style:normal;color:var(--gold);font-family:var(--sans);font-weight:800}
+.rx-cta-btn:active{transform:scale(.975);border-color:rgba(242,196,109,.82)}
+.rx-cta-btn:focus-visible{outline:2px solid rgba(242,196,109,.8);outline-offset:2px}
+@media(max-width:370px){
+  .rx-cta-btn{min-height:56px;padding:10px 6px}
+  .rx-cta-btn .rcb-t{font-size:11.5px}
+  .rx-cta-btn .rcb-k{font-size:8px;letter-spacing:.13em}
+}
+@media(prefers-reduced-motion:reduce){
+  .rx-cta-btn{transition:none}
+}

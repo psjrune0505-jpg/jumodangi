@@ -493,18 +493,20 @@ function renderResult(r){
   if(typeof tarotResetForNewResult==='function'){ try{ tarotResetForNewResult(); }catch(e){} }
   resultTab('rx', { silent:true, scroll:false });
 
-  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
-
-  /* v4.7 — '더 깊이' 접힘을 열 때 오행 막대가 다시 차오르게 */
+  /* v4.7.1 — '더 깊이' 세부 사주분석은 기본 펼침(새 처방마다 열어 둠) · 접기/펼치기 토글 유지 */
   const deepEl=$('#rx-deep');
-  if(deepEl && !deepEl.dataset.bound){
-    deepEl.dataset.bound='1';
-    deepEl.addEventListener('toggle',()=>{
-      if(!deepEl.open) return;
-      $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width='0%'; });
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width=f.dataset.w+'%'; }); }));
-    });
+  if(deepEl){
+    deepEl.open=true;
+    if(!deepEl.dataset.bound){
+      deepEl.dataset.bound='1';
+      deepEl.addEventListener('toggle',()=>{
+        if(!deepEl.open) return;
+        $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width='0%'; });
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>{ f.style.width=f.dataset.w+'%'; }); }));
+      });
+    }
   }
+  requestAnimationFrame(()=>setTimeout(()=>{ $$('.fill',$('#c-rx-deep')).forEach(f=>f.style.width=f.dataset.w+'%'); },160));
 
   /* 공유 카드용 이미지 미리 로드 — 저장 버튼이 늦게 뜨지 않게 */
   ['assets/bg-hanok-bar.webp','assets/'+drink.img,'assets/jumodangi-welcome.webp'].forEach(src=>{
@@ -837,6 +839,8 @@ if(rtabsEl){
 }
 const rxMini=$('#rx-mini-card');
 if(rxMini) rxMini.addEventListener('click',()=>resultTab('recipe'));
+/* v4.7.1 — 세부 사주분석 바로 위 2열 CTA (레시피 탭 · 타로 탭) */
+$$('#rx-cta-bar .rx-cta-btn').forEach(b=>b.addEventListener('click',()=>resultTab(b.dataset.goto)));
 let shareFile=null;
 const DEFAULT_MODAL_HINT='이미지를 길게 눌러 저장할 수도 있어요.<br>스토리에 올리고 친구의 오늘 한 잔도 물어봐 주세요.';
 async function showImageModal(cv,filename,hintHTML){

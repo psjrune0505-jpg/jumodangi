@@ -682,8 +682,8 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.7">
-<body data-scene="1" data-v="4.7">
+<link rel="stylesheet" href="assets/v4.css?v=4.7.1">
+<body data-scene="1" data-v="4.7.1">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -1010,8 +1010,20 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <button class="btn-ghost" id="btn-redo" type="button">기분을 바꿔 다시 받기</button>
       </div>
 
-      <!-- 더 깊이 — 세 겹 해설 · 오행 지도 (접힘 · 기존 종이 처방전 그대로 보존) -->
-      <details class="rx-deep" id="rx-deep">
+      <!-- v4.7.1 — 세부 사주분석(더 깊이) 바로 위 2열 CTA 바 -->
+      <div class="rx-cta-bar" id="rx-cta-bar" role="group" aria-label="다음 단계 바로가기">
+        <button class="rx-cta-btn recipe" id="rx-cta-recipe" type="button" data-goto="recipe">
+          <span class="rcb-k">RECIPE · ITEMS</span>
+          <span class="rcb-t">오늘 처방 레시피 보기&nbsp;<i aria-hidden="true">→</i></span>
+        </button>
+        <button class="rx-cta-btn tarot" id="rx-cta-tarot" type="button" data-goto="tarot">
+          <span class="rcb-k">TAROT DEEP</span>
+          <span class="rcb-t">타로로 더 심화 분석하기&nbsp;<i aria-hidden="true">→</i></span>
+        </button>
+      </div>
+
+      <!-- 더 깊이 — 세 겹 해설 · 오행 지도 (v4.7.1 기본 펼침 · 접기 토글 유지 · 기존 종이 처방전 그대로 보존) -->
+      <details class="rx-deep" id="rx-deep" open>
         <summary>
           <span class="rd-t">더 깊이 — 왜 오늘 이 처방인가</span>
           <small>THREE LAYERS · FIVE ELEMENTS</small>
@@ -1130,24 +1142,24 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.7"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.7"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.7"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.7"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.7"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.7"></script>
-<script src="assets/v4-data-pairing.js?v=4.7"></script>
-<script src="assets/v4-data-knowledge.js?v=4.7"></script>
-<script src="assets/v4-core.js?v=4.7"></script>
-<script src="assets/v4-ui.js?v=4.7"></script>
-<script src="assets/v4-pairing.js?v=4.7"></script>
-<script src="assets/v4-knowledge.js?v=4.7"></script>
-<script src="assets/v4-data-official-refs.js?v=4.7"></script>
-<script src="assets/v4-result.js?v=4.7"></script>
-<script src="assets/v4-data-tarot.js?v=4.7"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.7"></script>
-<script src="assets/v4-data-action-rx.js?v=4.7"></script>
-<script src="assets/v4-tarot.js?v=4.7"></script>
+<script src="assets/v4-data-moods.js?v=4.7.1"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.7.1"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.7.1"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.7.1"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.7.1"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.7.1"></script>
+<script src="assets/v4-data-pairing.js?v=4.7.1"></script>
+<script src="assets/v4-data-knowledge.js?v=4.7.1"></script>
+<script src="assets/v4-core.js?v=4.7.1"></script>
+<script src="assets/v4-ui.js?v=4.7.1"></script>
+<script src="assets/v4-pairing.js?v=4.7.1"></script>
+<script src="assets/v4-knowledge.js?v=4.7.1"></script>
+<script src="assets/v4-data-official-refs.js?v=4.7.1"></script>
+<script src="assets/v4-result.js?v=4.7.1"></script>
+<script src="assets/v4-data-tarot.js?v=4.7.1"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.7.1"></script>
+<script src="assets/v4-data-action-rx.js?v=4.7.1"></script>
+<script src="assets/v4-tarot.js?v=4.7.1"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
