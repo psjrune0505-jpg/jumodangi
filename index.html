@@ -682,9 +682,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.9.2">
-<link rel="stylesheet" href="assets/v4-ny2027.css?v=4.9.2">
-<body data-scene="1" data-v="4.9.2">
+<link rel="stylesheet" href="assets/v4.css?v=4.9.3">
+<link rel="stylesheet" href="assets/v4-ny2027.css?v=4.9.3">
+<body data-scene="1" data-v="4.9.3">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -1246,27 +1246,42 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.9.2"></script>
-<script src="assets/v4-data-drinks-f.js?v=4.9.2"></script>
-<script src="assets/v4-data-pairing.js?v=4.9.2"></script>
-<script src="assets/v4-data-knowledge.js?v=4.9.2"></script>
-<script src="assets/v4-core.js?v=4.9.2"></script>
-<script src="assets/v4-ui.js?v=4.9.2"></script>
-<script src="assets/v4-pairing.js?v=4.9.2"></script>
-<script src="assets/v4-knowledge.js?v=4.9.2"></script>
-<script src="assets/v4-data-official-refs.js?v=4.9.2"></script>
-<script src="assets/v4-data-shop.js?v=4.9.2"></script>
-<script src="assets/v4-result.js?v=4.9.2"></script>
-<script src="assets/v4-data-tarot.js?v=4.9.2"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.9.2"></script>
-<script src="assets/v4-data-action-rx.js?v=4.9.2"></script>
-<script src="assets/v4-tarot.js?v=4.9.2"></script>
-<script src="assets/v4-ny2027.js?v=4.9.2"></script>
+<!-- v4.9.3 — 술 등급 도감 모달 (신년운세 · 오늘의 운세 공용) -->
+<div class="liq-modal" id="liq-modal" role="dialog" aria-modal="true" aria-labelledby="liq-modal-title" hidden>
+  <div class="liq-sheet" role="document">
+    <button class="liq-close" id="liq-close" type="button" aria-label="술 등급 도감 닫기">✕</button>
+    <div class="liq-mhead">
+      <span class="liq-mk">LIQUOR RANK · 7 TIERS</span>
+      <h3 id="liq-modal-title">주모댕이 술 등급 도감</h3>
+      <p class="liq-ms">운세 점수를 <b>상위 %</b>로 바꾸고, 구간마다 술 한 잔을 매핑했어요.</p>
+    </div>
+    <div class="liq-mcur" id="liq-mcur"></div>
+    <ol class="liq-list" id="liq-list"></ol>
+    <p class="liq-mfoot">주모댕이 운세 분포 기준 — 신년운세 8,000건·오늘의 운세 8,000건의 실제 점수 분포에서 상위 %를 계산했어요.<br>동점은 같은 순위로 봅니다 · 오락용 콘텐츠입니다</p>
+  </div>
+</div>
+
+<script src="assets/v4-data-moods.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.9.3"></script>
+<script src="assets/v4-data-drinks-f.js?v=4.9.3"></script>
+<script src="assets/v4-data-pairing.js?v=4.9.3"></script>
+<script src="assets/v4-data-knowledge.js?v=4.9.3"></script>
+<script src="assets/v4-core.js?v=4.9.3"></script>
+<script src="assets/v4-ui.js?v=4.9.3"></script>
+<script src="assets/v4-pairing.js?v=4.9.3"></script>
+<script src="assets/v4-knowledge.js?v=4.9.3"></script>
+<script src="assets/v4-data-official-refs.js?v=4.9.3"></script>
+<script src="assets/v4-data-shop.js?v=4.9.3"></script>
+<script src="assets/v4-result.js?v=4.9.3"></script>
+<script src="assets/v4-data-tarot.js?v=4.9.3"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.9.3"></script>
+<script src="assets/v4-data-action-rx.js?v=4.9.3"></script>
+<script src="assets/v4-tarot.js?v=4.9.3"></script>
+<script src="assets/v4-ny2027.js?v=4.9.3"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){

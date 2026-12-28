@@ -509,3 +509,112 @@
   .gauge{width:100px;height:100px}
   .gauge-in b{font-size:27px}
 }
+
+/* ============================================================
+   v4.9.3 — LIQUOR RANK : 운세 상위% · 술 등급 배지 카드 & 도감 모달
+   (신년운세 · 오늘의 운세 총운 게이지 바로 아래 / 7단계 스케일)
+   ============================================================ */
+.lq-card{position:relative;margin-top:12px;padding:11px 12px 10px;border-radius:17px;
+  border:1px solid rgba(212,175,55,.42);
+  background:
+    radial-gradient(120% 110% at 100% 0%,rgba(212,175,55,.16),transparent 58%),
+    linear-gradient(160deg,rgba(21,34,29,.96),rgba(8,14,12,.97));
+  box-shadow:0 20px 38px -26px #000, inset 0 1px 0 rgba(246,226,179,.16);
+  overflow:hidden}
+.lq-card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--lq-accent,#F6E2B3),transparent)}
+.lq-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lq-k{font-family:var(--cond);font-size:8.5px;letter-spacing:.1em;color:rgba(230,196,130,.86);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lq-all{flex:none;border:1px solid rgba(246,226,179,.36);background:rgba(246,226,179,.07);color:#F3DFB8;
+  font-family:var(--sans);font-size:9px;font-weight:700;padding:4px 7px;border-radius:999px;cursor:pointer;
+  letter-spacing:-.01em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.lq-all:active{transform:scale(.97)}
+.lq-main{display:flex;align-items:center;gap:12px;margin-top:8px}
+.lq-photo{position:relative;flex:none;width:90px;height:90px;padding:0;border:0;border-radius:14px;overflow:hidden;
+  background:#0b1411;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 0 1.5px rgba(246,226,179,.5), 0 12px 24px -14px #000}
+.lq-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.lq-grade{position:absolute;left:5px;top:5px;min-width:24px;padding:2px 6px;border-radius:8px;
+  background:linear-gradient(180deg,#F8E7BF,#D4AF37);color:#1B1408;
+  font-family:var(--num);font-weight:700;font-size:12.5px;line-height:1.2;text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.lq-tx{flex:1;min-width:0}
+.lq-pct{font-size:11px;color:#D3C7AD;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.lq-pct b{font-family:var(--num);font-size:22px;font-weight:700;color:#F8E7BF;letter-spacing:-.01em;vertical-align:-1px}
+.lq-rank{font-weight:800;color:#F3DFB8;font-size:12px}
+.lq-name{margin-top:2px;font-family:var(--disp);font-weight:400;font-size:18.5px;line-height:1.22;color:#FBF1DD;
+  letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lq-sub{margin:4px 0 0;font-size:10.4px;line-height:1.48;color:#B9C4BB;word-break:keep-all;text-wrap:balance;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lq-scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
+.lq-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:4px 1px 3px;border-radius:8px;border:1px solid rgba(242,196,109,.16);background:rgba(242,196,109,.05);
+  color:rgba(230,200,150,.6);line-height:1}
+.lq-cell b{font-family:var(--num);font-size:11.5px;font-weight:700}
+.lq-cell small{font-family:var(--cond);font-size:8px;letter-spacing:.02em;opacity:.9}
+.lq-cell.on{border-color:rgba(246,226,179,.92);color:#1B1408;
+  background:linear-gradient(180deg,#F8E7BF 0%,#E0BE63 55%,#C79E3F 100%);
+  box-shadow:0 0 0 1px rgba(246,226,179,.35), 0 8px 18px -10px rgba(242,196,109,.85);
+  transform:translateY(-1px)}
+.lq-foot{margin:7px 0 0;font-size:9.4px;line-height:1.4;color:#95A59B;letter-spacing:-.01em}
+.lq-foot b{color:#F6E2B3;font-weight:800}
+
+/* ---------- 술 등급 도감 모달 ---------- */
+.liq-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(2,6,5,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.liq-modal[hidden]{display:none}
+.liq-sheet{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 13px calc(16px + env(safe-area-inset-bottom,0px));
+  border-radius:22px 22px 0 0;border:1px solid rgba(246,226,179,.34);border-bottom:0;
+  background:
+    radial-gradient(130% 60% at 50% 0%,rgba(212,175,55,.2),transparent 58%),
+    linear-gradient(172deg,#14231e 0%,#0a1411 55%,#050b09 100%);
+  box-shadow:0 -24px 60px -24px #000, inset 0 1px 0 rgba(246,226,179,.28);
+  animation:lqSheetUp .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lqSheetUp{from{transform:translateY(22px);opacity:.4}to{transform:none;opacity:1}}
+.liq-close{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(246,226,179,.3);
+  background:rgba(246,226,179,.07);color:#F3DFB8;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+.liq-mhead{padding-right:40px}
+.liq-mk{font-family:var(--cond);font-size:9px;letter-spacing:.24em;color:rgba(230,196,130,.82)}
+.liq-mhead h3{margin:3px 0 0;font-family:var(--disp);font-weight:400;font-size:22px;line-height:1.2;color:#F8E7BF;letter-spacing:-.01em}
+.liq-ms{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:#A9B7AE}
+.liq-ms b{color:#F6E2B3}
+.liq-mcur{margin-top:10px}
+.lq-mcur-in{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:13px;
+  border:1px solid rgba(246,226,179,.42);
+  background:linear-gradient(160deg,rgba(44,35,17,.92),rgba(10,18,15,.95))}
+.lq-mcur-in img{flex:none;width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid rgba(246,226,179,.4)}
+.lq-mcur-tx span{display:block;font-family:var(--cond);font-size:8.5px;letter-spacing:.14em;color:rgba(230,196,130,.82)}
+.lq-mcur-tx b{display:block;margin-top:2px;font-family:var(--disp);font-weight:400;font-size:14.5px;color:#F8E7BF;letter-spacing:-.005em}
+.liq-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.lq-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:9px;
+  padding:6px 9px 6px 6px;border-radius:13px;border:1px solid rgba(242,196,109,.15);
+  background:linear-gradient(160deg,rgba(16,28,24,.86),rgba(7,13,11,.92))}
+.lq-row.on{border-color:rgba(246,226,179,.72);
+  background:linear-gradient(160deg,rgba(46,37,17,.94),rgba(12,20,16,.96));
+  box-shadow:0 10px 24px -18px rgba(242,196,109,.9), inset 0 0 0 1px rgba(246,226,179,.22)}
+.lq-rimg{display:block;width:52px;height:52px;border-radius:11px;overflow:hidden;border:1px solid rgba(246,226,179,.26)}
+.lq-rimg img{display:block;width:100%;height:100%;object-fit:cover}
+.lq-rtx{min-width:0}
+.lq-rname{display:flex;align-items:center;gap:5px;font-family:var(--disp);font-weight:400;font-size:14px;line-height:1.15;color:#FBF1DD;letter-spacing:-.005em}
+.lq-rgrade{flex:none;min-width:18px;padding:1.5px 4px;border-radius:6px;background:linear-gradient(180deg,#F8E7BF,#D4AF37);
+  color:#1B1408;font-family:var(--num);font-weight:700;font-size:10px;line-height:1.2;text-align:center}
+.lq-me{flex:none;font-style:normal;font-family:var(--sans);font-size:7.5px;font-weight:800;padding:2px 5px;border-radius:999px;
+  background:rgba(242,196,109,.18);color:#F6E2B3;border:1px solid rgba(246,226,179,.5);white-space:nowrap}
+.lq-rsub{margin-top:3px;font-size:9.4px;line-height:1.34;color:#A9B7AE;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lq-rr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap}
+.lq-rr b{font-size:9.6px;font-weight:800;color:#F3DFB8}
+.lq-rr small{font-family:var(--cond);font-size:7.4px;letter-spacing:.06em;line-height:1.15;color:rgba(230,196,130,.56);max-width:76px;white-space:normal}
+.liq-mfoot{margin:10px 0 0;font-size:8.8px;line-height:1.5;color:#7F9088;text-align:center}
+body.liq-lock{overflow:hidden}
+@media(max-width:370px){
+  .lq-k{letter-spacing:.04em}
+  .lq-photo{width:80px;height:80px}
+  .lq-pct b{font-size:19px}
+  .lq-name{font-size:16.5px}
+  .lq-row{grid-template-columns:46px minmax(0,1fr) auto;gap:7px}
+  .lq-rimg{width:46px;height:46px}
+  .lq-rname{font-size:12.8px}
+}

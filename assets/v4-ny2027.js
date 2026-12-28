@@ -739,6 +739,119 @@ function nySamjaeHTML(sj) {
   </div>`;
 }
 
+/* ============================================================
+   v4.9.3 — 운세 상위% · 고급술 등급 매핑 (LIQUOR RANK)
+   상위 %는 앱의 실제 점수 분포(신년운세 8,000건 · 오늘의 운세 8,000건,
+   서로 다른 생년월일·날짜 무작위 추출)에서 중간순위(mid-rank)로 계산했다.
+   ============================================================ */
+const LIQ_TIERS = [
+  { id: 'sp', rank: 'S+', limit: 1, name: '로마네 꽁띠 DRC', en: 'ROMANÉE-CONTI · GRAND CRU', range: '상위 1% 이내',
+    sub: '전설의 한 병 — 돔 페리뇽보다 더 귀하고 더 비싼, 세상에서 가장 비싼 와인', accent: '#E9A7BC',
+    img: 'assets/tier-splus.webp', alt: '로마네 꽁띠 DRC를 닮은 와인 한 병과 버건디 잔' },
+  { id: 's', rank: 'S', limit: 4, name: '돔 페리뇽 빈티지', en: 'DOM PÉRIGNON VINTAGE', range: '상위 4% 이내',
+    sub: '샴페인의 왕관 — 열어야 할 이유가 생긴 해', accent: '#F3D98E',
+    img: 'assets/tier-s.webp', alt: '돔 페리뇽 빈티지를 닮은 샴페인 한 병과 샴페인 잔' },
+  { id: 'a', rank: 'A', limit: 10, name: '발렌타인 30년산', en: 'BALLANTINE’S 30 YEARS', range: '상위 10% 이내',
+    sub: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 해', accent: '#E5A45B',
+    img: 'assets/tier-a.webp', alt: '30년 숙성 위스키를 닮은 한 병과 온더락 잔' },
+  { id: 'b', rank: 'B', limit: 25, name: '글렌피딕 15년', en: 'GLENFIDDICH 15 YEARS', range: '상위 25% 이내',
+    sub: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게', accent: '#D7A06B',
+    img: 'assets/tier-b.webp', alt: '싱글몰트 위스키를 닮은 한 병과 테이스팅 잔' },
+  { id: 'c', rank: 'C', limit: 50, name: '클래식 진토닉', en: 'CLASSIC GIN & TONIC', range: '상위 50% 이내',
+    sub: '산뜻하고 무난한 한 잔 — 어느 자리에나 어울리는 해', accent: '#B8D3C4',
+    img: 'assets/tier-c.webp', alt: '라임과 로즈메리를 얹은 클래식 진토닉 한 잔' },
+  { id: 'd', rank: 'D', limit: 75, name: '시원한 생맥주 500cc', en: 'DRAFT BEER · 500CC', range: '상위 75% 이내',
+    sub: '잠시 숨 고르는 날 — 여유 있게 흘려보내면 되는 해', accent: '#E0BE63',
+    img: 'assets/tier-d.webp', alt: '하얀 거품이 가득한 생맥주 한 잔' },
+  { id: 'e', rank: 'E', limit: 90, name: '초록병 소주 한 잔', en: 'SOJU · ONE SHOT', range: '상위 90% 이내',
+    sub: '액운 털어내는 리셋의 밤 — 한 잔 기울이고 내일을 새로', accent: '#8CCB9B',
+    img: 'assets/tier-e.webp', alt: '초록병 소주 한 병과 소주잔' }
+];
+/* 점수 → 상위 % (mid-rank · 반올림). 표본: 신년운세 8,000건 · 오늘의 운세 8,000건 */
+const LIQ_PCT_NY = {35:100,36:100,37:100,38:100,39:100,40:100,41:100,42:100,43:100,44:100,45:100,46:100,47:100,48:100,49:100,50:100,51:100,52:100,53:100,54:100,55:100,56:100,57:100,58:100,59:100,60:99,61:99,62:97,63:93,64:87,65:79,66:68,67:56,68:43,69:32,70:21,71:14,72:8,73:4,74:2,75:1,76:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1,84:1,85:1,86:1,87:1,88:1,89:1,90:1,91:1,92:1,93:1,94:1,95:1,96:1,97:1,98:1,99:1,100:1};
+const LIQ_PCT_DAY = {35:100,36:100,37:100,38:100,39:100,40:100,41:100,42:100,43:100,44:100,45:100,46:100,47:100,48:100,49:100,50:100,51:100,52:100,53:100,54:100,55:100,56:99,57:98,58:95,59:91,60:86,61:82,62:79,63:74,64:65,65:53,66:40,67:27,68:17,69:9,70:4,71:2,72:1,73:1,74:1,75:1,76:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1,84:1,85:1,86:1,87:1,88:1,89:1,90:1,91:1,92:1,93:1,94:1,95:1,96:1,97:1,98:1,99:1,100:1};
+
+function liqPercentile(score, mode) {
+  const tb = (mode === 'day') ? LIQ_PCT_DAY : LIQ_PCT_NY;
+  const s = Math.max(0, Math.min(100, Math.round(+score || 0)));
+  return tb[s] || 100;
+}
+function liqTierOfPct(pct) {
+  for (let i = 0; i < LIQ_TIERS.length; i++) if (pct <= LIQ_TIERS[i].limit) return LIQ_TIERS[i];
+  return LIQ_TIERS[LIQ_TIERS.length - 1];
+}
+function liqRank(score, mode) {
+  const m = (mode === 'day') ? 'day' : 'ny';
+  const sc = Math.round(+score || 0);
+  const pct = liqPercentile(sc, m);
+  return { mode: m, score: sc, pct, tier: liqTierOfPct(pct) };
+}
+
+/* 총운 게이지 바로 아래 — 상위% · 술 등급 배지 카드 */
+function liqCardHTML(score, mode) {
+  const r = liqRank(score, mode), t = r.tier, idx = LIQ_TIERS.indexOf(t);
+  const isDay = r.mode === 'day';
+  const cells = LIQ_TIERS.map((x, i) => `<span class="lq-cell${i === idx ? ' on' : ''}"${i === idx ? ' aria-current="true"' : ''}><b>${x.rank}</b><small>${x.limit}%</small></span>`).join('');
+  return `<section class="lq-card" data-liq-mode="${r.mode}" data-liq-tier="${t.id}" data-liq-score="${r.score}" style="--lq-accent:${t.accent}" aria-label="운세 순위 — 상위 ${r.pct}% · ${t.rank}등급 ${esc(t.name)}">
+    <div class="lq-head">
+      <span class="lq-k">LIQUOR RANK · 주모댕이 운세 분포 기준</span>
+      <button class="lq-all" type="button" data-liq-open>전 등급 도감 보기 →</button>
+    </div>
+    <div class="lq-main">
+      <button class="lq-photo" type="button" data-liq-open aria-label="전 등급 도감 보기 — ${esc(t.name)}">
+        <img src="${t.img}" alt="${esc(t.alt)}" width="92" height="92" loading="lazy" decoding="async">
+        <span class="lq-grade" aria-hidden="true">${t.rank}</span>
+      </button>
+      <div class="lq-tx">
+        <div class="lq-pct">상위 <b>${r.pct}%</b> · <span class="lq-rank">${t.rank}등급</span></div>
+        <div class="lq-name">${esc(t.name)}</div>
+        <p class="lq-sub">${esc(t.sub)}</p>
+      </div>
+    </div>
+    <div class="lq-scale" role="img" aria-label="술 등급 7단계 중 내 위치 — ${t.rank}등급 (${esc(t.range)})">${cells}</div>
+    <p class="lq-foot">${isDay ? '오늘 총운' : '2027 총운'} <b>${r.score}점</b>은 상위 <b>${r.pct}%</b> · 100명 중 <b>${r.pct}위</b>${t.id === 'e' ? ' (하위 10% 포함)' : ''}</p>
+  </section>`;
+}
+
+/* ---------- 술 등급 도감 모달 (신년운세 · 오늘의 운세 공용) ---------- */
+const LIQ = { cur: null, opener: null };
+function liqFillModal() {
+  const cur = LIQ.cur, box = $('#liq-mcur'), list = $('#liq-list');
+  if (!cur || !box || !list) return;
+  const idx = LIQ_TIERS.indexOf(cur.tier);
+  box.innerHTML = `<div class="lq-mcur-in" style="--lq-accent:${cur.tier.accent}">
+    <img src="${cur.tier.img}" alt="" width="46" height="46">
+    <div class="lq-mcur-tx"><span>${cur.mode === 'day' ? '오늘의 운세' : '2027 신년운세'} · 내 등급</span>
+    <b>상위 ${cur.pct}% · ${cur.tier.rank}등급 · ${esc(cur.tier.name)}</b></div>
+  </div>`;
+  list.innerHTML = LIQ_TIERS.map((t, i) => `<li class="lq-row${i === idx ? ' on' : ''}" style="--lq-accent:${t.accent}"${i === idx ? ' aria-current="true"' : ''}>
+      <span class="lq-rimg"><img src="${t.img}" alt="${esc(t.alt)}" width="56" height="56" loading="lazy" decoding="async"></span>
+      <span class="lq-rtx">
+        <span class="lq-rname"><span class="lq-rgrade">${t.rank}</span>${esc(t.name)}${i === idx ? '<em class="lq-me">내 등급</em>' : ''}</span>
+        <span class="lq-rsub">${esc(t.sub)}</span>
+      </span>
+      <span class="lq-rr"><b>${esc(t.range)}</b><small>${t.id === 'e' ? '하위 10% 포함' : esc(t.en)}</small></span>
+    </li>`).join('');
+}
+function liqOpenModal(rank, opener) {
+  const m = $('#liq-modal'); if (!m) return;
+  if (rank) LIQ.cur = rank;
+  if (!LIQ.cur) return;
+  LIQ.opener = opener || document.activeElement;
+  liqFillModal();
+  m.hidden = false;
+  document.body.classList.add('liq-lock');
+  const c = $('#liq-close'); if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  try { nyTrack('liq_rank_open', { mode: LIQ.cur.mode, tier: LIQ.cur.tier.id, pct: LIQ.cur.pct }); } catch (e) {}
+}
+function liqCloseModal() {
+  const m = $('#liq-modal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  document.body.classList.remove('liq-lock');
+  const op = LIQ.opener;
+  if (op && typeof op.focus === 'function') { try { op.focus({ preventScroll: true }); } catch (e) {} }
+}
+
 /* ---------- 오늘의 운세 — 총운 게이지 · 4분야 점수 · 실전 풀이 ---------- */
 const NY_DAY_TEXT = {
   money: {
@@ -847,6 +960,7 @@ function nyDayFortuneHTML(r, f) {
         <p class="fd-sub">${esc(f.sub)}</p>
       </div>
     </div>
+    ${liqCardHTML(f.total, 'day')}
     <div class="fd-areas">${rows}</div>
     <div class="fd-elem">
       <div class="fd-subh"><span>내 사주 오행 분포</span><small>FIVE ELEMENTS · ${f.elDist.total}글자 기준</small></div>
@@ -928,6 +1042,7 @@ function nyResultHTML(res) {
           <p class="ny-score-sub">5개 분야 평균 <b>${res.scores.total}점</b> · ${esc(res.tgName)}(${res.tg.hanja}) · ${esc(res.yearRel.kw)}의 해</p>
         </div>
       </div>
+      ${liqCardHTML(res.scores.total, 'ny')}
       <div class="ny-ov" role="group" aria-label="2027 5분야 점수 요약">${ovHTML}</div>
 
       <div class="ny-yearstrip" aria-label="2027 정미년 구성">
@@ -1304,7 +1419,7 @@ async function makeNyCard() {
     tx(title, M + 44, y, F(400, 26, '"Black Han Sans"'), '#F8EBD2', 'left');
     tx(en, W - M, y - 2, F(400, 16, '"Barlow Condensed"'), 'rgba(230,196,130,.72)', 'right', 3);
     hair(y + 13, M, W - M);
-    return y + 36;
+    return y + 32;
   }
 
   /* 헤더 */
@@ -1315,10 +1430,41 @@ async function makeNyCard() {
   tx('붉은 양의 해 · 나만의 한 해 처방', W / 2, 198, F(400, 22, 'Pretendard'), 'rgba(240,232,214,.92)');
   hair(222, 140, W - 140);
 
-  /* ① 총운 */
-  let y = 260;
-  tx(res.tgName + '(' + res.tg.hanja + ') · 2027 총운 ' + res.scores.total + '점', W / 2, y, F(700, 20, 'Pretendard'), 'rgba(230,196,130,.96)');
-  y += 48;
+  /* ① 총운 — v4.9.3 술 등급 배지 밴드 + 7단계 미니 스케일 */
+  const lr = liqRank(res.scores.total, 'ny'), lt = lr.tier, ltIdx = LIQ_TIERS.indexOf(lt);
+  const tierImg = await loadImg(lt.img);
+  const BY = 232, BH = 88, BX = M, BW = W - M * 2;
+  nyRoundRect(c, BX, BY, BW, BH, 20);
+  c.fillStyle = 'rgba(242,196,109,.09)'; c.fill();
+  c.strokeStyle = 'rgba(246,226,179,.5)'; c.lineWidth = 1.8; c.stroke();
+  /* 등급 사진 (브랜드 로고 없는 무라벨 병·잔) */
+  const px = BX + 12, py = BY + 10, ps = 68;
+  c.save(); nyRoundRect(c, px, py, ps, ps, 14); c.clip();
+  if (tierImg) drawCover(c, tierImg, px, py, ps, ps); else { c.fillStyle = '#0b1512'; c.fillRect(px, py, ps, ps); }
+  c.restore();
+  nyRoundRect(c, px, py, ps, ps, 14); c.strokeStyle = 'rgba(246,226,179,.72)'; c.lineWidth = 1.8; c.stroke();
+  nyRoundRect(c, px + 4, py + 4, Math.max(34, lt.rank.length * 11 + 14), 22, 7); c.fillStyle = '#D4AF37'; c.fill();
+  tx(lt.rank, px + 4 + Math.max(34, lt.rank.length * 11 + 14) / 2, py + 20, F(700, 15, '"Bodoni Moda"'), '#1B1408');
+  const txX = px + ps + 18, txMax = BW - 110;
+  tx(res.tgName + '(' + res.tg.hanja + ') · 2027 총운 ' + res.scores.total + '점 · 주모댕이 운세 분포 기준', txX, BY + 23, F(600, 14, 'Pretendard'), 'rgba(230,196,130,.9)', 'left', 0, txMax);
+  const mainTxt = '상위 ' + lr.pct + '% · ' + lt.rank + '등급 · ' + lt.name;
+  let ms = 26; c.font = F(400, ms, '"Black Han Sans"');
+  while (c.measureText(mainTxt).width > txMax && ms > 17) { ms -= 1; c.font = F(400, ms, '"Black Han Sans"'); }
+  let tgMain = c.createLinearGradient(0, BY + 30, 0, BY + 62);
+  tgMain.addColorStop(0, '#F8E7BF'); tgMain.addColorStop(.55, '#E5C574'); tgMain.addColorStop(1, '#C79E3F');
+  tx(mainTxt, txX, BY + 55, F(400, ms, '"Black Han Sans"'), tgMain, 'left', 0, txMax);
+  tx(lt.sub, txX, BY + 77, F(400, 15.5, 'Pretendard'), 'rgba(232,222,204,.94)', 'left', 0, txMax);
+  /* 7단계 미니 스케일 — 내 등급을 금색으로 점등 */
+  const SY = BY + BH + 8, SH = 22, SG = 6, SW = (BW - SG * 6) / 7;
+  LIQ_TIERS.forEach((t, i) => {
+    const sx = BX + i * (SW + SG), on = i === ltIdx;
+    nyRoundRect(c, sx, SY, SW, SH, 7);
+    c.fillStyle = on ? '#D4AF37' : 'rgba(242,196,109,.07)'; c.fill();
+    c.strokeStyle = on ? 'rgba(246,226,179,.95)' : 'rgba(242,196,109,.22)'; c.lineWidth = on ? 1.8 : 1.2; c.stroke();
+    tx(t.rank, sx + 14, SY + 16, F(700, 14, '"Bodoni Moda"'), on ? '#1B1408' : 'rgba(230,200,150,.72)', 'left');
+    tx(t.limit + '%', sx + SW - 10, SY + 16, F(600, 12, '"Barlow Condensed"'), on ? '#1B1408' : 'rgba(230,200,150,.55)', 'right', 0.5);
+  });
+  let y = SY + SH + 22 + 38;
   let hs = 44;
   c.font = F(400, hs, '"Black Han Sans"');
   let hlines = wrapLines(c, res.tg.headline, 900);
@@ -1347,7 +1493,7 @@ async function makeNyCard() {
 
   /* 한 줄 요약 (최대 2줄) */
   const ol = wrapped(res.oneLine, W / 2, y, F(400, 19.5, 'Pretendard'), 'rgba(232,222,204,.94)', 900, 26, 2);
-  y = ol.endY + 38;
+  y = ol.endY + 30;
 
   /* ② 사분기 흐름 */
   y = secHead(1, '2027 사분기 에너지 흐름', 'QUARTER FLOW', y);
@@ -1355,7 +1501,7 @@ async function makeNyCard() {
   res.quarters.forEach(q => {
     c.font = F(400, 18.5, 'Pretendard');
     const pl = wrapLines(c, q.point, 830).slice(0, 2);
-    const rowH = 10 + 26 + pl.length * 22 + 7;
+    const rowH = 8 + 26 + pl.length * 22 + 5;
     nyRoundRect(c, M, y, W - M * 2, rowH, 15);
     c.fillStyle = 'rgba(242,196,109,.055)'; c.fill();
     c.strokeStyle = 'rgba(242,196,109,.2)'; c.lineWidth = 1.4; c.stroke();
@@ -1367,18 +1513,18 @@ async function makeNyCard() {
     tx(q.title, M + 72, y + 28, F(700, 21, 'Pretendard'), '#FBF1DD', 'left');
     tx(q.phase + ' · ' + q.months, W - M - 16, y + 27, F(600, 16, 'Pretendard'), 'rgba(230,196,130,.86)', 'right');
     pl.forEach((ln, i) => tx(ln, M + 72, y + 54 + i * 22, F(400, 18.5, 'Pretendard'), 'rgba(200,210,202,.95)', 'left'));
-    y += rowH + 7;
+    y += rowH + 6;
   });
 
   /* ③ 5분야 DO / WATCH */
-  y += 28;
+  y += 22;
   y = secHead(2, '분야별 운세 · DO / WATCH', 'SCORE · DO · WATCH', y);
   y -= 6;
   res.areas.forEach(a => {
     c.font = F(400, 16.5, 'Pretendard');
     const dl = wrapLines(c, a.do, 850).slice(0, 2);
     const wl = wrapLines(c, a.watch, 850).slice(0, 2);
-    const rowH = 8 + 22 + dl.length * 20 + wl.length * 20 + 8;
+    const rowH = 6 + 22 + dl.length * 20 + wl.length * 20 + 6;
     nyRoundRect(c, M, y, W - M * 2, rowH, 14);
     c.fillStyle = a.focus ? 'rgba(212,175,55,.11)' : 'rgba(242,196,109,.045)'; c.fill();
     c.strokeStyle = a.focus ? 'rgba(246,226,179,.55)' : 'rgba(242,196,109,.18)'; c.lineWidth = 1.4; c.stroke();
@@ -1390,15 +1536,15 @@ async function makeNyCard() {
     ly += dl.length * 20;
     tx('WATCH', M + 18, ly, F(700, 14, 'Pretendard'), '#E7906F', 'left');
     wl.forEach((ln, i) => tx(ln, M + 92, ly + i * 20, F(400, 16.5, 'Pretendard'), 'rgba(215,195,184,.95)', 'left'));
-    y += rowH + 7;
+    y += rowH + 6;
   });
 
   /* ④ 행운의 한 잔 */
-  y += 28;
+  y += 22;
   y = secHead(3, '2027 행운의 한 잔', 'LUCKY POUR 2027', y);
   y -= 6;
   const nw = wrapped(res.cardNeed, W / 2, y + 14, F(400, 18.5, 'Pretendard'), 'rgba(205,214,206,.95)', 900, 25, 2);
-  y = nw.endY + 24;
+  y = nw.endY + 18;
 
   const cw2 = (W - M * 2 - 20) / 2;
   [[res.drinkAlc, 'ALCOHOL · 19+', alcImg, false], [res.drinkNa, 'NON-ALCOHOL', naImg, true]].forEach(([d, kindLabel, img, isNa], i) => {
@@ -1484,6 +1630,21 @@ async function nySaveCard() {
       window.renderResult = wrapped;
     }
   } catch (e) {}
+
+  /* v4.9.3 — 술 등급 도감 모달 (신년운세·오늘의 운세 공용) */
+  const lqModal = $('#liq-modal');
+  if (lqModal) {
+    document.addEventListener('click', e => {
+      const op = e.target.closest('[data-liq-open]');
+      if (op) {
+        const card = op.closest('.lq-card');
+        if (card) liqOpenModal(liqRank(+card.dataset.liqScore, card.dataset.liqMode), op);
+        return;
+      }
+      if (e.target === lqModal || e.target.closest('#liq-close')) liqCloseModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lqModal.hidden) liqCloseModal(); });
+  }
 
   /* 오늘의 운세 리포트 — '행운의 한 잔' 링크 → 레시피 탭 */
   const fbox = $('#c-fortune');
