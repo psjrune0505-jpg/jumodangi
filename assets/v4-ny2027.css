@@ -49,8 +49,8 @@
   }
 }
 
-/* ---------- 랜딩 상단 특별 이벤트 배너 ---------- */
-.ny-banner{position:relative;display:block;width:100%;margin:14px 0 0;padding:15px 66px 14px 16px;border-radius:17px;
+/* ---------- 랜딩 상단 특별 이벤트 배너 (v4.9.1 텍스트·폰트 강조 업그레이드) ---------- */
+.ny-banner{position:relative;display:block;width:100%;margin:14px 0 0;padding:15px 68px 15px 17px;border-radius:17px;
   text-align:left;cursor:pointer;font-family:inherit;overflow:hidden;
   border:1px solid rgba(212,175,55,.5);
   background:
@@ -62,23 +62,36 @@
 .ny-banner::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(246,226,179,.85) 30%,rgba(212,175,55,.45) 70%,transparent)}
 .ny-banner:active{transform:scale(.985);border-color:rgba(246,226,179,.82)}
-.ny-banner .nyb-seal{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
-  display:grid;place-items:center;font-family:var(--brand);font-size:22px;color:#F6E2B3;
-  border:1px solid rgba(212,175,55,.65);
-  background:radial-gradient(circle at 50% 30%, rgba(199,67,47,.58), rgba(70,22,18,.88) 72%);
-  box-shadow:0 0 18px -6px rgba(212,175,55,.6), inset 0 0 12px rgba(246,226,179,.16)}
-.ny-banner .nyb-k{position:relative;display:block;font-family:var(--cond);font-size:9.5px;letter-spacing:.24em;color:rgba(230,196,130,.92)}
-.ny-banner .nyb-t{position:relative;display:block;margin-top:3px;font-family:var(--disp);font-size:19.5px;line-height:1.28;
-  color:#E5C574;letter-spacing:.005em;word-break:keep-all}
-.ny-banner .nyb-t em{font-style:normal;color:#E7906F}
-.ny-banner .nyb-s{position:relative;display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;color:#D7CBB4;letter-spacing:-.01em}
-.ny-banner .nyb-s i{font-style:normal;color:#E5C574}
+/* 未 씰 — 이중 골드 링 + 은은한 입체감 (네온/글로우 없음) */
+.ny-banner .nyb-seal{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--brand);font-size:23px;color:#F8E7BF;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  border:1px solid rgba(232,198,132,.82);
+  background:radial-gradient(circle at 36% 26%, rgba(228,96,68,.66), rgba(128,37,29,.92) 48%, rgba(52,16,13,.97) 100%);
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,238,204,.3), inset 0 -6px 12px rgba(0,0,0,.38),
+    0 0 0 3px rgba(18,11,9,.6), 0 0 0 4px rgba(212,175,55,.4)}
+.ny-banner .nyb-seal::after{content:'';position:absolute;inset:4px;border-radius:50%;
+  border:1px solid rgba(246,226,179,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);pointer-events:none}
+/* 상단 키커 — SPECIAL EVENT 골드 필 배지 + 2027 丁未年 新年運勢 */
+.ny-banner .nyb-k{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.ny-banner .nyb-pill{display:inline-flex;align-items:center;padding:4px 8px 3px 9px;border-radius:999px;
+  font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.18em;line-height:1;color:#241608;
+  background:linear-gradient(180deg,#FCEFCC 0%,#EFD18C 48%,#CBA04A 100%);
+  box-shadow:0 2px 7px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.55)}
+.ny-banner .nyb-kt{font-family:var(--serif);font-size:11px;font-weight:700;letter-spacing:.07em;line-height:1.1;color:#F0D9A6}
+/* 메인 타이틀 — Pretendard 900 · 화이트→샴페인 골드 / 코랄·버밀리온 포인트 */
+.ny-banner .nyb-t{position:relative;display:block;margin-top:5px;font-family:var(--sans);font-weight:900;font-size:21px;line-height:1.24;
+  letter-spacing:-.02em;color:#F2D27E;word-break:keep-all}
+.ny-banner .nyb-t em{font-style:normal;font-weight:900;margin-left:1px;color:#F0855E}
+.ny-banner .nyb-s{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.8px;font-weight:600;
+  color:#E7DBC4;letter-spacing:-.01em;word-break:keep-all}
+.ny-banner .nyb-s i{font-style:normal;color:#EBCB84;font-weight:700}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .ny-banner .nyb-t{
-    background-image:linear-gradient(180deg,#F8E7BF 0%,#E5C574 46%,#B8913B 100%);
+  .ny-banner .nyb-t{filter:drop-shadow(0 2px 7px rgba(0,0,0,.55))}
+  .ny-banner .nyb-t1{color:#F2D27E;
+    background-image:linear-gradient(180deg,#FFFBF0 0%,#F9E7BC 38%,#E6C26C 74%,#C99B3F 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .ny-banner .nyb-t em{
-    background-image:linear-gradient(180deg,#FFD9C2 0%,#E7906F 55%,#C05B45 100%);
+  .ny-banner .nyb-t em{color:#F0855E;
+    background-image:linear-gradient(180deg,#FFE7D2 0%,#FFAD86 36%,#F27E58 68%,#CB5440 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 }
 
@@ -284,8 +297,12 @@
 
 @media(max-width:370px){
   .ny-banner{padding:14px 60px 13px 14px}
-  .ny-banner .nyb-t{font-size:18px}
-  .ny-banner .nyb-seal{width:40px;height:40px;font-size:19px;right:13px}
+  .ny-banner .nyb-k{gap:4px 6px}
+  .ny-banner .nyb-pill{font-size:9px;padding:3.5px 7px 2.5px 8px;letter-spacing:.16em}
+  .ny-banner .nyb-kt{font-size:10px;letter-spacing:.05em}
+  .ny-banner .nyb-t{font-size:18.5px;letter-spacing:-.03em}
+  .ny-banner .nyb-s{font-size:11px}
+  .ny-banner .nyb-seal{width:44px;height:44px;font-size:20px;right:12px}
   .ny-title{font-size:23.5px}
   .ny-headline{font-size:24px}
   .ny-sec-h h3{font-size:15.5px}
@@ -294,6 +311,13 @@
   .ny-drink .nm{font-size:19px}
   .ny-tarot-cta .t{font-size:12.5px}
   .ny-actions button{font-size:11.5px}
+}
+@media(max-width:335px){
+  .ny-banner{padding:13px 54px 12px 13px}
+  .ny-banner .nyb-kt{font-size:9.5px;letter-spacing:.03em}
+  .ny-banner .nyb-t{font-size:16.5px;letter-spacing:-.035em}
+  .ny-banner .nyb-s{font-size:10.2px}
+  .ny-banner .nyb-seal{width:40px;height:40px;font-size:18px;right:10px}
 }
 @media(prefers-reduced-motion:reduce){
   .ny-step.on{animation:none!important}
