@@ -682,8 +682,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.8.1">
-<body data-scene="1" data-v="4.8.1">
+<link rel="stylesheet" href="assets/v4.css?v=4.9">
+<link rel="stylesheet" href="assets/v4-ny2027.css?v=4.9">
+<body data-scene="1" data-v="4.9">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -728,6 +729,14 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         <div class="arch"><img src="assets/jumodangi-welcome.webp" alt="한복 조끼와 갓을 쓴 바텐더 백구 주모댕이" width="640" height="960" fetchpriority="high"></div>
       </div>
     </div>
+
+    <!-- v4.9 · 2027 정미년 신년운세 특별 이벤트 진입 배너 (오늘의 기분 섹션 밖 · 랜딩 상단) -->
+    <button class="ny-banner" id="ny-banner" type="button" aria-label="2027 정미년 신년운세 특별 이벤트 열기">
+      <span class="nyb-seal" aria-hidden="true">未</span>
+      <span class="nyb-k">SPECIAL EVENT · 2027 丁未年 新年運勢</span>
+      <span class="nyb-t">2027 신년운세 <em>붉은 양의 해</em></span>
+      <span class="nyb-s">내 사주 × 정미년, 나만의 한 해 처방 열기 <i aria-hidden="true">→</i></span>
+    </button>
 
     <div class="dialogue" id="s1-dialogue" role="button" tabindex="0" aria-label="주모댕이 대사 — 탭하여 계속">
       <div class="d-name">주모댕이 <span>BARTENDER · 조주기능사</span></div>
@@ -966,6 +975,15 @@ select.dsel option{background:#0c1715;color:#f4ead6}
     <!-- ══════════ TAB 1 : 오늘의 처방 ══════════ -->
     <div class="rtab-panel on" id="rtab-rx" role="tabpanel" aria-labelledby="rtab-btn-rx" data-tab="rx">
 
+      <!-- v4.9 · 2027 신년운세에서 이어 볼 때의 컨텍스트 바 -->
+      <div class="ny-ctx-bar" id="ny-ctx-rx" hidden>
+        <div class="nycb-tx">
+          <span class="nycb-k">🎊 2027 정미년 신년운세에서 이어 보기</span>
+          <span class="nycb-s" id="ny-ctx-rx-s">행운의 한 잔 · 오늘의 처방 화면</span>
+        </div>
+        <button class="nycb-back" type="button" data-ny-back>← 신년운세 결과로</button>
+      </div>
+
       <div class="res-hero">
         <div class="res-kicker">오늘 기운에 곁들이는 한 잔 <small>· 술이 아니어도 좋아요</small></div>
         <div id="c-date">—</div>
@@ -985,6 +1003,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
       <!-- 오늘의 일진 × 내 일주 미니 블록 (v4.3) -->
       <div id="c-day" class="day-wrap" aria-label="오늘의 일진과 내 일주"></div>
+
+      <!-- v4.9.1 — 오늘의 운세 리포트 : 총운 게이지 · 4분야 점수 · 오행 분포 · 행운 요소 -->
+      <div id="c-fortune" class="fortune-wrap" aria-label="오늘의 운세 리포트" hidden></div>
 
       <!-- 오늘의 행동 처방 (v4.6) — 결론 · DO 2 · WATCH 1 · RHYTHM -->
       <div id="c-action-rx" class="srx-wrap" aria-label="오늘의 행동 처방"></div>
@@ -1022,6 +1043,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
         </button>
       </div>
 
+      <!-- v4.9 · 결과 화면의 가벼운 신년운세 진입 배지 (오늘의 기분 칩 섹션 밖) -->
+      <button class="ny-entry-badge" id="ny-badge-rx" type="button" aria-label="2027 정미년 신년운세 열기">🎊 2027 신년운세 — 붉은 양의 해, 나만의 한 해 처방 <i aria-hidden="true">→</i></button>
+
       <!-- 더 깊이 — 세 겹 해설 · 오행 지도 (v4.7.1 기본 펼침 · 접기 토글 유지 · 기존 종이 처방전 그대로 보존) -->
       <details class="rx-deep" id="rx-deep" open>
         <summary>
@@ -1042,6 +1066,15 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
     <!-- ══════════ TAB 2 : 레시피·재료 ══════════ -->
     <div class="rtab-panel" id="rtab-recipe" role="tabpanel" aria-labelledby="rtab-btn-recipe" data-tab="recipe">
+
+      <!-- v4.9 · 2027 신년운세 행운의 한 잔 → 레시피 연결 컨텍스트 바 -->
+      <div class="ny-ctx-bar" id="ny-ctx-recipe" hidden>
+        <div class="nycb-tx">
+          <span class="nycb-k">🎊 2027 정미년 신년운세 · 행운의 한 잔 레시피</span>
+          <span class="nycb-s" id="ny-ctx-recipe-s">행운의 한 잔 — 레시피·재료·글래스·전통주 정보</span>
+        </div>
+        <button class="nycb-back" type="button" data-ny-back>← 신년운세 결과로</button>
+      </div>
 
       <!-- 추천 한 잔 상세 헤더 + 공식 협회·브랜드 정보 링크 (52/68) -->
       <div class="rhead" id="r-recipe-head">
@@ -1068,6 +1101,14 @@ select.dsel option{background:#0c1715;color:#f4ead6}
 
     <!-- ══════════ TAB 3 : 타로 심화 ══════════ -->
     <div class="rtab-panel" id="rtab-tarot" role="tabpanel" aria-labelledby="rtab-btn-tarot" data-tab="tarot">
+      <!-- v4.9 · 2027 신년운세 → 타로 심화 퍼널 컨텍스트 배지 -->
+      <div class="ny-ctx-bar" id="ny-ctx-tarot" hidden>
+        <div class="nycb-tx">
+          <span class="nycb-k">🎊 2027 정미년 신년운세 심화 리딩</span>
+          <span class="nycb-s" id="ny-ctx-tarot-s">생년월일·집중 분야 자동 연동</span>
+        </div>
+        <button class="nycb-back" type="button" data-ny-back>← 신년운세 결과로</button>
+      </div>
       <div class="tarot-head tarot-head-tab">
         <button class="nav-back" id="tarot-back" type="button" hidden>← 카드 다시 보기</button>
         <div class="tarot-progress" aria-hidden="true"><i class="on"></i><i></i><span id="tarot-progress-label">01 / 02</span></div>
@@ -1106,6 +1147,69 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       </div>
     </div>
   </section>
+
+  <!-- ================= SCENE 5 : 2027 정미년 신년운세 특별 이벤트 (v4.9) ================= -->
+  <section class="scene-view" id="v-ny2027" aria-label="2027 정미년 신년운세 특별 이벤트">
+    <div class="scene-head">
+      <button class="nav-back" id="ny-back-main" type="button">← 오늘의 사주로 돌아가기</button>
+      <div class="ny-head-mark">SPECIAL · 2027 丁未年</div>
+    </div>
+
+    <!-- STEP 1 : 전용 입력 화면 (오늘의 기분 없음!) -->
+    <div class="ny-step on" id="ny-step-input">
+      <div class="ny-hero">
+        <p class="kicker">SPECIAL EVENT · 2027 丁未年 新年運勢</p>
+        <h2 class="ny-title">2027 정미년,<br><em>붉은 양의 해</em> 나만의 한 해 처방</h2>
+        <p class="ny-lead">오늘의 기분은 묻지 않아요. 태어난 날과 <b>2027 정미년(丁未年)</b>의 기운이 만나는 지점에서, 한 해의 흐름과 분기별 행동 처방, 행운의 한 잔까지 풀어 드립니다.</p>
+        <div class="ny-rule"></div>
+      </div>
+
+      <div class="glass-card ny-card">
+        <div class="card-k">STEP 1 · 2027 신년운세 풀이</div>
+
+        <div class="flabel2"><span class="dot"></span>생년월일 <span class="opt">타고난 기운을 읽는 데 씁니다</span></div>
+        <div class="date-row">
+          <input class="din y" id="ny-in-y" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="next" placeholder="1999" aria-label="태어난 해">
+          <span class="dunit">년</span>
+          <input class="din m" id="ny-in-m" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="next" placeholder="01" aria-label="태어난 달">
+          <span class="dunit">월</span>
+          <input class="din d" id="ny-in-d" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" placeholder="01" aria-label="태어난 날">
+          <span class="dunit">일</span>
+        </div>
+
+        <div class="flabel2"><span class="dot"></span>태어난 시간 <span class="opt">선택 · 모르면 넘어가도 됩니다</span></div>
+        <select class="dsel" id="ny-in-h" aria-label="태어난 시간">
+          <option value="">모름 · 태어난 시간 없이 봅니다</option>
+          <option value="0">자시 · 23:00–01:00</option>
+          <option value="1">축시 · 01:00–03:00</option>
+          <option value="2">인시 · 03:00–05:00</option>
+          <option value="3">묘시 · 05:00–07:00</option>
+          <option value="4">진시 · 07:00–09:00</option>
+          <option value="5">사시 · 09:00–11:00</option>
+          <option value="6">오시 · 11:00–13:00</option>
+          <option value="7">미시 · 13:00–15:00</option>
+          <option value="8">신시 · 15:00–17:00</option>
+          <option value="9">유시 · 17:00–19:00</option>
+          <option value="10">술시 · 19:00–21:00</option>
+          <option value="11">해시 · 21:00–23:00</option>
+        </select>
+
+        <div class="flabel2"><span class="dot"></span>집중해서 볼 운세 분야 <span class="opt">하나만 골라 주세요</span></div>
+        <div class="ny-focus" id="ny-focus-grid" role="group" aria-label="2027 신년운세 집중 분야 선택"></div>
+
+        <button class="btn-go ny-go" id="ny-submit" type="button">2027 정미년 운세 풀이 열기 →</button>
+        <div class="slip-foot" id="ny-foot">참고용 간이 만세력 · 입춘 2027-02-04 10:46 KST 기준 · 오락용 콘텐츠</div>
+      </div>
+
+      <p class="ny-note">2027년은 입춘(2027-02-04 10:46 KST)부터 정미년(丁未年 · 붉은 양의 해)으로 봅니다.<br>참고용 간이 만세력(절입일 매월 4~8일 근사값) 기준 · 결과는 오락용 콘텐츠입니다.</p>
+      <p class="legal-top">오락용 콘텐츠입니다 · 만 19세 이상 · 지나친 음주는 건강에 해롭습니다</p>
+    </div>
+
+    <!-- STEP 2 : 결과 화면 -->
+    <div class="ny-step" id="ny-step-result">
+      <div id="ny-result"></div>
+    </div>
+  </section>
 </main>
 
 <!-- 공유 모달 -->
@@ -1142,26 +1246,27 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.8.1"></script>
-<script src="assets/v4-data-drinks-f.js?v=4.8.1"></script>
-<script src="assets/v4-data-pairing.js?v=4.8.1"></script>
-<script src="assets/v4-data-knowledge.js?v=4.8.1"></script>
-<script src="assets/v4-core.js?v=4.8.1"></script>
-<script src="assets/v4-ui.js?v=4.8.1"></script>
-<script src="assets/v4-pairing.js?v=4.8.1"></script>
-<script src="assets/v4-knowledge.js?v=4.8.1"></script>
-<script src="assets/v4-data-official-refs.js?v=4.8.1"></script>
-<script src="assets/v4-data-shop.js?v=4.8.1"></script>
-<script src="assets/v4-result.js?v=4.8.1"></script>
-<script src="assets/v4-data-tarot.js?v=4.8.1"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.8.1"></script>
-<script src="assets/v4-data-action-rx.js?v=4.8.1"></script>
-<script src="assets/v4-tarot.js?v=4.8.1"></script>
+<script src="assets/v4-data-moods.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.9"></script>
+<script src="assets/v4-data-drinks-f.js?v=4.9"></script>
+<script src="assets/v4-data-pairing.js?v=4.9"></script>
+<script src="assets/v4-data-knowledge.js?v=4.9"></script>
+<script src="assets/v4-core.js?v=4.9"></script>
+<script src="assets/v4-ui.js?v=4.9"></script>
+<script src="assets/v4-pairing.js?v=4.9"></script>
+<script src="assets/v4-knowledge.js?v=4.9"></script>
+<script src="assets/v4-data-official-refs.js?v=4.9"></script>
+<script src="assets/v4-data-shop.js?v=4.9"></script>
+<script src="assets/v4-result.js?v=4.9"></script>
+<script src="assets/v4-data-tarot.js?v=4.9"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.9"></script>
+<script src="assets/v4-data-action-rx.js?v=4.9"></script>
+<script src="assets/v4-tarot.js?v=4.9"></script>
+<script src="assets/v4-ny2027.js?v=4.9"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
