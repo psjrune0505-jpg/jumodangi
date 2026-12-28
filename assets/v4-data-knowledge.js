@@ -79,7 +79,10 @@ const HOMEBAR = {
   'gosori-fizz':['shaker','jigger','soda','iceball','lemonjuice'],
   /* v4.8.1 추가 2종 */
   'solsongju-tonic':['highballglass','iceball','driedorange','jigger','nuts'],
-  'mogwa-ginger-toddy':['honey','cinnamon','jigger','driedorange','nuts']
+  'mogwa-ginger-toddy':['honey','cinnamon','jigger','driedorange','nuts'],
+  /* v4.9.6 추가 2종 */
+  'yuja-toddy':['jigger','driedorange','cinnamon','nuts','lemon'],
+  'omija-spritz':['wineopener','vacuump','driedorange','nuts','jigger']
 };
 
 /* ============================================================
