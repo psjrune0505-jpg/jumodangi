@@ -684,9 +684,9 @@ function nyGaugeHTML(score, label, idSuffix) {
   return `<div class="gauge" role="img" aria-label="${esc(label || '총운')} ${score}점 (100점 만점)">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#F6E2B3"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#A67C2E"/>
+        <stop offset="0" stop-color="#FFF8EA"/><stop offset=".5" stop-color="#F5E6C4"/><stop offset="1" stop-color="#E4C578"/>
       </linearGradient></defs>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(242,196,109,.16)" stroke-width="10"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="10"/>
       <circle cx="60" cy="60" r="52" fill="none" stroke="url(#${gid})" stroke-width="10" stroke-linecap="round"
         stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 60 60)"/>
     </svg>
@@ -745,28 +745,38 @@ function nySamjaeHTML(sj) {
    서로 다른 생년월일·날짜 무작위 추출)에서 중간순위(mid-rank)로 계산했다.
    ============================================================ */
 const LIQ_TIERS = [
+  /* v4.9.4 — subNy: 2027 신년운세('해') · subDay: 오늘의 운세('날') — 모드별 문구 분리 */
   { id: 'sp', rank: 'S+', limit: 1, name: '로마네 꽁띠 DRC', en: 'ROMANÉE-CONTI · GRAND CRU', range: '상위 1% 이내',
-    sub: '전설의 한 병 — 돔 페리뇽보다 더 귀하고 비싼, 세상에서 가장 비싼 와인', accent: '#E9A7BC',
+    subNy: '전설의 한 병 — 돔 페리뇽보다 더 귀한, 세상에서 가장 비싼 와인이 빛나는 해',
+    subDay: '전설의 한 병 — 돔 페리뇽보다 더 귀한, 세상에서 가장 비싼 와인이 빛나는 날', accent: '#F0B4C8',
     img: 'assets/tier-splus.webp', alt: '로마네 꽁띠 DRC를 닮은 와인 한 병과 버건디 잔' },
   { id: 's', rank: 'S', limit: 4, name: '돔 페리뇽 빈티지', en: 'DOM PÉRIGNON VINTAGE', range: '상위 4% 이내',
-    sub: '샴페인의 왕관 — 열어야 할 이유가 생긴 해', accent: '#F3D98E',
+    subNy: '샴페인의 왕관 — 열어야 할 이유가 생긴 해',
+    subDay: '샴페인의 왕관 — 열어야 할 이유가 생긴 날', accent: '#F7E1A6',
     img: 'assets/tier-s.webp', alt: '돔 페리뇽 빈티지를 닮은 샴페인 한 병과 샴페인 잔' },
   { id: 'a', rank: 'A', limit: 10, name: '발렌타인 30년산', en: 'BALLANTINE’S 30 YEARS', range: '상위 10% 이내',
-    sub: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 해', accent: '#E5A45B',
+    subNy: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 해',
+    subDay: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 날', accent: '#F0BE88',
     img: 'assets/tier-a.webp', alt: '30년 숙성 위스키를 닮은 한 병과 온더락 잔' },
   { id: 'b', rank: 'B', limit: 25, name: '글렌피딕 15년', en: 'GLENFIDDICH 15 YEARS', range: '상위 25% 이내',
-    sub: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게', accent: '#D7A06B',
+    subNy: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게 흐르는 해',
+    subDay: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게 흐르는 날', accent: '#E5BE95',
     img: 'assets/tier-b.webp', alt: '싱글몰트 위스키를 닮은 한 병과 테이스팅 잔' },
   { id: 'c', rank: 'C', limit: 50, name: '클래식 진토닉', en: 'CLASSIC GIN & TONIC', range: '상위 50% 이내',
-    sub: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 해', accent: '#B8D3C4',
+    subNy: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 해',
+    subDay: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 날', accent: '#C9E6D8',
     img: 'assets/tier-c.webp', alt: '라임과 로즈메리를 얹은 클래식 진토닉 한 잔' },
   { id: 'd', rank: 'D', limit: 75, name: '시원한 생맥주 500cc', en: 'DRAFT BEER · 500CC', range: '상위 75% 이내',
-    sub: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 해', accent: '#E0BE63',
+    subNy: '잠시 숨 고르는 해 — 여유롭게 흘려보내면 되는 해',
+    subDay: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 날', accent: '#F0D68C',
     img: 'assets/tier-d.webp', alt: '하얀 거품이 가득한 생맥주 한 잔' },
   { id: 'e', rank: 'E', limit: 90, name: '초록병 소주 한 잔', en: 'SOJU · ONE SHOT', range: '상위 90% 이내',
-    sub: '액운 털어내는 리셋의 밤 — 한 잔 기울이고 내일을 새로', accent: '#8CCB9B',
+    subNy: '액운 털어내는 리셋의 해 — 한 잔 기울이고 새해를 새로',
+    subDay: '액운 털어내는 리셋의 날 — 한 잔 기울이고 내일을 새로', accent: '#A9E6BF',
     img: 'assets/tier-e.webp', alt: '초록병 소주 한 병과 소주잔' }
 ];
+/* 모드별 술 등급 한 줄 카피 — 신년운세는 '해', 오늘의 운세는 '날' */
+function liqSub(t, mode) { return (mode === 'day' ? t.subDay : t.subNy) || t.subNy || t.subDay || ''; }
 /* 점수 → 상위 % (mid-rank · 반올림). 표본: 신년운세 8,000건 · 오늘의 운세 8,000건 */
 const LIQ_PCT_NY = {35:100,36:100,37:100,38:100,39:100,40:100,41:100,42:100,43:100,44:100,45:100,46:100,47:100,48:100,49:100,50:100,51:100,52:100,53:100,54:100,55:100,56:100,57:100,58:100,59:100,60:99,61:99,62:97,63:93,64:87,65:79,66:68,67:56,68:43,69:32,70:21,71:14,72:8,73:4,74:2,75:1,76:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1,84:1,85:1,86:1,87:1,88:1,89:1,90:1,91:1,92:1,93:1,94:1,95:1,96:1,97:1,98:1,99:1,100:1};
 const LIQ_PCT_DAY = {35:100,36:100,37:100,38:100,39:100,40:100,41:100,42:100,43:100,44:100,45:100,46:100,47:100,48:100,49:100,50:100,51:100,52:100,53:100,54:100,55:100,56:99,57:98,58:95,59:91,60:86,61:82,62:79,63:74,64:65,65:53,66:40,67:27,68:17,69:9,70:4,71:2,72:1,73:1,74:1,75:1,76:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1,84:1,85:1,86:1,87:1,88:1,89:1,90:1,91:1,92:1,93:1,94:1,95:1,96:1,97:1,98:1,99:1,100:1};
@@ -805,7 +815,7 @@ function liqCardHTML(score, mode) {
       <div class="lq-tx">
         <div class="lq-pct">상위 <b>${r.pct}%</b> · <span class="lq-rank">${t.rank}등급</span></div>
         <div class="lq-name">${esc(t.name)}</div>
-        <p class="lq-sub">${esc(t.sub)}</p>
+        <p class="lq-sub">${esc(liqSub(t, r.mode))}</p>
       </div>
     </div>
     <div class="lq-scale" role="img" aria-label="술 등급 7단계 중 내 위치 — ${t.rank}등급 (${esc(t.range)})">${cells}</div>
@@ -828,7 +838,7 @@ function liqFillModal() {
       <span class="lq-rimg"><img src="${t.img}" alt="${esc(t.alt)}" width="56" height="56" loading="lazy" decoding="async"></span>
       <span class="lq-rtx">
         <span class="lq-rname"><span class="lq-rgrade">${t.rank}</span>${esc(t.name)}${i === idx ? '<em class="lq-me">내 등급</em>' : ''}</span>
-        <span class="lq-rsub">${esc(t.sub)}</span>
+        <span class="lq-rsub">${esc(liqSub(t, cur.mode))}</span>
       </span>
       <span class="lq-rr"><b>${esc(t.range)}</b><small>${t.id === 'e' ? '하위 10% 포함' : esc(t.en)}</small></span>
     </li>`).join('');
@@ -945,7 +955,7 @@ function nyDayFortune(r) {
 
 function nyDayFortuneHTML(r, f) {
   const ed = nyElemHTML(f.elDist);
-  const rows = f.areas.map(a => `<div class="fd-area ${a.tier}">
+  const rows = f.areas.map(a => `<div class="fd-area ${a.tier}" data-key="${a.key}">
     <div class="fd-a-top"><span class="fd-a-lb"><i aria-hidden="true">${a.em}</i>${esc(a.label)}</span><b class="fd-a-num">${a.score}<small>점</small></b></div>
     <div class="fd-a-bar" role="img" aria-label="${esc(a.label)} ${a.score}점 (100점 만점)"><i style="width:${a.score}%"></i></div>
     <p class="fd-a-tx">${esc(a.text)}</p>
@@ -1018,7 +1028,7 @@ function nyResultHTML(res) {
 
   /* 빠른 5분야 점수 오버뷰 (원래 순서 유지) */
   const ovHTML = NY_AREA_ORDER.map(k => res.areas.find(a => a.key === k)).filter(Boolean).map(a => `
-    <div class="ny-ov-row${a.focus ? ' is-focus' : ''}">
+    <div class="ny-ov-row${a.focus ? ' is-focus' : ''}" data-area="${a.key}">
       <span class="ny-ov-lb">${a.em} ${esc(a.label)}</span>
       <span class="ny-ov-bar"><i style="width:${a.score}%"></i></span>
       <b class="ny-ov-num">${a.score}</b>
@@ -1046,8 +1056,8 @@ function nyResultHTML(res) {
       <div class="ny-ov" role="group" aria-label="2027 5분야 점수 요약">${ovHTML}</div>
 
       <div class="ny-yearstrip" aria-label="2027 정미년 구성">
-        <div class="ny-ycell"><div class="k">2027 천간</div><div class="v" style="color:#E7906F">丁 · 정(화)</div><div class="s">촛불 같은 불</div></div>
-        <div class="ny-ycell"><div class="k">2027 지지</div><div class="v" style="color:#D9B98A">未 · 미(토)</div><div class="s">양(羊)의 해</div></div>
+        <div class="ny-ycell"><div class="k">2027 천간</div><div class="v" style="color:#FFA58C">丁 · 정(화)</div><div class="s">촛불 같은 불</div></div>
+        <div class="ny-ycell"><div class="k">2027 지지</div><div class="v" style="color:#F0C98F">未 · 미(토)</div><div class="s">양(羊)의 해</div></div>
         <div class="ny-ycell"><div class="k">입춘</div><div class="v">02.04</div><div class="s">2027 10:46 KST</div></div>
       </div>
     </section>
@@ -1343,7 +1353,13 @@ function nyRoundRect(c, x, y, w, h, r) {
 
 async function makeNyCard() {
   const res = NY.result; if (!res) return null;
-  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  try {
+    await Promise.all([
+      document.fonts.load('700 24px Inter'), document.fonts.load('600 16px Inter'),
+      document.fonts.load('800 30px Pretendard'), document.fonts.load('400 18px Pretendard')
+    ]);
+    await document.fonts.ready;
+  } catch (e) {}
   const W = 1080, H = 1920, M = 64;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
@@ -1362,13 +1378,13 @@ async function makeNyCard() {
   g.addColorStop(.72, 'rgba(4,9,8,.93)'); g.addColorStop(1, 'rgba(3,7,6,.97)');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   let rg = c.createRadialGradient(W / 2, 520, 60, W / 2, 520, 640);
-  rg.addColorStop(0, 'rgba(212,175,55,.18)'); rg.addColorStop(.6, 'rgba(212,175,55,.04)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  rg.addColorStop(0, 'rgba(245,230,196,.11)'); rg.addColorStop(.6, 'rgba(245,230,196,.03)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = rg; c.fillRect(0, 0, W, H);
 
-  /* 금선 프레임 (여백 38px 프레임, 콘텐츠 여백 64px+) */
-  c.strokeStyle = 'rgba(246,226,179,.5)'; c.lineWidth = 2.6; c.strokeRect(38, 38, W - 76, H - 76);
-  c.strokeStyle = 'rgba(212,175,55,.18)'; c.lineWidth = 1.4; c.strokeRect(56, 56, W - 112, H - 112);
-  c.strokeStyle = 'rgba(246,226,179,.82)'; c.lineWidth = 4;
+  /* 압지 프레임 (여백 38px 프레임, 콘텐츠 여백 64px+) */
+  c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2.4; c.strokeRect(38, 38, W - 76, H - 76);
+  c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1.4; c.strokeRect(56, 56, W - 112, H - 112);
+  c.strokeStyle = 'rgba(245,230,196,.85)'; c.lineWidth = 4;
   [[38, 38, 1, 1], [W - 38, 38, -1, 1], [38, H - 38, 1, -1], [W - 38, H - 38, -1, -1]].forEach(([x, y, sx, sy]) => {
     c.beginPath(); c.moveTo(x, y + sy * 44); c.lineTo(x, y); c.lineTo(x + sx * 44, y); c.stroke();
   });
@@ -1406,28 +1422,28 @@ async function makeNyCard() {
     return { n: use.length, endY: y + (use.length - 1) * lineH };
   }
   function hair(y, x1, x2) {
-    c.strokeStyle = 'rgba(246,226,179,.24)'; c.lineWidth = 1.2;
+    c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1.2;
     c.beginPath(); c.moveTo(x1 || 120, y); c.lineTo(x2 || W - 120, y); c.stroke();
   }
   function circleNo(n, cx, cy) {
     c.beginPath(); c.arc(cx, cy, 14, 0, Math.PI * 2);
-    c.fillStyle = 'rgba(212,175,55,.95)'; c.fill();
-    tx(String(n), cx, cy + 6, F(700, 17, 'Pretendard'), '#1B1408');
+    c.fillStyle = '#F0D68C'; c.fill();
+    tx(String(n), cx, cy + 6, F(700, 17, 'Inter'), '#221A0C');
   }
   function secHead(no, title, en, y) {
     circleNo(no, M + 16, y - 8);
-    tx(title, M + 44, y, F(400, 26, '"Black Han Sans"'), '#F8EBD2', 'left');
-    tx(en, W - M, y - 2, F(400, 16, '"Barlow Condensed"'), 'rgba(230,196,130,.72)', 'right', 3);
+    tx(title, M + 44, y, F(800, 26, 'Pretendard'), '#F8F5EE', 'left');
+    tx(en, W - M, y - 2, F(600, 15, 'Inter'), 'rgba(242,239,232,.52)', 'right', 2.4);
     hair(y + 13, M, W - M);
     return y + 32;
   }
 
   /* 헤더 */
-  tx('SIMYA HANOK BAR · SPECIAL EVENT', W / 2, 96, F(400, 20, '"Barlow Condensed"'), 'rgba(242,196,109,.86)', 'center', 6);
+  tx('SIMYA HANOK BAR · SPECIAL EVENT', W / 2, 96, F(600, 19, 'Inter'), 'rgba(245,230,196,.86)', 'center', 5);
   let tg = c.createLinearGradient(0, 106, 0, 170);
-  tg.addColorStop(0, '#F8E7BF'); tg.addColorStop(.42, '#E5C574'); tg.addColorStop(.78, '#D4AF37'); tg.addColorStop(1, '#B8913B');
-  tx('2027 丁未年 신년운세', W / 2, 162, F(400, 56, '"Black Han Sans"'), tg, 'center', 0, 900);
-  tx('붉은 양의 해 · 나만의 한 해 처방', W / 2, 198, F(400, 22, 'Pretendard'), 'rgba(240,232,214,.92)');
+  tg.addColorStop(0, '#FFFFFF'); tg.addColorStop(.42, '#FBF1DC'); tg.addColorStop(.78, '#F5E6C4'); tg.addColorStop(1, '#E4C578');
+  tx('2027 丁未年 신년운세', W / 2, 162, F(800, 52, 'Pretendard'), tg, 'center', 0, 920);
+  tx('붉은 양의 해 · 나만의 한 해 처방', W / 2, 198, F(400, 22, 'Pretendard'), 'rgba(242,239,232,.86)');
   hair(222, 140, W - 140);
 
   /* ① 총운 — v4.9.3 술 등급 배지 밴드 + 7단계 미니 스케일 */
@@ -1435,42 +1451,42 @@ async function makeNyCard() {
   const tierImg = await loadImg(lt.img);
   const BY = 232, BH = 88, BX = M, BW = W - M * 2;
   nyRoundRect(c, BX, BY, BW, BH, 20);
-  c.fillStyle = 'rgba(242,196,109,.09)'; c.fill();
-  c.strokeStyle = 'rgba(246,226,179,.5)'; c.lineWidth = 1.8; c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.045)'; c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1.8; c.stroke();
   /* 등급 사진 (브랜드 로고 없는 무라벨 병·잔) */
   const px = BX + 12, py = BY + 10, ps = 68;
   c.save(); nyRoundRect(c, px, py, ps, ps, 14); c.clip();
   if (tierImg) drawCover(c, tierImg, px, py, ps, ps); else { c.fillStyle = '#0b1512'; c.fillRect(px, py, ps, ps); }
   c.restore();
-  nyRoundRect(c, px, py, ps, ps, 14); c.strokeStyle = 'rgba(246,226,179,.72)'; c.lineWidth = 1.8; c.stroke();
-  nyRoundRect(c, px + 4, py + 4, Math.max(34, lt.rank.length * 11 + 14), 22, 7); c.fillStyle = '#D4AF37'; c.fill();
-  tx(lt.rank, px + 4 + Math.max(34, lt.rank.length * 11 + 14) / 2, py + 20, F(700, 15, '"Bodoni Moda"'), '#1B1408');
+  nyRoundRect(c, px, py, ps, ps, 14); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.8; c.stroke();
+  nyRoundRect(c, px + 4, py + 4, Math.max(34, lt.rank.length * 11 + 14), 22, 7); c.fillStyle = '#F0D68C'; c.fill();
+  tx(lt.rank, px + 4 + Math.max(34, lt.rank.length * 11 + 14) / 2, py + 20, F(700, 15, 'Inter'), '#221A0C');
   const txX = px + ps + 18, txMax = BW - 110;
-  tx(res.tgName + '(' + res.tg.hanja + ') · 2027 총운 ' + res.scores.total + '점 · 주모댕이 운세 분포 기준', txX, BY + 23, F(600, 14, 'Pretendard'), 'rgba(230,196,130,.9)', 'left', 0, txMax);
+  tx(res.tgName + '(' + res.tg.hanja + ') · 2027 총운 ' + res.scores.total + '점 · 주모댕이 운세 분포 기준', txX, BY + 23, F(600, 14.5, 'Inter, Pretendard'), 'rgba(245,230,196,.85)', 'left', 0, txMax);
   const mainTxt = '상위 ' + lr.pct + '% · ' + lt.rank + '등급 · ' + lt.name;
-  let ms = 26; c.font = F(400, ms, '"Black Han Sans"');
-  while (c.measureText(mainTxt).width > txMax && ms > 17) { ms -= 1; c.font = F(400, ms, '"Black Han Sans"'); }
+  let ms = 25; c.font = F(800, ms, 'Pretendard');
+  while (c.measureText(mainTxt).width > txMax && ms > 17) { ms -= 1; c.font = F(800, ms, 'Pretendard'); }
   let tgMain = c.createLinearGradient(0, BY + 30, 0, BY + 62);
-  tgMain.addColorStop(0, '#F8E7BF'); tgMain.addColorStop(.55, '#E5C574'); tgMain.addColorStop(1, '#C79E3F');
-  tx(mainTxt, txX, BY + 55, F(400, ms, '"Black Han Sans"'), tgMain, 'left', 0, txMax);
-  tx(lt.sub, txX, BY + 77, F(400, 15.5, 'Pretendard'), 'rgba(232,222,204,.94)', 'left', 0, txMax);
-  /* 7단계 미니 스케일 — 내 등급을 금색으로 점등 */
+  tgMain.addColorStop(0, '#FFFFFF'); tgMain.addColorStop(.55, '#F5E6C4'); tgMain.addColorStop(1, '#E4C578');
+  tx(mainTxt, txX, BY + 55, F(800, ms, 'Pretendard'), tgMain, 'left', 0, txMax);
+  tx(liqSub(lt, 'ny'), txX, BY + 77, F(400, 15.5, 'Pretendard'), 'rgba(242,239,232,.86)', 'left', 0, txMax);
+  /* 7단계 미니 스케일 — 내 등급을 샴페인으로 점등 */
   const SY = BY + BH + 8, SH = 22, SG = 6, SW = (BW - SG * 6) / 7;
   LIQ_TIERS.forEach((t, i) => {
     const sx = BX + i * (SW + SG), on = i === ltIdx;
     nyRoundRect(c, sx, SY, SW, SH, 7);
-    c.fillStyle = on ? '#D4AF37' : 'rgba(242,196,109,.07)'; c.fill();
-    c.strokeStyle = on ? 'rgba(246,226,179,.95)' : 'rgba(242,196,109,.22)'; c.lineWidth = on ? 1.8 : 1.2; c.stroke();
-    tx(t.rank, sx + 14, SY + 16, F(700, 14, '"Bodoni Moda"'), on ? '#1B1408' : 'rgba(230,200,150,.72)', 'left');
-    tx(t.limit + '%', sx + SW - 10, SY + 16, F(600, 12, '"Barlow Condensed"'), on ? '#1B1408' : 'rgba(230,200,150,.55)', 'right', 0.5);
+    c.fillStyle = on ? '#F0D68C' : 'rgba(255,255,255,.04)'; c.fill();
+    c.strokeStyle = on ? 'rgba(255,255,255,.65)' : 'rgba(255,255,255,.12)'; c.lineWidth = on ? 1.8 : 1.2; c.stroke();
+    tx(t.rank, sx + 14, SY + 16, F(700, 14, 'Inter'), on ? '#221A0C' : 'rgba(242,239,232,.72)', 'left');
+    tx(t.limit + '%', sx + SW - 10, SY + 16, F(600, 12, 'Inter'), on ? '#221A0C' : 'rgba(242,239,232,.48)', 'right', 0.5);
   });
   let y = SY + SH + 22 + 38;
-  let hs = 44;
-  c.font = F(400, hs, '"Black Han Sans"');
+  let hs = 42;
+  c.font = F(800, hs, 'Pretendard');
   let hlines = wrapLines(c, res.tg.headline, 900);
-  if (hlines.length > 1) { hs = 37; c.font = F(400, hs, '"Black Han Sans"'); hlines = wrapLines(c, res.tg.headline, 920); }
+  if (hlines.length > 1) { hs = 35; c.font = F(800, hs, 'Pretendard'); hlines = wrapLines(c, res.tg.headline, 920); }
   hlines = hlines.slice(0, 2);
-  hlines.forEach((ln, i) => tx(ln, W / 2, y + i * (hs + 8), F(400, hs, '"Black Han Sans"'), '#FBF1DD', 'center', 0, 930));
+  hlines.forEach((ln, i) => tx(ln, W / 2, y + i * (hs + 8), F(800, hs, 'Pretendard'), '#F8F5EE', 'center', 0, 930));
   y += (hlines.length - 1) * (hs + 8);
   y += 34;
 
@@ -1484,15 +1500,15 @@ async function makeNyCard() {
   let kx = W / 2 - ktotal / 2;
   kws.forEach((k, i) => {
     nyRoundRect(c, kx, y, kwsW[i], kh, 19);
-    c.fillStyle = 'rgba(242,196,109,.13)'; c.fill();
-    c.strokeStyle = 'rgba(246,226,179,.66)'; c.lineWidth = 1.6; c.stroke();
-    tx(k, kx + kwsW[i] / 2, y + 26, kfont, '#F6E2B3');
+    c.fillStyle = 'rgba(245,230,196,.08)'; c.fill();
+    c.strokeStyle = 'rgba(245,230,196,.45)'; c.lineWidth = 1.6; c.stroke();
+    tx(k, kx + kwsW[i] / 2, y + 26, kfont, '#F5E6C4');
     kx += kwsW[i] + kgap;
   });
   y += kh + 26;
 
   /* 한 줄 요약 (최대 2줄) */
-  const ol = wrapped(res.oneLine, W / 2, y, F(400, 19.5, 'Pretendard'), 'rgba(232,222,204,.94)', 900, 26, 2);
+  const ol = wrapped(res.oneLine, W / 2, y, F(400, 19.5, 'Pretendard'), 'rgba(242,239,232,.84)', 900, 26, 2);
   y = ol.endY + 30;
 
   /* ② 사분기 흐름 */
@@ -1503,16 +1519,16 @@ async function makeNyCard() {
     const pl = wrapLines(c, q.point, 830).slice(0, 2);
     const rowH = 8 + 26 + pl.length * 22 + 5;
     nyRoundRect(c, M, y, W - M * 2, rowH, 15);
-    c.fillStyle = 'rgba(242,196,109,.055)'; c.fill();
-    c.strokeStyle = 'rgba(242,196,109,.2)'; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.035)'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 1.4; c.stroke();
     const midY = y + rowH / 2;
     c.beginPath(); c.arc(M + 36, midY, 22, 0, Math.PI * 2);
-    c.fillStyle = 'rgba(242,196,109,.12)'; c.fill();
-    c.strokeStyle = 'rgba(242,196,109,.55)'; c.lineWidth = 1.6; c.stroke();
-    tx(q.key, M + 36, midY + 7, F(400, 20, '"Bodoni Moda"'), '#F6E2B3');
-    tx(q.title, M + 72, y + 28, F(700, 21, 'Pretendard'), '#FBF1DD', 'left');
-    tx(q.phase + ' · ' + q.months, W - M - 16, y + 27, F(600, 16, 'Pretendard'), 'rgba(230,196,130,.86)', 'right');
-    pl.forEach((ln, i) => tx(ln, M + 72, y + 54 + i * 22, F(400, 18.5, 'Pretendard'), 'rgba(200,210,202,.95)', 'left'));
+    c.fillStyle = 'rgba(255,255,255,.05)'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.6; c.stroke();
+    tx(q.key, M + 36, midY + 7, F(700, 20, 'Inter'), '#F5E6C4');
+    tx(q.title, M + 72, y + 28, F(700, 21, 'Pretendard'), '#F8F5EE', 'left');
+    tx(q.phase + ' · ' + q.months, W - M - 16, y + 27, F(600, 15.5, 'Inter, Pretendard'), 'rgba(245,230,196,.82)', 'right');
+    pl.forEach((ln, i) => tx(ln, M + 72, y + 54 + i * 22, F(400, 18.5, 'Pretendard'), 'rgba(242,239,232,.8)', 'left'));
     y += rowH + 6;
   });
 
@@ -1526,16 +1542,16 @@ async function makeNyCard() {
     const wl = wrapLines(c, a.watch, 850).slice(0, 2);
     const rowH = 6 + 22 + dl.length * 20 + wl.length * 20 + 6;
     nyRoundRect(c, M, y, W - M * 2, rowH, 14);
-    c.fillStyle = a.focus ? 'rgba(212,175,55,.11)' : 'rgba(242,196,109,.045)'; c.fill();
-    c.strokeStyle = a.focus ? 'rgba(246,226,179,.55)' : 'rgba(242,196,109,.18)'; c.lineWidth = 1.4; c.stroke();
-    tx(a.label, M + 18, y + 24, F(700, 19, 'Pretendard'), '#F6E2B3', 'left');
-    tx(a.score + '점 · ' + a.tier.label, W - M - 18, y + 24, F(700, 16, 'Pretendard'), 'rgba(246,226,179,.9)', 'right');
+    c.fillStyle = a.focus ? 'rgba(245,230,196,.08)' : 'rgba(255,255,255,.03)'; c.fill();
+    c.strokeStyle = a.focus ? 'rgba(245,230,196,.38)' : 'rgba(255,255,255,.10)'; c.lineWidth = 1.4; c.stroke();
+    tx(a.label, M + 18, y + 24, F(700, 19, 'Pretendard'), '#F8F5EE', 'left');
+    tx(a.score + '점 · ' + a.tier.label, W - M - 18, y + 24, F(700, 16, 'Inter, Pretendard'), '#FFFFFF', 'right');
     let ly = y + 46;
-    tx('DO', M + 18, ly, F(700, 14, 'Pretendard'), '#D4AF37', 'left');
-    dl.forEach((ln, i) => tx(ln, M + 92, ly + i * 20, F(400, 16.5, 'Pretendard'), 'rgba(230,223,207,.96)', 'left'));
+    tx('DO', M + 18, ly, F(700, 14, 'Inter'), '#F0D68C', 'left');
+    dl.forEach((ln, i) => tx(ln, M + 92, ly + i * 20, F(400, 16.5, 'Pretendard'), 'rgba(242,239,232,.86)', 'left'));
     ly += dl.length * 20;
-    tx('WATCH', M + 18, ly, F(700, 14, 'Pretendard'), '#E7906F', 'left');
-    wl.forEach((ln, i) => tx(ln, M + 92, ly + i * 20, F(400, 16.5, 'Pretendard'), 'rgba(215,195,184,.95)', 'left'));
+    tx('WATCH', M + 18, ly, F(700, 14, 'Inter'), '#FF9B7F', 'left');
+    wl.forEach((ln, i) => tx(ln, M + 92, ly + i * 20, F(400, 16.5, 'Pretendard'), 'rgba(242,239,232,.72)', 'left'));
     y += rowH + 6;
   });
 
@@ -1543,44 +1559,44 @@ async function makeNyCard() {
   y += 22;
   y = secHead(3, '2027 행운의 한 잔', 'LUCKY POUR 2027', y);
   y -= 6;
-  const nw = wrapped(res.cardNeed, W / 2, y + 14, F(400, 18.5, 'Pretendard'), 'rgba(205,214,206,.95)', 900, 25, 2);
+  const nw = wrapped(res.cardNeed, W / 2, y + 14, F(400, 18.5, 'Pretendard'), 'rgba(242,239,232,.8)', 900, 25, 2);
   y = nw.endY + 18;
 
   const cw2 = (W - M * 2 - 20) / 2;
   [[res.drinkAlc, 'ALCOHOL · 19+', alcImg, false], [res.drinkNa, 'NON-ALCOHOL', naImg, true]].forEach(([d, kindLabel, img, isNa], i) => {
     const x = M + i * (cw2 + 20);
     nyRoundRect(c, x, y, cw2, 144, 18);
-    c.fillStyle = isNa ? 'rgba(90,180,140,.08)' : 'rgba(242,196,109,.07)'; c.fill();
-    c.strokeStyle = isNa ? 'rgba(140,210,180,.45)' : 'rgba(242,196,109,.42)'; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = isNa ? 'rgba(90,180,140,.08)' : 'rgba(255,255,255,.04)'; c.fill();
+    c.strokeStyle = isNa ? 'rgba(150,220,190,.4)' : 'rgba(255,255,255,.14)'; c.lineWidth = 1.6; c.stroke();
     const icx = x + 62, icy = y + 62, ir = 42;
     c.save();
     c.beginPath(); c.arc(icx, icy, ir, 0, Math.PI * 2); c.clip();
     if (img) drawCover(c, img, icx - ir, icy - ir, ir * 2, ir * 2); else { c.fillStyle = '#0b1512'; c.fillRect(icx - ir, icy - ir, ir * 2, ir * 2); }
     c.restore();
-    c.strokeStyle = isNa ? 'rgba(150,220,190,.7)' : 'rgba(246,226,179,.8)'; c.lineWidth = 2.6;
+    c.strokeStyle = isNa ? 'rgba(150,220,190,.7)' : 'rgba(245,230,196,.7)'; c.lineWidth = 2.6;
     c.beginPath(); c.arc(icx, icy, ir, 0, Math.PI * 2); c.stroke();
-    tx(kindLabel, x + 122, y + 31, F(600, 14, '"Barlow Condensed"'), isNa ? '#A9E0C6' : 'rgba(230,196,130,.9)', 'left', 2);
+    tx(kindLabel, x + 122, y + 31, F(600, 14, 'Inter'), isNa ? '#A9E0C6' : 'rgba(245,230,196,.85)', 'left', 2);
     let ns = 26; c.font = F(400, ns, 'Jua, "Do Hyeon"');
     while (c.measureText(d.name).width > cw2 - 136 && ns > 18) { ns -= 1; c.font = F(400, ns, 'Jua, "Do Hyeon"'); }
-    tx(d.name, x + 122, y + 64, F(400, ns, 'Jua, "Do Hyeon"'), '#FCEECF', 'left', 0, cw2 - 136);
-    tx(d.en || '', x + 122, y + 86, F(400, 13.5, '"Bodoni Moda"'), 'rgba(230,196,130,.75)', 'left', 0, cw2 - 136);
+    tx(d.name, x + 122, y + 64, F(400, ns, 'Jua, "Do Hyeon"'), '#F8F5EE', 'left', 0, cw2 - 136);
+    tx(d.en || '', x + 122, y + 86, F(600, 13, 'Inter'), 'rgba(242,239,232,.52)', 'left', 0, cw2 - 136);
     c.font = F(400, 14.5, 'Pretendard');
     const tl = wrapLines(c, d.tag || '', cw2 - 138).slice(0, 2);
-    tl.forEach((ln, k) => tx(ln, x + 122, y + 109 + k * 19, F(400, 14.5, 'Pretendard'), 'rgba(205,214,206,.92)', 'left', 0, cw2 - 138));
+    tl.forEach((ln, k) => tx(ln, x + 122, y + 109 + k * 19, F(400, 14.5, 'Pretendard'), 'rgba(242,239,232,.78)', 'left', 0, cw2 - 138));
   });
   y += 144 + 4;
 
   /* 푸터 */
   hair(1658, 140, W - 140);
-  tx('오락용 콘텐츠입니다 · 의학적·재무적 조언이 아닙니다 · 만 19세 이상', W / 2, 1692, F(400, 18, 'Pretendard'), 'rgba(242,196,109,.84)');
-  tx('참고용 간이 만세력(절입일 근사) · 2027년은 입춘 2027-02-04 10:46 KST부터 정미년', W / 2, 1720, F(400, 15.5, 'Pretendard'), 'rgba(165,176,168,.78)');
+  tx('오락용 콘텐츠입니다 · 의학적·재무적 조언이 아닙니다 · 만 19세 이상', W / 2, 1692, F(400, 18, 'Pretendard'), 'rgba(242,239,232,.7)');
+  tx('참고용 간이 만세력(절입일 근사) · 2027년은 입춘 2027-02-04 10:46 KST부터 정미년', W / 2, 1720, F(400, 15.5, 'Pretendard'), 'rgba(242,239,232,.48)');
   if (dogImg) {
     c.save(); c.beginPath(); c.arc(W / 2, 1772, 30, 0, Math.PI * 2); c.clip();
     drawCover(c, dogImg, W / 2 - 30, 1772 - 30, 60, 60); c.restore();
-    c.strokeStyle = 'rgba(246,226,179,.8)'; c.lineWidth = 2.2; c.beginPath(); c.arc(W / 2, 1772, 30, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = 'rgba(245,230,196,.75)'; c.lineWidth = 2.2; c.beginPath(); c.arc(W / 2, 1772, 30, 0, Math.PI * 2); c.stroke();
   }
-  tx('주모댕이 · @issue_puppy', W / 2, 1834, F(400, 28, 'Hanna, "Do Hyeon"'), 'rgba(246,226,179,.88)');
-  tx('YOUR 2027 NEW YEAR POUR', W / 2, 1858, F(400, 14, '"Barlow Condensed"'), 'rgba(160,172,164,.6)', 'center', 4);
+  tx('주모댕이 · @issue_puppy', W / 2, 1834, F(400, 28, 'Hanna, "Do Hyeon"'), 'rgba(245,230,196,.9)');
+  tx('YOUR 2027 NEW YEAR POUR', W / 2, 1858, F(600, 14, 'Inter'), 'rgba(242,239,232,.42)', 'center', 3.5);
 
   /* 겹침 검사 */
   for (let i = 0; i < audit.length; i++) {

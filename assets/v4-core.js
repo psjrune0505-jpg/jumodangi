@@ -18,7 +18,7 @@ const EK=['mok','hwa','to','geum','su'];
 const ELEM={
   mok:{han:'木',kr:'목',name:'나무',hex:'#6FAF86',ink:'#4E8A66',tone:'뻗어 나가는',line:'계획이 많아지는 쪽'},
   hwa:{han:'火',kr:'화',name:'불',hex:'#E4694A',ink:'#C0502F',tone:'타오르는',line:'말과 감정이 먼저 나가는 쪽'},
-  to: {han:'土',kr:'토',name:'흙',hex:'#C89A5B',ink:'#9C7334',tone:'머무는',line:'몸이 무거워지는 쪽'},
+  to: {han:'土',kr:'토',name:'흙',hex:'#E0B57E',ink:'#9C7334',tone:'머무는',line:'몸이 무거워지는 쪽'},
   geum:{han:'金',kr:'금',name:'쇠',hex:'#9AA3AF',ink:'#6F7883',tone:'벼리는',line:'잣대가 서는 쪽'},
   su: {han:'水',kr:'수',name:'물',hex:'#5E9BC0',ink:'#3F7396',tone:'흐르는',line:'생각이 깊어지는 쪽'}
 };
