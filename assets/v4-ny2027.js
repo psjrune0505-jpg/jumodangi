@@ -746,7 +746,7 @@ function nySamjaeHTML(sj) {
    ============================================================ */
 const LIQ_TIERS = [
   { id: 'sp', rank: 'S+', limit: 1, name: '로마네 꽁띠 DRC', en: 'ROMANÉE-CONTI · GRAND CRU', range: '상위 1% 이내',
-    sub: '전설의 한 병 — 돔 페리뇽보다 더 귀하고 더 비싼, 세상에서 가장 비싼 와인', accent: '#E9A7BC',
+    sub: '전설의 한 병 — 돔 페리뇽보다 더 귀하고 비싼, 세상에서 가장 비싼 와인', accent: '#E9A7BC',
     img: 'assets/tier-splus.webp', alt: '로마네 꽁띠 DRC를 닮은 와인 한 병과 버건디 잔' },
   { id: 's', rank: 'S', limit: 4, name: '돔 페리뇽 빈티지', en: 'DOM PÉRIGNON VINTAGE', range: '상위 4% 이내',
     sub: '샴페인의 왕관 — 열어야 할 이유가 생긴 해', accent: '#F3D98E',
@@ -758,10 +758,10 @@ const LIQ_TIERS = [
     sub: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게', accent: '#D7A06B',
     img: 'assets/tier-b.webp', alt: '싱글몰트 위스키를 닮은 한 병과 테이스팅 잔' },
   { id: 'c', rank: 'C', limit: 50, name: '클래식 진토닉', en: 'CLASSIC GIN & TONIC', range: '상위 50% 이내',
-    sub: '산뜻하고 무난한 한 잔 — 어느 자리에나 어울리는 해', accent: '#B8D3C4',
+    sub: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 해', accent: '#B8D3C4',
     img: 'assets/tier-c.webp', alt: '라임과 로즈메리를 얹은 클래식 진토닉 한 잔' },
   { id: 'd', rank: 'D', limit: 75, name: '시원한 생맥주 500cc', en: 'DRAFT BEER · 500CC', range: '상위 75% 이내',
-    sub: '잠시 숨 고르는 날 — 여유 있게 흘려보내면 되는 해', accent: '#E0BE63',
+    sub: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 해', accent: '#E0BE63',
     img: 'assets/tier-d.webp', alt: '하얀 거품이 가득한 생맥주 한 잔' },
   { id: 'e', rank: 'E', limit: 90, name: '초록병 소주 한 잔', en: 'SOJU · ONE SHOT', range: '상위 90% 이내',
     sub: '액운 털어내는 리셋의 밤 — 한 잔 기울이고 내일을 새로', accent: '#8CCB9B',
