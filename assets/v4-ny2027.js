@@ -1530,20 +1530,10 @@ async function nySaveCard() {
   const nyh = $('#ny-in-h');
   if (nyh) nyh.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nySubmit(); } });
 
-  /* 이 기기의 저장된 생년월일이 있으면 미리 채워 둠 (직접 바꿀 수 있음) */
-  try {
-    const b = store.get('guest.birth');
-    if (b) {
-      const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(b);
-      if (m) {
-        $('#ny-in-y').value = m[1].padStart(4, '0');
-        $('#ny-in-m').value = m[2].padStart(2, '0');
-        $('#ny-in-d').value = m[3].padStart(2, '0');
-        const hh = store.get('guest.hour');
-        if (hh !== null && hh !== undefined && $('#ny-in-h').querySelector('option[value="' + hh + '"]')) $('#ny-in-h').value = hh;
-      }
-    }
-  } catch (e) {}
+  /* v4.9.2 — 초기 생년월일은 중립 placeholder만 표시한다.
+     이 기기에 저장된 생년월일시로 미리 채우지 않고, 페이지 진입 시 입력칸을 빈 값으로 되돌린다. */
+  ['#ny-in-y', '#ny-in-m', '#ny-in-d'].forEach(s => { const el = $(s); if (el) el.value = ''; });
+  if (nyh) nyh.value = '';
 
   /* 결과 영역 위임 클릭 */
   const resBox = $('#ny-result');
