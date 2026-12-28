@@ -460,7 +460,7 @@ function nyElemHTML(dist) {
   const rows = dist.items.map(it =>
     `<div class="ed-row"><span class="ed-h" style="color:${it.hex}">${it.han}<i>${it.kr}</i></span>` +
     `<span class="ed-track"><i style="width:${Math.max(5, Math.round(it.count / dist.total * 100))}%;background:linear-gradient(90deg,${it.hex}cc,${it.hex})"></i></span>` +
-    `<span class="ed-c"><b>${it.count}</b>/${dist.total}<em>${it.pct}%</em></span></div>`).join('');
+    `<span class="ed-c"><span class="ed-ct"><b>${it.count}</b>/${dist.total}</span><em>${it.pct}%</em></span></div>`).join('');
   const wk = dist.weaks.map(x => `${x.kr}(${x.han})`).join('·');
   const line = `가장 강한 기운 <b>${dist.strong.kr}(${dist.strong.han}) ${dist.strong.pct}%</b> · 가장 부족한 기운 <b>${wk} ${dist.weaks[0].pct}%</b> — ${NY_ELEM_ADVICE[dist.weaks[0].k]}`;
   return { rows, line };
