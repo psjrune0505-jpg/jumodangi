@@ -33,7 +33,10 @@ const GLASS_SHOP = {
       why:'향을 가두는 잔 한 잔 더. 위스키를 두 가지 잔으로 비교해 마시고 싶을 때.', p:'2~3만원대', u:'위스키' }
   ],
   martini: [
-    { item:'martini' }
+    { item:'martini' },
+    /* v4.9.7 보강 — 마티니를 쓰는 잔(드라이 마티니·에스프레소 마티니)이 2종인데 추천이 1개뿐이어서 선물용 1개 추가 */
+    { k:'crystal', nm:'크리스털 마티니잔 2P (선물용)', kw:'크리스털 마티니잔',
+      why:'얇은 림과 긴 스템의 크리스털 마티니잔 한 쌍 — 칵테일을 선물할 때 격식이 살아납니다.', p:'2~3만원대', u:'마티니' }
   ],
   coupe: [
     { k:'set', nm:'쿠페 글라스 2개 세트', kw:'쿠페잔 2개 세트',
@@ -127,6 +130,12 @@ const TL_SHOP = {
     nm:'장수 오미자주 (360ml)', meta:'과실주 · 16.5도 · 3년 숙성 오미자 와인', mall:'술담화',
     url:'https://www.sooldamhwa.com/damhwaMarket/detail/1196',
     why:'3년 숙성한 오미자 와인에 주정을 더한 16.5도 과실주 — 새콤달콤한 다섯 맛이 기포와 잘 어울립니다.'
+  },
+  /* v4.9.7 신주 — 청주 하이볼 (술담화 청주 카테고리 링크 HTTP 200 확인 · 기존 'cheongju' 검증 URL 재사용) */
+  'cheongju-highball': {
+    nm:'청주 (약주)', meta:'약주 · 12~14도', mall:'술담화',
+    url:'https://www.sooldamhwa.com/damhwaMarket/listing/chungju',
+    why:'술담화 청주 카테고리에서 오늘 하이볼에 부을 맑은 약주 한 병을 골라 보세요.'
   },
   /* 기존 전통주 5종 */
   'cheongju': {

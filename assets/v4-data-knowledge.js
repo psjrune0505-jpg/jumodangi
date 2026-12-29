@@ -82,7 +82,10 @@ const HOMEBAR = {
   'mogwa-ginger-toddy':['honey','cinnamon','jigger','driedorange','nuts'],
   /* v4.9.6 추가 2종 */
   'yuja-toddy':['jigger','driedorange','cinnamon','nuts','lemon'],
-  'omija-spritz':['wineopener','vacuump','driedorange','nuts','jigger']
+  'omija-spritz':['wineopener','vacuump','driedorange','nuts','jigger'],
+  /* v4.9.7 추가 2종 */
+  'jujube-ginger-toddy':['jigger','honey','cinnamon','driedorange','nuts'],
+  'cheongju-highball':['highballglass','soda','iceball','driedorange','jigger']
 };
 
 /* ============================================================
