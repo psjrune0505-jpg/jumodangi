@@ -1,0 +1,51 @@
+/* ============================================================
+   주모댕이 v4.9.8 — A0 수요 검증 배너 : 「2027 열두 달 성찰 카드 (990원 출시 예정)」
+   · 오늘의 처방(rtab-rx) · 2027 신년운세 결과(#ny-result) 공용
+   · 결제·외부 폼·개인정보 입력 없음
+   ============================================================ */
+.p990-slot{margin:14px 0 0}
+.p990-slot:empty{display:none}
+
+.p990-card{position:relative;overflow:hidden;border-radius:16px;padding:15px 15px 13px;
+  border:1px solid rgba(245,230,196,.30);
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(245,230,196,.16),transparent 58%),
+    radial-gradient(110% 130% at 100% 100%,rgba(255,155,127,.10),transparent 60%),
+    linear-gradient(150deg,rgba(24,30,26,.96),rgba(9,15,13,.97));
+  box-shadow:0 18px 34px -24px #000, inset 0 1px 0 rgba(255,255,255,.10)}
+.p990-card::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,230,196,.55),transparent);opacity:.8}
+
+.p990-k{display:flex;align-items:center;gap:6px;margin-bottom:8px;
+  font-family:var(--cond);font-weight:600;font-size:9.5px;letter-spacing:.12em;color:rgba(245,230,196,.88)}
+.p990-k .pill{padding:2px 8px;border-radius:999px;border:1px solid rgba(245,230,196,.36);
+  background:rgba(245,230,196,.08);color:var(--champ-hi);font-weight:700;letter-spacing:.10em}
+
+.p990-t{margin:0 0 6px;font-family:var(--disp);font-weight:800;font-size:15.5px;line-height:1.4;
+  letter-spacing:-.01em;color:#FFF6E2;word-break:keep-all}
+.p990-t small{font-weight:600;font-size:11.5px;color:var(--champ2);letter-spacing:0}
+.p990-d{margin:0 0 12px;font-size:12.5px;line-height:1.62;color:rgba(242,239,232,.78);
+  letter-spacing:-.01em;word-break:keep-all}
+
+.p990-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:6px;
+  padding:13px 10px;border:0;border-radius:12px;cursor:pointer;
+  font-family:var(--disp);font-weight:800;font-size:13.5px;letter-spacing:-.01em;color:#221A0C;
+  background:linear-gradient(180deg,#FFF9EE 0%,#F5E6C4 48%,#E4C578 100%);
+  box-shadow:0 14px 26px -16px rgba(245,230,196,.45), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .18s, background .25s, color .25s, box-shadow .25s}
+.p990-btn:active{transform:translateY(1px)}
+.p990-btn[disabled]{cursor:default;color:#DCE8E0;
+  background:rgba(143,224,192,.10);
+  box-shadow:inset 0 0 0 1px rgba(143,224,192,.38)}
+
+.p990-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:rgba(242,239,232,.58);
+  letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.p990-card.is-done{border-color:rgba(143,224,192,.34);
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(143,224,192,.10),transparent 58%),
+    linear-gradient(150deg,rgba(18,28,25,.96),rgba(9,15,13,.97))}
+.p990-card.is-done .p990-note{color:rgba(200,237,221,.92)}
+.p990-card.is-done .p990-note b{color:#C7EDDD;font-weight:700}
+.p990-card.is-done .p990-btn{animation:p990Pop .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes p990Pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.p990-card.is-done .p990-btn{animation:none!important}}
