@@ -85,7 +85,10 @@ const HOMEBAR = {
   'omija-spritz':['wineopener','vacuump','driedorange','nuts','jigger'],
   /* v4.9.7 추가 2종 */
   'jujube-ginger-toddy':['jigger','honey','cinnamon','driedorange','nuts'],
-  'cheongju-highball':['highballglass','soda','iceball','driedorange','jigger']
+  'cheongju-highball':['highballglass','soda','iceball','driedorange','jigger'],
+  /* v4.9.10 추가 2종 */
+  'maesil-tonic':['highballglass','iceball','jigger','driedorange','nuts'],
+  'tangerine-cinnamon-toddy':['jigger','honey','driedorange','nuts','lemon']
 };
 
 /* ============================================================
