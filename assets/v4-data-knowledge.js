@@ -88,7 +88,10 @@ const HOMEBAR = {
   'cheongju-highball':['highballglass','soda','iceball','driedorange','jigger'],
   /* v4.9.10 추가 2종 */
   'maesil-tonic':['highballglass','iceball','jigger','driedorange','nuts'],
-  'tangerine-cinnamon-toddy':['jigger','honey','driedorange','nuts','lemon']
+  'tangerine-cinnamon-toddy':['jigger','honey','driedorange','nuts','lemon'],
+  /* v4.9.12 추가 2종 */
+  'pear-honey-toddy':['jigger','honey','lemon','driedorange','nuts'],
+  'bokbunja-tonic':['highballglass','iceball','lime','driedorange','nuts']
 };
 
 /* ============================================================
