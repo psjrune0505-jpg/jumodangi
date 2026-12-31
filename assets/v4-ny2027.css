@@ -562,6 +562,19 @@
 .lq-foot{margin:8px 0 0;font-size:10.2px;line-height:1.45;color:rgba(242,239,232,.6);letter-spacing:0}
 .lq-foot b{color:#F8F5EE;font-weight:700}
 
+/* ============================================================
+   v4.9.11 — 오늘의 운세 등급 카드 (일 운세 전용 · 술 사진·술 이름·도감 버튼 없음)
+   ============================================================ */
+.dg-main{display:flex;align-items:center;gap:12px;margin-top:9px}
+.dg-badge{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:76px;padding:9px 12px 8px;border-radius:14px;
+  background:linear-gradient(180deg,#FFF9EE 0%,#F5E6C4 50%,#E4C578 100%);color:#221A0C;
+  box-shadow:0 10px 22px -14px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.7)}
+.dg-badge b{font-family:var(--num);font-weight:800;font-size:32px;line-height:1;letter-spacing:0}
+.dg-badge span{font-family:var(--sans);font-weight:800;font-size:11px;line-height:1.2;margin-top:2px;letter-spacing:.04em}
+.dg-sub{flex:1;min-width:0;margin:0;font-family:var(--disp);font-weight:700;font-size:13.5px;line-height:1.5;
+  color:rgba(248,245,238,.92);word-break:keep-all;text-wrap:balance}
+
 /* ---------- 술 등급 도감 모달 ---------- */
 .liq-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
   background:rgba(3,4,3,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -613,6 +626,9 @@
 body.liq-lock{overflow:hidden}
 @media(max-width:370px){
   .lq-k{letter-spacing:.05em}
+  .dg-badge{min-width:66px;padding:7px 9px 6px}
+  .dg-badge b{font-size:27px}
+  .dg-sub{font-size:12.5px}
   .lq-photo{width:80px;height:80px}
   .lq-pct b{font-size:21px}
   .lq-name{font-size:17px}
@@ -639,7 +655,7 @@ body.liq-lock{overflow:hidden}
 .fd-area[data-key] .fd-area[data-key] .fd-a-bar i{background:linear-gradient(90deg,var(--ar-b) 0%,var(--ar-a) 100%)}
 .fd-area[data-key] .fd-a-bar i{background:linear-gradient(90deg,var(--ar-b) 0%,var(--ar-a) 100%)}
 /* 숫자·점수 탭룰러 정렬 */
-.gauge-in b,.lq-pct b,.lq-grade,.lq-cell b,.lq-rgrade,.ny-ov-num,.ed-c b,.ed-c,.fd-a-num,.fd-a-num small,
+.gauge-in b,.lq-pct b,.lq-grade,.dg-badge b,.lq-cell b,.lq-rgrade,.ny-ov-num,.ed-c b,.ed-c,.fd-a-num,.fd-a-num small,
 .ny-ahead .sc-inline b,.ny-sec-h .no,.lk-v.big,.ny-ycell .v,.ny-q .qb,.lq-rr,.ny-score-sub b,.lq-foot b,
 .today,.scene-dots,.din,.ny-sec-h small,.fd-subh small,.lq-k,.liq-ms b{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:'tnum' 1,'lnum' 1}
 /* 제목 자간·행간 미세 보정 */

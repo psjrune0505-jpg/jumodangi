@@ -749,31 +749,38 @@ const LIQ_TIERS = [
   /* v4.9.4 — subNy: 2027 신년운세('해') · subDay: 오늘의 운세('날') — 모드별 문구 분리 */
   { id: 'sp', rank: 'S+', limit: 1, name: '로마네 꽁띠 DRC', en: 'ROMANÉE-CONTI · GRAND CRU',
     subNy: '전설의 한 병 — 돔 페리뇽보다 더 귀한, 세상에서 가장 비싼 와인이 빛나는 해',
-    subDay: '전설의 한 병 — 돔 페리뇽보다 더 귀한, 세상에서 가장 비싼 와인이 빛나는 날', accent: '#F0B4C8',
+    subDay: '전설의 한 병 — 돔 페리뇽보다 더 귀한, 세상에서 가장 비싼 와인이 빛나는 날',
+    gradeDay: '전설의 날 — 모든 기운이 한데 모여 빛나는 날', accent: '#F0B4C8',
     img: 'assets/tier-splus.webp', alt: '로마네 꽁띠 DRC를 닮은 와인 한 병과 버건디 잔' },
   { id: 's', rank: 'S', limit: 4, name: '돔 페리뇽 빈티지', en: 'DOM PÉRIGNON VINTAGE',
     subNy: '샴페인의 왕관 — 열어야 할 이유가 생긴 해',
-    subDay: '샴페인의 왕관 — 열어야 할 이유가 생긴 날', accent: '#F7E1A6',
+    subDay: '샴페인의 왕관 — 열어야 할 이유가 생긴 날',
+    gradeDay: '정점의 날 — 열어야 할 이유가 생긴 날', accent: '#F7E1A6',
     img: 'assets/tier-s.webp', alt: '돔 페리뇽 빈티지를 닮은 샴페인 한 병과 샴페인 잔' },
   { id: 'a', rank: 'A', limit: 10, name: '발렌타인 30년산', en: 'BALLANTINE’S 30 YEARS',
     subNy: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 해',
-    subDay: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 날', accent: '#F0BE88',
+    subDay: '깊은 숙성의 품격 — 묵혀 온 30년이 빛을 보는 날',
+    gradeDay: '깊은 숙성의 품격 — 묵혀 온 시간이 빛을 보는 날', accent: '#F0BE88',
     img: 'assets/tier-a.webp', alt: '30년 숙성 위스키를 닮은 한 병과 온더락 잔' },
   { id: 'b', rank: 'B', limit: 25, name: '글렌피딕 15년', en: 'GLENFIDDICH 15 YEARS',
     subNy: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게 흐르는 해',
-    subDay: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게 흐르는 날', accent: '#E5BE95',
+    subDay: '균형 잡힌 싱글몰트 — 부드럽게, 그러나 분명하게 흐르는 날',
+    gradeDay: '균형 잡힌 날 — 부드럽게, 그러나 분명하게 흐르는 날', accent: '#E5BE95',
     img: 'assets/tier-b.webp', alt: '싱글몰트 위스키를 닮은 한 병과 테이스팅 잔' },
   { id: 'c', rank: 'C', limit: 50, name: '클래식 진토닉', en: 'CLASSIC GIN & TONIC',
     subNy: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 해',
-    subDay: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 날', accent: '#C9E6D8',
+    subDay: '산뜻하고 무난한 한 잔 — 어디에나 잘 어울리는 날',
+    gradeDay: '산뜻하고 무난한 날 — 어디에나 잘 어울리는 날', accent: '#C9E6D8',
     img: 'assets/tier-c.webp', alt: '라임과 로즈메리를 얹은 클래식 진토닉 한 잔' },
   { id: 'd', rank: 'D', limit: 75, name: '시원한 생맥주 500cc', en: 'DRAFT BEER · 500CC',
     subNy: '잠시 숨 고르는 해 — 여유롭게 흘려보내면 되는 해',
-    subDay: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 날', accent: '#F0D68C',
+    subDay: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 날',
+    gradeDay: '잠시 숨 고르는 날 — 여유롭게 흘려보내면 되는 날', accent: '#F0D68C',
     img: 'assets/tier-d.webp', alt: '하얀 거품이 가득한 생맥주 한 잔' },
   { id: 'e', rank: 'E', limit: 90, name: '초록병 소주 한 잔', en: 'SOJU · ONE SHOT',
     subNy: '액운 털어내는 리셋의 해 — 한 잔 기울이고 새해를 새로',
-    subDay: '액운 털어내는 리셋의 날 — 한 잔 기울이고 내일을 새로', accent: '#A9E6BF',
+    subDay: '액운 털어내는 리셋의 날 — 한 잔 기울이고 내일을 새로',
+    gradeDay: '액운 털어내는 리셋의 날 — 마음을 비우고 내일을 새로', accent: '#A9E6BF',
     img: 'assets/tier-e.webp', alt: '초록병 소주 한 병과 소주잔' }
 ];
 /* 모드별 술 등급 한 줄 카피 — 신년운세는 '해', 오늘의 운세는 '날' */
@@ -824,7 +831,26 @@ function liqCardHTML(score, mode) {
   </section>`;
 }
 
-/* ---------- 술 등급 도감 모달 (신년운세 · 오늘의 운세 공용) ---------- */
+/* v4.9.11 — 오늘의 운세 등급 카드 (일 운세 전용)
+   술 사진·술 이름·술 등급 도감 버튼 없이, 오늘의 운세 등급(S+~E)과 컨디션 한 줄만 보여 준다.
+   신년운세의 「LIQUOR GRADE · 주모댕이 술 등급」 카드(liqCardHTML)는 그대로 유지한다. */
+function dayGradeCardHTML(score) {
+  const r = liqRank(score, 'day'), t = r.tier, idx = LIQ_TIERS.indexOf(t);
+  const cells = LIQ_TIERS.map((x, i) => `<span class="lq-cell${i === idx ? ' on' : ''}"${i === idx ? ' aria-current="true"' : ''}><b>${x.rank}</b></span>`).join('');
+  return `<section class="lq-card dg-card" data-grade-mode="day" data-grade-tier="${t.id}" data-grade-score="${r.score}" style="--lq-accent:${t.accent}" aria-label="오늘의 운세 등급 — ${t.rank}등급">
+    <div class="lq-head">
+      <span class="lq-k">TODAY'S GRADE · 오늘의 운세 등급</span>
+    </div>
+    <div class="dg-main">
+      <div class="dg-badge"><b>${t.rank}</b><span>등급</span></div>
+      <p class="dg-sub">${esc(t.gradeDay)}</p>
+    </div>
+    <div class="lq-scale" role="img" aria-label="오늘의 운세 등급 7단계 중 내 위치 — ${t.rank}등급">${cells}</div>
+    <p class="lq-foot">오늘 총운 <b>${r.score}점</b> — <b>${t.rank}등급</b> 흐름</p>
+  </section>`;
+}
+
+/* ---------- 술 등급 도감 모달 (신년운세 전용 · v4.9.11부터 일 운세에서는 술 등급을 쓰지 않는다) ---------- */
 const LIQ = { cur: null, opener: null };
 function liqFillModal() {
   const cur = LIQ.cur, box = $('#liq-mcur'), list = $('#liq-list');
@@ -971,7 +997,7 @@ function nyDayFortuneHTML(r, f) {
         <p class="fd-sub">${esc(f.sub)}</p>
       </div>
     </div>
-    ${liqCardHTML(f.total, 'day')}
+    ${dayGradeCardHTML(f.total)}
     <div class="fd-areas">${rows}</div>
     <div class="fd-elem">
       <div class="fd-subh"><span>내 사주 오행 분포</span><small>FIVE ELEMENTS · ${f.elDist.total}글자 기준</small></div>
