@@ -4,6 +4,9 @@
    · 결정론적 풀이 : 간이 만세력 × 2027 丁(화)·未(토) — 십성·지지 관계·오행 보완
    · 1080×1920 신년운세 카드 (Canvas · AI 이미지 0건)
    · 신년운세 → 타로 심화 / 레시피·재료 연결 퍼널
+   · v4.9.14 — 2027 연간운세 본론(.ny-gate)은 시크릿 바 990원 입장 코드로 해제된다.
+      무료로는 상단 한 줄 핵심 티저·키워드(.ny-top-teaser)만 보이고, 잠금 상태에서는
+      본론이 블러 미리보기(.ny-gate) + 잠금 카드(sb-slot ny2027)로 보인다.
    ※ 입력한 생년월일시는 이 기기 메모리에서만 계산한다.
       GA4에는 익명 이벤트 이름과 focus 영역(또는 주종 코드)만 보낸다 — 생년월일시·개인정보 절대 미전송.
    ============================================================ */
@@ -1063,12 +1066,20 @@ function nyResultHTML(res) {
 
   return `
   <div class="ny-res">
-    <section class="ny-top" aria-label="2027 총운">
+    <!-- v4.9.14 — 상단 한 줄 핵심 티저·키워드만 무료 공개 (2027 연간운세 게이트 앞) -->
+    <section class="ny-top ny-top-teaser" aria-label="2027 총운 핵심 티저">
       <div class="ny-top-k">2027 丁未年 新年運勢 · 新年總運</div>
       <div class="ny-tgline">${esc(res.tgName)}(${res.tg.hanja}) · 2027 총운</div>
       <h2 class="ny-headline">${esc(res.tg.headline)}</h2>
       <div class="ny-kws">${res.kws.map(k => `<span class="ny-kw">#${esc(k)}</span>`).join('')}</div>
       <p class="ny-oneline">${esc(res.oneLine)}</p>
+      <p class="ny-gate-note"><span aria-hidden="true">🔒</span> 2027 연간운세 본론 — 총운 점수·분야별 처방·월별 흐름·행운의 한 잔은 990원 체험권에 포함</p>
+    </section>
+
+    <!-- v4.9.14 — 2027 연간운세 본론: 잠금 상태면 블러 미리보기, 입장 코드 해제 시 전체 공개 -->
+    <div class="ny-gate" data-ny-gate>
+    <div class="ny-gate-in">
+      <section class="ny-top ny-top-more" aria-label="2027 총운 상세">
       <div class="ny-relrow">${nyRelChips(res)}</div>
 
       <div class="ny-scorecard">
@@ -1143,9 +1154,11 @@ function nyResultHTML(res) {
       <button class="ny-save-btn" id="ny-save-btn" type="button">2027 신년운세 카드 저장 · 공유</button>
       <p class="ny-save-sub">1080 × 1920 신년운세 카드 · 저장해서 새해 첫 카드로 올려 보세요</p>
     </section>
+    </div><!-- /ny-gate-in -->
+    </div><!-- /ny-gate -->
 
-    <!-- v4.9.13 — 시크릿 바 (990원 체험권) 슬롯 (v4-secret.js가 마운트) -->
-    <div class="sb-slot" data-sb-slot="ny2027"></div>
+    <!-- v4.9.14 — 시크릿 바 (990원 체험권) 슬롯: 잠금 시 잠금 카드(블러 미리보기 아래) · 해제 시 시크릿 바 전체 (v4-secret.js가 마운트) -->
+    <div class="sb-slot sb-slot-ny" data-sb-slot="ny2027"></div>
 
     <div class="ny-actions" role="group" aria-label="다음 단계">
       <button id="ny-again" type="button">↺ 생년월일 바꿔 다시 보기</button>

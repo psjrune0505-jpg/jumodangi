@@ -1,12 +1,18 @@
 /* ============================================================
-   주모댕이 v4.9.13 — 시크릿 바 (990원 체험권 · 입장 코드 해제)
+   주모댕이 v4.9.14 — 시크릿 바 (990원 체험권 · 입장 코드 해제)
    ------------------------------------------------------------
+   · 첫 화면(생년월일 입력 전) : 시크릿 바 990원 진입 배너 상시 노출
+        한 줄 가치 제안 + [리틀리에서 990원 체험권 받기 →] + [입장 코드 입력]
+        (해제된 기기에서는 "✓ 시크릿 바 열림 · 2027 연간운세 포함" + [열어보기])
    · 무료 사용자 : 잠금 미리보기 카드(블러 티저)
         [리틀리에서 990원 체험권 받기] + [입장 코드 입력]
+   · 2027 연간운세(신년운세 결과) : 상단 한 줄 핵심 티저·키워드만 무료,
+        본론은 잠금 상태에서 블러 미리보기 + 잠금 카드 (해제 시 전체 공개)
    · 입장 코드 해제 후 (이 기기 localStorage 유지)
-        ① 2027 열두 달 상세 운세 & 월별 행동 처방 (1~12월)
-        ② 내 사주 맞춤 1년 시크릿 칵테일 코스 (계절 4잔 + 무알콜 4잔)
-        ③ 타로 × 사주 종합 결론 + 저장용 1080×1920 시크릿 카드
+        ① 2027 연간운세 본론 (총운·5개 분야 처방·오행·월별·사분기·행운의 한 잔)
+        ② 2027 열두 달 상세 운세 & 월별 행동 처방 (1~12월)
+        ③ 내 사주 맞춤 1년 시크릿 칵테일 코스 (계절 4잔 + 무알콜 4잔)
+        ④ 타로 × 사주 종합 결론 + 저장용 1080×1920 시크릿 카드
    · 데이터 출처 : nyAnalyze() · DRINKS(84종) · TAROT_ARCANA(메이저 22장)
    · 개인정보 : 수집·전송 0건. 입장 코드는 SHA-256 해시와만 비교한다.
    · 한계 : GitHub Pages 정적 웹이라 코드가 소스에 해시로 들어간다.
@@ -15,7 +21,7 @@
      (코드·생년월일·질문은 전송하지 않는다)
    ============================================================ */
 var SB = {
-  VERSION: '4.9.13',
+  VERSION: '4.9.14',
   VARIANT: 'a1',
   /* 리틀리 990원 상품 직통 URL (2027-01-01 등록·공개: litt.ly/issue_puppy/sale/onkJf0F) */
   BUY_URL: 'https://litt.ly/issue_puppy/sale/onkJf0F',
@@ -225,6 +231,27 @@ function sbLockHTML(src) {
     + '<a class="sb-buy" data-sb-buy href="' + SB.BUY_URL + '" target="_blank" rel="noopener"><span>리틀리에서 990원 체험권 받기</span><i aria-hidden="true">→</i></a>'
     + '<button class="sb-codebtn" type="button" data-sb-open>' + SB_ICON_KEY + '<span>입장 코드 입력</span></button>'
     + '<p class="sb-note">결제 완료 안내에 입장 코드가 담겨 있어요 · 한 번 입력하면 이 기기에 계속 열려요.</p>'
+    + '</div></aside>';
+}
+
+/* ---------- 첫 화면(생년월일 입력 전) 진입 배너 ---------- */
+function sbIntroHTML() {
+  if (SB.unlocked) {
+    return '<aside class="sb-intro sb-intro-open" data-sb-intro="open" aria-label="시크릿 바 열림 — 2027 연간운세 포함">'
+      + '<div class="sb-intro-in">'
+      + '<div class="sb-lat" aria-hidden="true"></div>'
+      + '<div class="sb-intro-k"><span class="sb-k-seal" aria-hidden="true">酒</span><span>SECRET BAR</span><span class="sb-k-line" aria-hidden="true"></span><span class="sb-pill on">OPEN ✓</span></div>'
+      + '<p class="sb-intro-t sb-intro-open-t"><b>✓ 시크릿 바 열림</b> · <em>2027 연간운세</em> 포함</p>'
+      + '<button class="sb-intro-buy" type="button" data-sb-goto-ny><span>열어보기</span><i aria-hidden="true">→</i></button>'
+      + '</div></aside>';
+  }
+  return '<aside class="sb-intro" data-sb-intro="lock" aria-label="시크릿 바 990원 체험권 안내">'
+    + '<div class="sb-intro-in">'
+    + '<div class="sb-lat" aria-hidden="true"></div>'
+    + '<div class="sb-intro-k"><span class="sb-k-seal" aria-hidden="true">酒</span><span>SECRET BAR</span><span class="sb-k-line" aria-hidden="true"></span><span class="sb-pill">2027 · 990</span></div>'
+    + '<p class="sb-intro-t">990원으로 <em>2027 연간운세</em> · 열두 달 상세 · 계절 코스 · 타로 종합 열기</p>'
+    + '<a class="sb-intro-buy" data-sb-buy href="' + SB.BUY_URL + '" target="_blank" rel="noopener"><span>리틀리에서 990원 체험권 받기</span><i aria-hidden="true">→</i></a>'
+    + '<button class="sb-intro-code" type="button" data-sb-open>' + SB_ICON_KEY + '<span>입장 코드 입력</span></button>'
     + '</div></aside>';
 }
 
@@ -598,11 +625,29 @@ function sbCtx(src) {
 /* ============================================================
    마운트
    ============================================================ */
+function sbApplyGate() {
+  var unlocked = !!SB.unlocked;
+  if (document.body) document.body.classList.toggle('sb-unlocked', unlocked);
+  var gates = document.querySelectorAll('[data-ny-gate]');
+  for (var i = 0; i < gates.length; i++) {
+    if (unlocked) { gates[i].removeAttribute('inert'); gates[i].removeAttribute('aria-hidden'); }
+    else { gates[i].setAttribute('inert', ''); gates[i].setAttribute('aria-hidden', 'true'); }
+  }
+}
+
 function sbMount() {
+  sbApplyGate();
   var slots = document.querySelectorAll('[data-sb-slot]');
   for (var i = 0; i < slots.length; i++) {
     var slot = slots[i];
     var src = slot.getAttribute('data-sb-slot') || 'today';
+    if (src === 'intro') {
+      var isig = SB.unlocked ? 'intro|u' : 'intro|l';
+      if (slot.dataset.sbSig === isig) continue;
+      slot.dataset.sbSig = isig;
+      slot.innerHTML = sbIntroHTML();
+      continue;
+    }
     var ctx = sbCtx(src);
     if (!ctx) { if (slot.dataset.sbSig !== 'empty') { slot.innerHTML = ''; slot.dataset.sbSig = 'empty'; } continue; }
     var tp = (typeof TAROT !== 'undefined' && TAROT.result && TAROT.result.cards)
@@ -696,6 +741,7 @@ document.addEventListener('click', function (e) {
     var buy = t.closest('[data-sb-buy]');
     if (buy) { sbTrack('saju_990_buy_click', { variant: SB.VARIANT }); return; }
     if (t.closest('[data-sb-open]')) { sbOpenModal(); return; }
+    if (t.closest('[data-sb-goto-ny]')) { if (typeof nyOpen === 'function') nyOpen('secret_banner'); return; }
     if (t.closest('[data-sb-close]')) { sbCloseModal(); return; }
     var sv = t.closest('[data-sb-save]');
     if (sv) { sv.disabled = true; var old = sv.textContent; sv.textContent = '카드를 그리는 중…'; sbSaveCard(sv.getAttribute('data-sb-save') || 'today').then(function () { sv.disabled = false; sv.textContent = old; }); return; }

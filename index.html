@@ -34,7 +34,7 @@
 </script>
 <style>
 /* ============================================================
-   주모댕이 v3.1 — 몰입형 한옥 바 스토리텔링 (광놈이 대사·제휴 카피 반영)
+   주모댕이 v3.1 — 몰입형 한옥 바 스토리텔링 (대사·제휴 카피 반영)
    Scene 1 입장 · Scene 2 사주와 기분 · Scene 3 조주 인터랙션 · Scene 4 시그니처 처방
    ============================================================ */
 :root{
@@ -689,10 +689,10 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   #c-name{font-size:33px}
 }
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=4.9.13">
-<link rel="stylesheet" href="assets/v4-ny2027.css?v=4.9.13">
-<link rel="stylesheet" href="assets/v4-secret.css?v=4.9.13">
-<body data-scene="1" data-v="4.9.13">
+<link rel="stylesheet" href="assets/v4.css?v=4.9.14">
+<link rel="stylesheet" href="assets/v4-ny2027.css?v=4.9.14">
+<link rel="stylesheet" href="assets/v4-secret.css?v=4.9.14">
+<body data-scene="1" data-v="4.9.14">
 
 <!-- 무대 배경 -->
 <div id="bg-stage" aria-hidden="true">
@@ -760,6 +760,9 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <button class="btn-resume" id="btn-resume" type="button" style="display:none">지난 처방 다시 보기</button>
       <p class="cta-sub">생년월일과 오늘의 기분만 있으면 됩니다</p>
     </div>
+
+    <!-- v4.9.14 — 첫 화면(생년월일 입력 전) 시크릿 바 990원 진입 배너 (v4-secret.js가 마운트 · 잠금/해제 상태에 따라 전환) -->
+    <div class="sb-slot sb-slot-intro" data-sb-slot="intro"></div>
 
     <div class="formula">
       <div class="fcell"><div class="fh">生</div><div class="ft">타고난 사주</div><div class="fs">SAJU</div></div>
@@ -1054,7 +1057,7 @@ select.dsel option{background:#0c1715;color:#f4ead6}
       <!-- v4.9 · 결과 화면의 가벼운 신년운세 진입 배지 (오늘의 기분 칩 섹션 밖) -->
       <button class="ny-entry-badge" id="ny-badge-rx" type="button" aria-label="2027 정미년 신년운세 열기">🎊 2027 신년운세 — 붉은 양의 해, 나만의 한 해 처방 <i aria-hidden="true">→</i></button>
 
-      <!-- v4.9.13 — 시크릿 바 (990원 체험권) 슬롯: 잠금 미리보기 → 입장 코드 해제 (v4-secret.js가 마운트) -->
+      <!-- v4.9.14 — 시크릿 바 (990원 체험권) 슬롯: 잠금 미리보기 → 입장 코드 해제 (v4-secret.js가 마운트) -->
       <div class="sb-slot" data-sb-slot="today"></div>
 
       <!-- 더 깊이 — 세 겹 해설 · 오행 지도 (v4.7.1 기본 펼침 · 접기 토글 유지 · 기존 종이 처방전 그대로 보존) -->
@@ -1272,28 +1275,28 @@ select.dsel option{background:#0c1715;color:#f4ead6}
   </div>
 </div>
 
-<script src="assets/v4-data-moods.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-a.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-b.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-c.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-d.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-e.js?v=4.9.13"></script>
-<script src="assets/v4-data-drinks-f.js?v=4.9.13"></script>
-<script src="assets/v4-data-pairing.js?v=4.9.13"></script>
-<script src="assets/v4-data-knowledge.js?v=4.9.13"></script>
-<script src="assets/v4-core.js?v=4.9.13"></script>
-<script src="assets/v4-ui.js?v=4.9.13"></script>
-<script src="assets/v4-pairing.js?v=4.9.13"></script>
-<script src="assets/v4-knowledge.js?v=4.9.13"></script>
-<script src="assets/v4-data-official-refs.js?v=4.9.13"></script>
-<script src="assets/v4-data-shop.js?v=4.9.13"></script>
-<script src="assets/v4-result.js?v=4.9.13"></script>
-<script src="assets/v4-data-tarot.js?v=4.9.13"></script>
-<script src="assets/v4-data-tarot-minor.js?v=4.9.13"></script>
-<script src="assets/v4-data-action-rx.js?v=4.9.13"></script>
-<script src="assets/v4-tarot.js?v=4.9.13"></script>
-<script src="assets/v4-ny2027.js?v=4.9.13"></script>
-<script src="assets/v4-secret.js?v=4.9.13"></script>
+<script src="assets/v4-data-moods.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-a.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-b.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-c.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-d.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-e.js?v=4.9.14"></script>
+<script src="assets/v4-data-drinks-f.js?v=4.9.14"></script>
+<script src="assets/v4-data-pairing.js?v=4.9.14"></script>
+<script src="assets/v4-data-knowledge.js?v=4.9.14"></script>
+<script src="assets/v4-core.js?v=4.9.14"></script>
+<script src="assets/v4-ui.js?v=4.9.14"></script>
+<script src="assets/v4-pairing.js?v=4.9.14"></script>
+<script src="assets/v4-knowledge.js?v=4.9.14"></script>
+<script src="assets/v4-data-official-refs.js?v=4.9.14"></script>
+<script src="assets/v4-data-shop.js?v=4.9.14"></script>
+<script src="assets/v4-result.js?v=4.9.14"></script>
+<script src="assets/v4-data-tarot.js?v=4.9.14"></script>
+<script src="assets/v4-data-tarot-minor.js?v=4.9.14"></script>
+<script src="assets/v4-data-action-rx.js?v=4.9.14"></script>
+<script src="assets/v4-tarot.js?v=4.9.14"></script>
+<script src="assets/v4-ny2027.js?v=4.9.14"></script>
+<script src="assets/v4-secret.js?v=4.9.14"></script>
 <!-- GA4 익명 행동 이벤트 수집 — 생년월일·이름·고민 원문 등 개인정보는 절대 전송하지 않음 -->
 <script>
 (function(){
