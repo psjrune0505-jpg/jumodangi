@@ -21,7 +21,7 @@
      (코드·생년월일·질문은 전송하지 않는다)
    ============================================================ */
 var SB = {
-  VERSION: '4.9.14',
+  VERSION: '4.9.15',
   VARIANT: 'a1',
   /* 리틀리 990원 상품 직통 URL (2027-01-01 등록·공개: litt.ly/issue_puppy/sale/onkJf0F) */
   BUY_URL: 'https://litt.ly/issue_puppy/sale/onkJf0F',

@@ -29,8 +29,9 @@ const GLASS_SHOP = {
   ],
   glencairn: [
     { item:'glencairn' },
-    { k:'set', nm:'위스키잔 세트 (선물용)', kw:'위스키잔 세트',
-      why:'향을 가두는 잔 한 잔 더. 위스키를 두 가지 잔으로 비교해 마시고 싶을 때.', p:'2~3만원대', u:'위스키' }
+    /* v4.9.15 보강 — 두 번째 추천이 rocks의 «위스키잔 세트 (선물용)»와 이름·검색어까지 겹쳐서 글렌캐런 전용 세트 추천으로 교체 */
+    { k:'crystal', nm:'글렌캐런 잔 2P 세트 (선물용)', kw:'글렌캐런 잔 세트',
+      why:'향을 가두는 튤립형 잔 한 쌍 — 싱글몰트를 두 가지 잔으로 비교해 마시고 싶을 때 좋습니다.', p:'2~3만원대', u:'글렌캐런' }
   ],
   martini: [
     { item:'martini' },
@@ -154,6 +155,17 @@ const TL_SHOP = {
     nm:'선운 복분자주 (375ml)', meta:'과실주 · 13도 · 전북 고창', mall:'술담화',
     url:'https://www.sooldamhwa.com/damhwaMarket/detail/1556',
     why:'토굴에서 발효·숙성한 13도 복분자주 — 진한 복분자 향과 은은한 산미가 토닉의 기포와 만나 가볍게 열립니다.'
+  },
+  /* v4.9.15 신주 2종 — 생강 꿀 청주 핫토디 · 모과 청주 토닉 (술담화 청주 카테고리 listing/chungju HTTP 200 확인 · 기존 'cheongju' 검증 URL 재사용 · 가격 표기는 신규 항목 규칙대로 생략) */
+  'ginger-honey-cheongju-toddy': {
+    nm:'청주 (약주)', meta:'약주 · 12~14도', mall:'술담화',
+    url:'https://www.sooldamhwa.com/damhwaMarket/listing/chungju',
+    why:'술담화 청주 카테고리에서 오늘 뜨거운 물에 풀 맑은 약주 한 병을 골라 보세요.'
+  },
+  'mogwa-cheongju-tonic': {
+    nm:'청주 (약주)', meta:'약주 · 12~14도', mall:'술담화',
+    url:'https://www.sooldamhwa.com/damhwaMarket/listing/chungju',
+    why:'술담화 청주 카테고리에서 모과청과 기포를 받쳐 줄 맑은 약주 한 병을 골라 보세요.'
   },
   /* 기존 전통주 5종 */
   'cheongju': {
