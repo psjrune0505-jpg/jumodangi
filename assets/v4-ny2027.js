@@ -1144,8 +1144,8 @@ function nyResultHTML(res) {
       <p class="ny-save-sub">1080 × 1920 신년운세 카드 · 저장해서 새해 첫 카드로 올려 보세요</p>
     </section>
 
-    <!-- v4.9.8 · A0 무료 UI 수요 검증 — 990원 「2027 열두 달 성찰 카드」 관심 클릭 배너 슬롯 (v4-990.js가 마운트) -->
-    <div class="p990-slot" data-p990-slot="ny2027"></div>
+    <!-- v4.9.13 — 시크릿 바 (990원 체험권) 슬롯 (v4-secret.js가 마운트) -->
+    <div class="sb-slot" data-sb-slot="ny2027"></div>
 
     <div class="ny-actions" role="group" aria-label="다음 단계">
       <button id="ny-again" type="button">↺ 생년월일 바꿔 다시 보기</button>
